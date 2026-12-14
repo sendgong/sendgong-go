@@ -47,7 +47,7 @@ func (m *Messages) Cancel(ctx context.Context, id string, opts ...CallOption) (*
 	return &out, m.c.do(ctx, http.MethodPost, p, nil, nil, &out, true, opts)
 }
 
-// List reads one page, newest first; pass NextAfter back as After for the next.
+// List reads one page, newest first; pass NextCursor back as Cursor for the next.
 func (m *Messages) List(ctx context.Context, params *ListOutboundMessagesParams, opts ...CallOption) (*ListOutboundResponseBody, error) {
 	var out ListOutboundResponseBody
 	return &out, m.c.do(ctx, http.MethodGet, "/v1/outbound-messages", params, nil, &out, false, opts)
@@ -56,17 +56,18 @@ func (m *Messages) List(ctx context.Context, params *ListOutboundMessagesParams,
 // Iterate yields every message matching params, fetching a page only when
 // the one before it is used up; breaking out of the loop stops fetching.
 func (m *Messages) Iterate(ctx context.Context, params *ListOutboundMessagesParams, opts ...CallOption) iter.Seq2[OutboundMessageView, error] {
-	return paginate(func(after *string) ([]OutboundMessageView, *string, error) {
+	return paginate(func(cursor *string) ([]OutboundMessageView, *string, error) {
 		p := ListOutboundMessagesParams{}
 		if params != nil {
 			p = *params
 		}
-		p.After = after
+		p.After = nil
+		p.Cursor = cursor
 		page, err := m.List(ctx, &p, opts...)
 		if err != nil {
 			return nil, nil, err
 		}
-		return deref(page.Items), page.NextAfter, nil
+		return deref(page.Items), page.NextCursor, nil
 	})
 }
 
@@ -181,7 +182,7 @@ func (b *Broadcasts) change(ctx context.Context, method, template, id string, id
 }
 
 // Recipients reads one page of what became of each recipient; pass
-// NextAfter back as After for the next.
+// NextCursor back as Cursor for the next.
 func (b *Broadcasts) Recipients(ctx context.Context, id string, params *ListBroadcastRecipientsParams, opts ...CallOption) (*BroadcastRecipientsView, error) {
 	p, err := Path("/v1/broadcasts/{id}/recipients", id)
 	if err != nil {
@@ -194,27 +195,175 @@ func (b *Broadcasts) Recipients(ctx context.Context, id string, params *ListBroa
 // IterateRecipients yields every recipient matching params, fetching a page
 // only when the one before it is used up.
 func (b *Broadcasts) IterateRecipients(ctx context.Context, id string, params *ListBroadcastRecipientsParams, opts ...CallOption) iter.Seq2[BroadcastRecipientView, error] {
-	return paginate(func(after *int64) ([]BroadcastRecipientView, *int64, error) {
+	return paginate(func(cursor *string) ([]BroadcastRecipientView, *string, error) {
 		p := ListBroadcastRecipientsParams{}
 		if params != nil {
 			p = *params
 		}
-		p.After = after
+		p.After = nil
+		p.Cursor = cursor
 		page, err := b.Recipients(ctx, id, &p, opts...)
 		if err != nil {
 			return nil, nil, err
 		}
-		return deref(page.Items), page.NextAfter, nil
+		return deref(page.Items), page.NextCursor, nil
 	})
 }
 
-// Account reads the workspace (/v1/account, /v1/channels).
+// Verifications sends one-time codes along a channel chain (WhatsApp, SMS,
+// Telegram) with fallback and checks them (/v1/verifications). Only the
+// code's hash is kept.
+type Verifications struct{ c *Client }
+
+// Start sends a code. With WithIdempotencyKey (your id for this sign-in, say
+// signup-1042) a retry answers the first start (Deduplicated) instead of
+// sending a second code, so it is retried; without one it is not.
+func (v *Verifications) Start(ctx context.Context, in StartVerificationBody, opts ...CallOption) (*StartVerificationResponseBody, error) {
+	var out StartVerificationResponseBody
+	return &out, v.c.do(ctx, http.MethodPost, "/v1/verifications", nil, in, &out, false, opts)
+}
+
+// Get reads a verification; one past its lifetime reads as expired.
+func (v *Verifications) Get(ctx context.Context, id string, opts ...CallOption) (*VerificationView, error) {
+	p, err := Path("/v1/verifications/{id}", id)
+	if err != nil {
+		return nil, err
+	}
+	var out VerificationView
+	return &out, v.c.do(ctx, http.MethodGet, p, nil, nil, &out, false, opts)
+}
+
+// Check checks a code. Every outcome is a result (Valid, Reason,
+// AttemptsLeft), not an error. Never retried: a wrong code spends an
+// attempt, and a repeat of a right one answers already_approved.
+func (v *Verifications) Check(ctx context.Context, id, code string, opts ...CallOption) (*CheckVerificationResponseBody, error) {
+	p, err := Path("/v1/verifications/{id}/check", id)
+	if err != nil {
+		return nil, err
+	}
+	var out CheckVerificationResponseBody
+	return &out, v.c.do(ctx, http.MethodPost, p, nil, CheckVerificationBody{Code: code}, &out, false, opts)
+}
+
+// Cancel cancels a pending verification. Cancelling twice is harmless.
+func (v *Verifications) Cancel(ctx context.Context, id string, opts ...CallOption) (*VerificationView, error) {
+	p, err := Path("/v1/verifications/{id}/cancel", id)
+	if err != nil {
+		return nil, err
+	}
+	var out VerificationView
+	return &out, v.c.do(ctx, http.MethodPost, p, nil, nil, &out, true, opts)
+}
+
+// Settings reads the account's verification settings.
+func (v *Verifications) Settings(ctx context.Context, opts ...CallOption) (*VerifySettingsBody, error) {
+	var out VerifySettingsBody
+	return &out, v.c.do(ctx, http.MethodGet, "/v1/verify-settings", nil, nil, &out, false, opts)
+}
+
+// UpdateSettings replaces the verification settings (needs channels:manage).
+func (v *Verifications) UpdateSettings(ctx context.Context, in VerifySettingsBody, opts ...CallOption) (*VerifySettingsBody, error) {
+	var out VerifySettingsBody
+	return &out, v.c.do(ctx, http.MethodPut, "/v1/verify-settings", nil, in, &out, false, opts)
+}
+
+// PayLinks asks for payments into your own Paystack account
+// (/v1/pay-links): a short link per payment, paid by mobile money or card.
+// A link counts as paid only after Paystack's verify call confirms it; the
+// payment_link.paid webhook says so once. To send one in a message, set
+// PayLink on SendOutboundBody and write {{pay_link}} in the text.
+type PayLinks struct{ c *Client }
+
+// Create makes a pay link. The reference is the idempotency key: the same
+// reference and request answer the first link (Deduplicated), so a create
+// is retried; the reference with another request is 409
+// paylink_reference_conflict.
+func (l *PayLinks) Create(ctx context.Context, in PayLinkBody, opts ...CallOption) (*CreatePayLinkResponseBody, error) {
+	var out CreatePayLinkResponseBody
+	return &out, l.c.do(ctx, http.MethodPost, "/v1/pay-links", nil, in, &out, true, opts)
+}
+
+// Get reads a pay link.
+func (l *PayLinks) Get(ctx context.Context, id string, opts ...CallOption) (*PayLinkView, error) {
+	p, err := Path("/v1/pay-links/{id}", id)
+	if err != nil {
+		return nil, err
+	}
+	var out PayLinkView
+	return &out, l.c.do(ctx, http.MethodGet, p, nil, nil, &out, false, opts)
+}
+
+// List reads one page, newest first; pass NextCursor back as Cursor for
+// the next.
+func (l *PayLinks) List(ctx context.Context, params *ListPayLinksParams, opts ...CallOption) (*PayLinkPage, error) {
+	var out PayLinkPage
+	return &out, l.c.do(ctx, http.MethodGet, "/v1/pay-links", params, nil, &out, false, opts)
+}
+
+// Iterate yields every pay link matching params, fetching a page only when
+// the one before it is used up.
+func (l *PayLinks) Iterate(ctx context.Context, params *ListPayLinksParams, opts ...CallOption) iter.Seq2[PayLinkView, error] {
+	return paginate(func(cursor *string) ([]PayLinkView, *string, error) {
+		p := ListPayLinksParams{}
+		if params != nil {
+			p = *params
+		}
+		p.Cursor = cursor
+		page, err := l.List(ctx, &p, opts...)
+		if err != nil {
+			return nil, nil, err
+		}
+		return deref(page.Items), page.NextCursor, nil
+	})
+}
+
+// Cancel withdraws an open link. Cancelling twice is harmless; a paid,
+// expired or failed link is 409 paylink_not_cancellable.
+func (l *PayLinks) Cancel(ctx context.Context, id string, opts ...CallOption) (*PayLinkView, error) {
+	p, err := Path("/v1/pay-links/{id}/cancel", id)
+	if err != nil {
+		return nil, err
+	}
+	var out PayLinkView
+	return &out, l.c.do(ctx, http.MethodPost, p, nil, nil, &out, true, opts)
+}
+
+// Account reads the workspace (/v1/account, its balances and prices,
+// /v1/usage, /v1/channels) and tops up test credit.
 type Account struct{ c *Client }
 
 // Get reads the account with its channel balances.
 func (a *Account) Get(ctx context.Context, opts ...CallOption) (*AccountResponseBody, error) {
 	var out AccountResponseBody
 	return &out, a.c.do(ctx, http.MethodGet, "/v1/account", nil, nil, &out, false, opts)
+}
+
+// Balances reads what each channel can spend now (/v1/account/balances):
+// posted, held, frozen, available and owed, as decimal strings in minor units.
+func (a *Account) Balances(ctx context.Context, opts ...CallOption) (*BalancesResponse, error) {
+	var out BalancesResponse
+	return &out, a.c.do(ctx, http.MethodGet, "/v1/account/balances", nil, nil, &out, false, opts)
+}
+
+// Usage reads daily usage by channel (/v1/usage): up to 92 days, the last
+// 30 when params is nil. From and To are YYYY-MM-DD (UTC).
+func (a *Account) Usage(ctx context.Context, params *GetUsageParams, opts ...CallOption) (*UsageResponseBody, error) {
+	var out UsageResponseBody
+	return &out, a.c.do(ctx, http.MethodGet, "/v1/usage", params, nil, &out, false, opts)
+}
+
+// ResetTestCredit tops test credit back up (test mode only, once an hour).
+// Not retried: a repeat inside the hour is refused.
+func (a *Account) ResetTestCredit(ctx context.Context, opts ...CallOption) (*ListResponseTestCreditGrantBody, error) {
+	var out ListResponseTestCreditGrantBody
+	return &out, a.c.do(ctx, http.MethodPost, "/v1/account/test-credit", nil, nil, &out, false, opts)
+}
+
+// Prices lists what one SMS part, email or message of each category costs
+// on every channel, as the account is charged now (/v1/account/prices).
+func (a *Account) Prices(ctx context.Context, opts ...CallOption) (*PriceListResponse, error) {
+	var out PriceListResponse
+	return &out, a.c.do(ctx, http.MethodGet, "/v1/account/prices", nil, nil, &out, false, opts)
 }
 
 // Channels lists the channels the account can send on and why each is or is not used.
@@ -257,13 +406,18 @@ type WebhookEvent struct {
 	Payload         json.RawMessage `json:"payload"`
 }
 
-// WebhookEventPage is one page of the event log.
+// WebhookEventPage is one page of the event log; pass NextCursor back as
+// Cursor for the next.
 type WebhookEventPage struct {
-	Items     []WebhookEvent `json:"items"`
-	NextAfter *string        `json:"nextAfter,omitempty"`
+	Items []WebhookEvent `json:"items"`
+	// Deprecated: use NextCursor (the same value).
+	NextAfter *string `json:"nextAfter,omitempty"`
+	// NextCursor is the next page's Cursor; absent on the last page.
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// Events reads one page of the event log, to catch up on missed deliveries.
+// Events reads one page of the event log, to catch up on missed deliveries;
+// pass NextCursor back as Cursor for the next.
 func (w *Webhook) Events(ctx context.Context, params *ListWebhookEventsParams, opts ...CallOption) (*WebhookEventPage, error) {
 	var out WebhookEventPage
 	return &out, w.c.do(ctx, http.MethodGet, "/v1/webhook-events", params, nil, &out, false, opts)
@@ -273,8 +427,9 @@ func (w *Webhook) Events(ctx context.Context, params *ListWebhookEventsParams, o
 // the last 30 days (/v1/request-logs; account:read).
 type RequestLogs struct{ c *Client }
 
-// List reads one page: newest first, older with Before; or with After,
-// oldest first and a few seconds behind, for a tail (keep NextAfter).
+// List reads one page: newest first, older with Cursor (the last page's
+// NextCursor); or with After, oldest first and a few seconds behind, for a
+// tail (keep NextAfter).
 func (l *RequestLogs) List(ctx context.Context, params *ListRequestLogsParams, opts ...CallOption) (*RequestLogsResponseBody, error) {
 	var out RequestLogsResponseBody
 	return &out, l.c.do(ctx, http.MethodGet, "/v1/request-logs", params, nil, &out, false, opts)
@@ -303,11 +458,11 @@ func (t *Telegram) CreateLinkToken(ctx context.Context, in TelegramLinkTokenBody
 }
 
 // paginate walks pages lazily; a missing or zero cursor ends it.
-func paginate[T any, C comparable](fetch func(after *C) ([]T, *C, error)) iter.Seq2[T, error] {
+func paginate[T any, C comparable](fetch func(cursor *C) ([]T, *C, error)) iter.Seq2[T, error] {
 	return func(yield func(T, error) bool) {
-		var after *C
+		var cursor *C
 		for {
-			items, next, err := fetch(after)
+			items, next, err := fetch(cursor)
 			if err != nil {
 				var zero T
 				yield(zero, err)
@@ -322,7 +477,7 @@ func paginate[T any, C comparable](fetch func(after *C) ([]T, *C, error)) iter.S
 			if next == nil || *next == zero {
 				return
 			}
-			after = next
+			cursor = next
 		}
 	}
 }

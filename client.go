@@ -20,7 +20,7 @@ import (
 const DefaultBaseURL = "https://api.sendgong.com"
 
 // Version is this SDK's version, sent in X-Sendgong-Client.
-const Version = "0.5.0"
+const Version = "0.6.0"
 
 const maxResponseBytes = 8 << 20
 
@@ -155,13 +155,31 @@ type Client struct {
 	Telegram         *Telegram
 	RequestLogs      *RequestLogs
 	Broadcasts       *Broadcasts
+	Verifications    *Verifications
+	Conversations    *Conversations
+	PayLinks         *PayLinks
+	PushDevices      *PushDevices
+	PushCredentials  *PushCredentials
+	InApp            *InApp
+	ContactGroups    *ContactGroups
 }
 
-// New builds a client for one API key (sg_test_… or sg_live_…).
+// New builds a client for one API key (sg_test_… or sg_live_…). An in-app
+// subscriber token (sgit_…) is refused: read the inbox with NewSubscriber.
 func New(apiKey string, opts ...Option) (*Client, error) {
 	if strings.TrimSpace(apiKey) == "" {
 		return nil, &ConfigurationError{"apiKey is empty"}
 	}
+	if strings.HasPrefix(apiKey, SubscriberTokenPrefix) {
+		return nil, &ConfigurationError{"that is an in-app subscriber token: read the inbox with NewSubscriber, not the API client"}
+	}
+	return newClient(apiKey, opts)
+}
+
+// newClient builds the transport for a bearer: an API key or, for a
+// Subscriber, a subscriber token.
+func newClient(bearer string, opts []Option) (*Client, error) {
+	apiKey := bearer
 	s := settings{baseURL: DefaultBaseURL, timeout: 30 * time.Second, maxRetries: 2, headers: http.Header{}, random: rand.Float64, sleep: wait}
 	for _, o := range opts {
 		if err := o(&s); err != nil {
@@ -185,6 +203,11 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 	c.Messages, c.Account, c.WebhookEndpoints = &Messages{c}, &Account{c}, &WebhookEndpoints{c}
 	c.Webhook, c.Email, c.Telegram, c.RequestLogs = &Webhook{c}, &Email{c}, &Telegram{c}, &RequestLogs{c}
 	c.Broadcasts = &Broadcasts{c}
+	c.Verifications = &Verifications{c}
+	c.Conversations = &Conversations{c}
+	c.PayLinks = &PayLinks{c}
+	c.PushDevices, c.PushCredentials, c.InApp = &PushDevices{c}, &PushCredentials{c}, &InApp{c}
+	c.ContactGroups = &ContactGroups{c}
 	return c, nil
 }
 

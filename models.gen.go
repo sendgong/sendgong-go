@@ -10,6 +10,8 @@ import (
 // Defines values for AdminChannelViewChannel.
 const (
 	AdminChannelViewChannelEmail              AdminChannelViewChannel = "email"
+	AdminChannelViewChannelInapp              AdminChannelViewChannel = "inapp"
+	AdminChannelViewChannelPush               AdminChannelViewChannel = "push"
 	AdminChannelViewChannelSms                AdminChannelViewChannel = "sms"
 	AdminChannelViewChannelTelegram           AdminChannelViewChannel = "telegram"
 	AdminChannelViewChannelWhatsapp           AdminChannelViewChannel = "whatsapp"
@@ -20,6 +22,10 @@ const (
 func (e AdminChannelViewChannel) Valid() bool {
 	switch e {
 	case AdminChannelViewChannelEmail:
+		return true
+	case AdminChannelViewChannelInapp:
+		return true
+	case AdminChannelViewChannelPush:
 		return true
 	case AdminChannelViewChannelSms:
 		return true
@@ -79,96 +85,18 @@ func (e AdminChannelViewState) Valid() bool {
 	}
 }
 
-// Defines values for AuditActorViewKind.
+// Defines values for AudienceBodyMatch.
 const (
-	AuditActorViewKindKey     AuditActorViewKind = "key"
-	AuditActorViewKindMember  AuditActorViewKind = "member"
-	AuditActorViewKindSupport AuditActorViewKind = "support"
-	AuditActorViewKindSystem  AuditActorViewKind = "system"
+	AudienceBodyMatchAll AudienceBodyMatch = "all"
+	AudienceBodyMatchAny AudienceBodyMatch = "any"
 )
 
-// Valid indicates whether the value is a known member of the AuditActorViewKind enum.
-func (e AuditActorViewKind) Valid() bool {
+// Valid indicates whether the value is a known member of the AudienceBodyMatch enum.
+func (e AudienceBodyMatch) Valid() bool {
 	switch e {
-	case AuditActorViewKindKey:
+	case AudienceBodyMatchAll:
 		return true
-	case AuditActorViewKindMember:
-		return true
-	case AuditActorViewKindSupport:
-		return true
-	case AuditActorViewKindSystem:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AuditEntryViewEnvironment.
-const (
-	AuditEntryViewEnvironmentLive AuditEntryViewEnvironment = "live"
-	AuditEntryViewEnvironmentTest AuditEntryViewEnvironment = "test"
-)
-
-// Valid indicates whether the value is a known member of the AuditEntryViewEnvironment enum.
-func (e AuditEntryViewEnvironment) Valid() bool {
-	switch e {
-	case AuditEntryViewEnvironmentLive:
-		return true
-	case AuditEntryViewEnvironmentTest:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AutoTopUpChannelViewOff.
-const (
-	AutoTopUpChannelViewOffCardExpired    AutoTopUpChannelViewOff = "card_expired"
-	AutoTopUpChannelViewOffCardRemoved    AutoTopUpChannelViewOff = "card_removed"
-	AutoTopUpChannelViewOffEmpty          AutoTopUpChannelViewOff = ""
-	AutoTopUpChannelViewOffFailures       AutoTopUpChannelViewOff = "failures"
-	AutoTopUpChannelViewOffGatewayChanged AutoTopUpChannelViewOff = "gateway_changed"
-	AutoTopUpChannelViewOffOwner          AutoTopUpChannelViewOff = "owner"
-)
-
-// Valid indicates whether the value is a known member of the AutoTopUpChannelViewOff enum.
-func (e AutoTopUpChannelViewOff) Valid() bool {
-	switch e {
-	case AutoTopUpChannelViewOffCardExpired:
-		return true
-	case AutoTopUpChannelViewOffCardRemoved:
-		return true
-	case AutoTopUpChannelViewOffEmpty:
-		return true
-	case AutoTopUpChannelViewOffFailures:
-		return true
-	case AutoTopUpChannelViewOffGatewayChanged:
-		return true
-	case AutoTopUpChannelViewOffOwner:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AutoTopUpChargeViewState.
-const (
-	AutoTopUpChargeViewStateCharging  AutoTopUpChargeViewState = "charging"
-	AutoTopUpChargeViewStateCollected AutoTopUpChargeViewState = "collected"
-	AutoTopUpChargeViewStateDeclined  AutoTopUpChargeViewState = "declined"
-	AutoTopUpChargeViewStatePending   AutoTopUpChargeViewState = "pending"
-)
-
-// Valid indicates whether the value is a known member of the AutoTopUpChargeViewState enum.
-func (e AutoTopUpChargeViewState) Valid() bool {
-	switch e {
-	case AutoTopUpChargeViewStateCharging:
-		return true
-	case AutoTopUpChargeViewStateCollected:
-		return true
-	case AutoTopUpChargeViewStateDeclined:
-		return true
-	case AutoTopUpChargeViewStatePending:
+	case AudienceBodyMatchAny:
 		return true
 	default:
 		return false
@@ -220,6 +148,21 @@ func (e BatchJobViewStatus) Valid() bool {
 	case BatchJobViewStatusQueued:
 		return true
 	case BatchJobViewStatusRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastPayLinkBodyCurrency.
+const (
+	BroadcastPayLinkBodyCurrencyGHS BroadcastPayLinkBodyCurrency = "GHS"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastPayLinkBodyCurrency enum.
+func (e BroadcastPayLinkBodyCurrency) Valid() bool {
+	switch e {
+	case BroadcastPayLinkBodyCurrencyGHS:
 		return true
 	default:
 		return false
@@ -315,16 +258,16 @@ func (e BroadcastViewSchedule) Valid() bool {
 
 // Defines values for BroadcastViewSource.
 const (
-	BroadcastViewSourceContacts BroadcastViewSource = "contacts"
-	BroadcastViewSourceList     BroadcastViewSource = "list"
+	Contacts BroadcastViewSource = "contacts"
+	List     BroadcastViewSource = "list"
 )
 
 // Valid indicates whether the value is a known member of the BroadcastViewSource enum.
 func (e BroadcastViewSource) Valid() bool {
 	switch e {
-	case BroadcastViewSourceContacts:
+	case Contacts:
 		return true
-	case BroadcastViewSourceList:
+	case List:
 		return true
 	default:
 		return false
@@ -361,6 +304,24 @@ func (e BroadcastViewStatus) Valid() bool {
 	}
 }
 
+// Defines values for ButtonParamSubType.
+const (
+	ButtonParamSubTypeCopyCode ButtonParamSubType = "copy_code"
+	ButtonParamSubTypeUrl      ButtonParamSubType = "url"
+)
+
+// Valid indicates whether the value is a known member of the ButtonParamSubType enum.
+func (e ButtonParamSubType) Valid() bool {
+	switch e {
+	case ButtonParamSubTypeCopyCode:
+		return true
+	case ButtonParamSubTypeUrl:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CancelResultViewOutcome.
 const (
 	CancelResultViewOutcomeCancelled       CancelResultViewOutcome = "cancelled"
@@ -379,6 +340,63 @@ func (e CancelResultViewOutcome) Valid() bool {
 	case CancelResultViewOutcomeNotCancellable:
 		return true
 	case CancelResultViewOutcomeNotFound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckVerificationResponseBodyReason.
+const (
+	CheckVerificationResponseBodyReasonAlreadyApproved CheckVerificationResponseBodyReason = "already_approved"
+	CheckVerificationResponseBodyReasonApproved        CheckVerificationResponseBodyReason = "approved"
+	CheckVerificationResponseBodyReasonCancelled       CheckVerificationResponseBodyReason = "cancelled"
+	CheckVerificationResponseBodyReasonExpired         CheckVerificationResponseBodyReason = "expired"
+	CheckVerificationResponseBodyReasonIncorrect       CheckVerificationResponseBodyReason = "incorrect"
+	CheckVerificationResponseBodyReasonMaxAttempts     CheckVerificationResponseBodyReason = "max_attempts"
+)
+
+// Valid indicates whether the value is a known member of the CheckVerificationResponseBodyReason enum.
+func (e CheckVerificationResponseBodyReason) Valid() bool {
+	switch e {
+	case CheckVerificationResponseBodyReasonAlreadyApproved:
+		return true
+	case CheckVerificationResponseBodyReasonApproved:
+		return true
+	case CheckVerificationResponseBodyReasonCancelled:
+		return true
+	case CheckVerificationResponseBodyReasonExpired:
+		return true
+	case CheckVerificationResponseBodyReasonIncorrect:
+		return true
+	case CheckVerificationResponseBodyReasonMaxAttempts:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckVerificationResponseBodyStatus.
+const (
+	CheckVerificationResponseBodyStatusApproved    CheckVerificationResponseBodyStatus = "approved"
+	CheckVerificationResponseBodyStatusCancelled   CheckVerificationResponseBodyStatus = "cancelled"
+	CheckVerificationResponseBodyStatusExpired     CheckVerificationResponseBodyStatus = "expired"
+	CheckVerificationResponseBodyStatusMaxAttempts CheckVerificationResponseBodyStatus = "max_attempts"
+	CheckVerificationResponseBodyStatusPending     CheckVerificationResponseBodyStatus = "pending"
+)
+
+// Valid indicates whether the value is a known member of the CheckVerificationResponseBodyStatus enum.
+func (e CheckVerificationResponseBodyStatus) Valid() bool {
+	switch e {
+	case CheckVerificationResponseBodyStatusApproved:
+		return true
+	case CheckVerificationResponseBodyStatusCancelled:
+		return true
+	case CheckVerificationResponseBodyStatusExpired:
+		return true
+	case CheckVerificationResponseBodyStatusMaxAttempts:
+		return true
+	case CheckVerificationResponseBodyStatusPending:
 		return true
 	default:
 		return false
@@ -451,24 +469,6 @@ func (e ConditionBodyOp) Valid() bool {
 	case Set:
 		return true
 	case Unset:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConnectEmailAccountBodyProvider.
-const (
-	ConnectEmailAccountBodyProviderBrevo  ConnectEmailAccountBodyProvider = "brevo"
-	ConnectEmailAccountBodyProviderResend ConnectEmailAccountBodyProvider = "resend"
-)
-
-// Valid indicates whether the value is a known member of the ConnectEmailAccountBodyProvider enum.
-func (e ConnectEmailAccountBodyProvider) Valid() bool {
-	switch e {
-	case ConnectEmailAccountBodyProviderBrevo:
-		return true
-	case ConnectEmailAccountBodyProviderResend:
 		return true
 	default:
 		return false
@@ -549,142 +549,169 @@ func (e ContactFieldViewType) Valid() bool {
 
 // Defines values for ContactOptOutViewSource.
 const (
-	Api     ContactOptOutViewSource = "api"
-	Import  ContactOptOutViewSource = "import"
-	Inbound ContactOptOutViewSource = "inbound"
-	Portal  ContactOptOutViewSource = "portal"
+	ContactOptOutViewSourceApi     ContactOptOutViewSource = "api"
+	ContactOptOutViewSourceImport  ContactOptOutViewSource = "import"
+	ContactOptOutViewSourceInbound ContactOptOutViewSource = "inbound"
+	ContactOptOutViewSourceLink    ContactOptOutViewSource = "link"
+	ContactOptOutViewSourcePortal  ContactOptOutViewSource = "portal"
 )
 
 // Valid indicates whether the value is a known member of the ContactOptOutViewSource enum.
 func (e ContactOptOutViewSource) Valid() bool {
 	switch e {
-	case Api:
+	case ContactOptOutViewSourceApi:
 		return true
-	case Import:
+	case ContactOptOutViewSourceImport:
 		return true
-	case Inbound:
+	case ContactOptOutViewSourceInbound:
 		return true
-	case Portal:
+	case ContactOptOutViewSourceLink:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeviceRequestResponseBodyEnv.
-const (
-	DeviceRequestResponseBodyEnvLive DeviceRequestResponseBodyEnv = "live"
-	DeviceRequestResponseBodyEnvTest DeviceRequestResponseBodyEnv = "test"
-)
-
-// Valid indicates whether the value is a known member of the DeviceRequestResponseBodyEnv enum.
-func (e DeviceRequestResponseBodyEnv) Valid() bool {
-	switch e {
-	case DeviceRequestResponseBodyEnvLive:
-		return true
-	case DeviceRequestResponseBodyEnvTest:
+	case ContactOptOutViewSourcePortal:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for DeviceTokenResponseBodyEnv.
+// Defines values for ConversationMessageViewDirection.
 const (
-	DeviceTokenResponseBodyEnvEmpty DeviceTokenResponseBodyEnv = ""
-	DeviceTokenResponseBodyEnvLive  DeviceTokenResponseBodyEnv = "live"
-	DeviceTokenResponseBodyEnvTest  DeviceTokenResponseBodyEnv = "test"
+	ConversationMessageViewDirectionInbound  ConversationMessageViewDirection = "inbound"
+	ConversationMessageViewDirectionOutbound ConversationMessageViewDirection = "outbound"
 )
 
-// Valid indicates whether the value is a known member of the DeviceTokenResponseBodyEnv enum.
-func (e DeviceTokenResponseBodyEnv) Valid() bool {
+// Valid indicates whether the value is a known member of the ConversationMessageViewDirection enum.
+func (e ConversationMessageViewDirection) Valid() bool {
 	switch e {
-	case DeviceTokenResponseBodyEnvEmpty:
+	case ConversationMessageViewDirectionInbound:
 		return true
-	case DeviceTokenResponseBodyEnvLive:
-		return true
-	case DeviceTokenResponseBodyEnvTest:
+	case ConversationMessageViewDirectionOutbound:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for DeviceTokenResponseBodyStatus.
+// Defines values for ConversationReplyBodyCategory.
 const (
-	DeviceTokenResponseBodyStatusApproved DeviceTokenResponseBodyStatus = "approved"
-	DeviceTokenResponseBodyStatusDenied   DeviceTokenResponseBodyStatus = "denied"
-	DeviceTokenResponseBodyStatusExpired  DeviceTokenResponseBodyStatus = "expired"
-	DeviceTokenResponseBodyStatusPending  DeviceTokenResponseBodyStatus = "pending"
-	DeviceTokenResponseBodyStatusSlowDown DeviceTokenResponseBodyStatus = "slow_down"
+	ConversationReplyBodyCategoryEmpty     ConversationReplyBodyCategory = ""
+	ConversationReplyBodyCategoryMarketing ConversationReplyBodyCategory = "marketing"
+	ConversationReplyBodyCategoryUtility   ConversationReplyBodyCategory = "utility"
 )
 
-// Valid indicates whether the value is a known member of the DeviceTokenResponseBodyStatus enum.
-func (e DeviceTokenResponseBodyStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the ConversationReplyBodyCategory enum.
+func (e ConversationReplyBodyCategory) Valid() bool {
 	switch e {
-	case DeviceTokenResponseBodyStatusApproved:
+	case ConversationReplyBodyCategoryEmpty:
 		return true
-	case DeviceTokenResponseBodyStatusDenied:
+	case ConversationReplyBodyCategoryMarketing:
 		return true
-	case DeviceTokenResponseBodyStatusExpired:
-		return true
-	case DeviceTokenResponseBodyStatusPending:
-		return true
-	case DeviceTokenResponseBodyStatusSlowDown:
+	case ConversationReplyBodyCategoryUtility:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for EmailAccountViewProvider.
+// Defines values for ConversationViewChannel.
 const (
-	EmailAccountViewProviderBrevo  EmailAccountViewProvider = "brevo"
-	EmailAccountViewProviderResend EmailAccountViewProvider = "resend"
+	ConversationViewChannelTelegram           ConversationViewChannel = "telegram"
+	ConversationViewChannelWhatsapp           ConversationViewChannel = "whatsapp"
+	ConversationViewChannelWhatsappUnofficial ConversationViewChannel = "whatsapp_unofficial"
 )
 
-// Valid indicates whether the value is a known member of the EmailAccountViewProvider enum.
-func (e EmailAccountViewProvider) Valid() bool {
+// Valid indicates whether the value is a known member of the ConversationViewChannel enum.
+func (e ConversationViewChannel) Valid() bool {
 	switch e {
-	case EmailAccountViewProviderBrevo:
+	case ConversationViewChannelTelegram:
 		return true
-	case EmailAccountViewProviderResend:
+	case ConversationViewChannelWhatsapp:
+		return true
+	case ConversationViewChannelWhatsappUnofficial:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for EmailAccountViewStatus.
+// Defines values for ConversationViewLastDirection.
 const (
-	EmailAccountViewStatusActive          EmailAccountViewStatus = "active"
-	EmailAccountViewStatusAwaitingWebhook EmailAccountViewStatus = "awaiting_webhook"
+	ConversationViewLastDirectionInbound  ConversationViewLastDirection = "inbound"
+	ConversationViewLastDirectionOutbound ConversationViewLastDirection = "outbound"
 )
 
-// Valid indicates whether the value is a known member of the EmailAccountViewStatus enum.
-func (e EmailAccountViewStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the ConversationViewLastDirection enum.
+func (e ConversationViewLastDirection) Valid() bool {
 	switch e {
-	case EmailAccountViewStatusActive:
+	case ConversationViewLastDirectionInbound:
 		return true
-	case EmailAccountViewStatusAwaitingWebhook:
+	case ConversationViewLastDirectionOutbound:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for EmailAccountViewWebhookMode.
+// Defines values for ConversationViewStatus.
 const (
-	Managed EmailAccountViewWebhookMode = "managed"
-	Manual  EmailAccountViewWebhookMode = "manual"
+	ConversationViewStatusClosed ConversationViewStatus = "closed"
+	ConversationViewStatusOpen   ConversationViewStatus = "open"
 )
 
-// Valid indicates whether the value is a known member of the EmailAccountViewWebhookMode enum.
-func (e EmailAccountViewWebhookMode) Valid() bool {
+// Valid indicates whether the value is a known member of the ConversationViewStatus enum.
+func (e ConversationViewStatus) Valid() bool {
 	switch e {
-	case Managed:
+	case ConversationViewStatusClosed:
 		return true
-	case Manual:
+	case ConversationViewStatusOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatePayLinkResponseBodyEnvironment.
+const (
+	CreatePayLinkResponseBodyEnvironmentLive CreatePayLinkResponseBodyEnvironment = "live"
+	CreatePayLinkResponseBodyEnvironmentTest CreatePayLinkResponseBodyEnvironment = "test"
+)
+
+// Valid indicates whether the value is a known member of the CreatePayLinkResponseBodyEnvironment enum.
+func (e CreatePayLinkResponseBodyEnvironment) Valid() bool {
+	switch e {
+	case CreatePayLinkResponseBodyEnvironmentLive:
+		return true
+	case CreatePayLinkResponseBodyEnvironmentTest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatePayLinkResponseBodyStatus.
+const (
+	CreatePayLinkResponseBodyStatusCancelled CreatePayLinkResponseBodyStatus = "cancelled"
+	CreatePayLinkResponseBodyStatusExpired   CreatePayLinkResponseBodyStatus = "expired"
+	CreatePayLinkResponseBodyStatusFailed    CreatePayLinkResponseBodyStatus = "failed"
+	CreatePayLinkResponseBodyStatusPaid      CreatePayLinkResponseBodyStatus = "paid"
+	CreatePayLinkResponseBodyStatusPending   CreatePayLinkResponseBodyStatus = "pending"
+	CreatePayLinkResponseBodyStatusReady     CreatePayLinkResponseBodyStatus = "ready"
+)
+
+// Valid indicates whether the value is a known member of the CreatePayLinkResponseBodyStatus enum.
+func (e CreatePayLinkResponseBodyStatus) Valid() bool {
+	switch e {
+	case CreatePayLinkResponseBodyStatusCancelled:
+		return true
+	case CreatePayLinkResponseBodyStatusExpired:
+		return true
+	case CreatePayLinkResponseBodyStatusFailed:
+		return true
+	case CreatePayLinkResponseBodyStatusPaid:
+		return true
+	case CreatePayLinkResponseBodyStatusPending:
+		return true
+	case CreatePayLinkResponseBodyStatusReady:
 		return true
 	default:
 		return false
@@ -748,33 +775,6 @@ func (e FallbackDefaultViewOnAmbiguous) Valid() bool {
 	}
 }
 
-// Defines values for GoLiveApplicationViewState.
-const (
-	GoLiveApplicationViewStateApproved         GoLiveApplicationViewState = "approved"
-	GoLiveApplicationViewStateChangesRequested GoLiveApplicationViewState = "changes_requested"
-	GoLiveApplicationViewStateDraft            GoLiveApplicationViewState = "draft"
-	GoLiveApplicationViewStateRejected         GoLiveApplicationViewState = "rejected"
-	GoLiveApplicationViewStateSubmitted        GoLiveApplicationViewState = "submitted"
-)
-
-// Valid indicates whether the value is a known member of the GoLiveApplicationViewState enum.
-func (e GoLiveApplicationViewState) Valid() bool {
-	switch e {
-	case GoLiveApplicationViewStateApproved:
-		return true
-	case GoLiveApplicationViewStateChangesRequested:
-		return true
-	case GoLiveApplicationViewStateDraft:
-		return true
-	case GoLiveApplicationViewStateRejected:
-		return true
-	case GoLiveApplicationViewStateSubmitted:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ImportViewStatus.
 const (
 	ImportViewStatusDone    ImportViewStatus = "done"
@@ -799,129 +799,42 @@ func (e ImportViewStatus) Valid() bool {
 	}
 }
 
-// Defines values for InvitationViewRole.
+// Defines values for InAppItemViewCategory.
 const (
-	InvitationViewRoleAdmin     InvitationViewRole = "admin"
-	InvitationViewRoleBilling   InvitationViewRole = "billing"
-	InvitationViewRoleDeveloper InvitationViewRole = "developer"
-	InvitationViewRoleOwner     InvitationViewRole = "owner"
-	InvitationViewRoleViewer    InvitationViewRole = "viewer"
+	InAppItemViewCategoryAuthentication InAppItemViewCategory = "authentication"
+	InAppItemViewCategoryMarketing      InAppItemViewCategory = "marketing"
+	InAppItemViewCategoryUtility        InAppItemViewCategory = "utility"
 )
 
-// Valid indicates whether the value is a known member of the InvitationViewRole enum.
-func (e InvitationViewRole) Valid() bool {
+// Valid indicates whether the value is a known member of the InAppItemViewCategory enum.
+func (e InAppItemViewCategory) Valid() bool {
 	switch e {
-	case InvitationViewRoleAdmin:
+	case InAppItemViewCategoryAuthentication:
 		return true
-	case InvitationViewRoleBilling:
+	case InAppItemViewCategoryMarketing:
 		return true
-	case InvitationViewRoleDeveloper:
-		return true
-	case InvitationViewRoleOwner:
-		return true
-	case InvitationViewRoleViewer:
+	case InAppItemViewCategoryUtility:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for InviteBodyRole.
+// Defines values for InboundMessageViewChannel.
 const (
-	InviteBodyRoleAdmin     InviteBodyRole = "admin"
-	InviteBodyRoleBilling   InviteBodyRole = "billing"
-	InviteBodyRoleDeveloper InviteBodyRole = "developer"
-	InviteBodyRoleOwner     InviteBodyRole = "owner"
-	InviteBodyRoleViewer    InviteBodyRole = "viewer"
+	InboundMessageViewChannelTelegram           InboundMessageViewChannel = "telegram"
+	InboundMessageViewChannelWhatsapp           InboundMessageViewChannel = "whatsapp"
+	InboundMessageViewChannelWhatsappUnofficial InboundMessageViewChannel = "whatsapp_unofficial"
 )
 
-// Valid indicates whether the value is a known member of the InviteBodyRole enum.
-func (e InviteBodyRole) Valid() bool {
+// Valid indicates whether the value is a known member of the InboundMessageViewChannel enum.
+func (e InboundMessageViewChannel) Valid() bool {
 	switch e {
-	case InviteBodyRoleAdmin:
+	case InboundMessageViewChannelTelegram:
 		return true
-	case InviteBodyRoleBilling:
+	case InboundMessageViewChannelWhatsapp:
 		return true
-	case InviteBodyRoleDeveloper:
-		return true
-	case InviteBodyRoleOwner:
-		return true
-	case InviteBodyRoleViewer:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvoiceViewState.
-const (
-	InvoiceViewStateFailed  InvoiceViewState = "failed"
-	InvoiceViewStateIssued  InvoiceViewState = "issued"
-	InvoiceViewStatePending InvoiceViewState = "pending"
-)
-
-// Valid indicates whether the value is a known member of the InvoiceViewState enum.
-func (e InvoiceViewState) Valid() bool {
-	switch e {
-	case InvoiceViewStateFailed:
-		return true
-	case InvoiceViewStateIssued:
-		return true
-	case InvoiceViewStatePending:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for IssuedWorkspaceKeyResponseBodyEnv.
-const (
-	IssuedWorkspaceKeyResponseBodyEnvLive IssuedWorkspaceKeyResponseBodyEnv = "live"
-	IssuedWorkspaceKeyResponseBodyEnvTest IssuedWorkspaceKeyResponseBodyEnv = "test"
-)
-
-// Valid indicates whether the value is a known member of the IssuedWorkspaceKeyResponseBodyEnv enum.
-func (e IssuedWorkspaceKeyResponseBodyEnv) Valid() bool {
-	switch e {
-	case IssuedWorkspaceKeyResponseBodyEnvLive:
-		return true
-	case IssuedWorkspaceKeyResponseBodyEnvTest:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MemberSessionViewSignedInBy.
-const (
-	MemberSessionViewSignedInByEmailCode MemberSessionViewSignedInBy = "email_code"
-	MemberSessionViewSignedInByPasskey   MemberSessionViewSignedInBy = "passkey"
-)
-
-// Valid indicates whether the value is a known member of the MemberSessionViewSignedInBy enum.
-func (e MemberSessionViewSignedInBy) Valid() bool {
-	switch e {
-	case MemberSessionViewSignedInByEmailCode:
-		return true
-	case MemberSessionViewSignedInByPasskey:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MemberViewLocale.
-const (
-	MemberViewLocaleEn MemberViewLocale = "en"
-	MemberViewLocaleFr MemberViewLocale = "fr"
-)
-
-// Valid indicates whether the value is a known member of the MemberViewLocale enum.
-func (e MemberViewLocale) Valid() bool {
-	switch e {
-	case MemberViewLocaleEn:
-		return true
-	case MemberViewLocaleFr:
+	case InboundMessageViewChannelWhatsappUnofficial:
 		return true
 	default:
 		return false
@@ -1024,189 +937,246 @@ func (e OutcomeCategoryViewCategory) Valid() bool {
 	}
 }
 
-// Defines values for PortalEnvSwitchRequestEnv.
+// Defines values for PayLinkBodyCurrency.
 const (
-	PortalEnvSwitchRequestEnvLive PortalEnvSwitchRequestEnv = "live"
-	PortalEnvSwitchRequestEnvTest PortalEnvSwitchRequestEnv = "test"
+	PayLinkBodyCurrencyEmpty PayLinkBodyCurrency = ""
+	PayLinkBodyCurrencyGHS   PayLinkBodyCurrency = "GHS"
 )
 
-// Valid indicates whether the value is a known member of the PortalEnvSwitchRequestEnv enum.
-func (e PortalEnvSwitchRequestEnv) Valid() bool {
+// Valid indicates whether the value is a known member of the PayLinkBodyCurrency enum.
+func (e PayLinkBodyCurrency) Valid() bool {
 	switch e {
-	case PortalEnvSwitchRequestEnvLive:
+	case PayLinkBodyCurrencyEmpty:
 		return true
-	case PortalEnvSwitchRequestEnvTest:
+	case PayLinkBodyCurrencyGHS:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalInvitationAcceptRequestLocale.
+// Defines values for PayLinkViewEnvironment.
 const (
-	PortalInvitationAcceptRequestLocaleEn PortalInvitationAcceptRequestLocale = "en"
-	PortalInvitationAcceptRequestLocaleFr PortalInvitationAcceptRequestLocale = "fr"
+	PayLinkViewEnvironmentLive PayLinkViewEnvironment = "live"
+	PayLinkViewEnvironmentTest PayLinkViewEnvironment = "test"
 )
 
-// Valid indicates whether the value is a known member of the PortalInvitationAcceptRequestLocale enum.
-func (e PortalInvitationAcceptRequestLocale) Valid() bool {
+// Valid indicates whether the value is a known member of the PayLinkViewEnvironment enum.
+func (e PayLinkViewEnvironment) Valid() bool {
 	switch e {
-	case PortalInvitationAcceptRequestLocaleEn:
+	case PayLinkViewEnvironmentLive:
 		return true
-	case PortalInvitationAcceptRequestLocaleFr:
+	case PayLinkViewEnvironmentTest:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalInvitationInspectResponseRole.
+// Defines values for PayLinkViewStatus.
 const (
-	PortalInvitationInspectResponseRoleAdmin     PortalInvitationInspectResponseRole = "admin"
-	PortalInvitationInspectResponseRoleBilling   PortalInvitationInspectResponseRole = "billing"
-	PortalInvitationInspectResponseRoleDeveloper PortalInvitationInspectResponseRole = "developer"
-	PortalInvitationInspectResponseRoleOwner     PortalInvitationInspectResponseRole = "owner"
-	PortalInvitationInspectResponseRoleViewer    PortalInvitationInspectResponseRole = "viewer"
+	PayLinkViewStatusCancelled PayLinkViewStatus = "cancelled"
+	PayLinkViewStatusExpired   PayLinkViewStatus = "expired"
+	PayLinkViewStatusFailed    PayLinkViewStatus = "failed"
+	PayLinkViewStatusPaid      PayLinkViewStatus = "paid"
+	PayLinkViewStatusPending   PayLinkViewStatus = "pending"
+	PayLinkViewStatusReady     PayLinkViewStatus = "ready"
 )
 
-// Valid indicates whether the value is a known member of the PortalInvitationInspectResponseRole enum.
-func (e PortalInvitationInspectResponseRole) Valid() bool {
+// Valid indicates whether the value is a known member of the PayLinkViewStatus enum.
+func (e PayLinkViewStatus) Valid() bool {
 	switch e {
-	case PortalInvitationInspectResponseRoleAdmin:
+	case PayLinkViewStatusCancelled:
 		return true
-	case PortalInvitationInspectResponseRoleBilling:
+	case PayLinkViewStatusExpired:
 		return true
-	case PortalInvitationInspectResponseRoleDeveloper:
+	case PayLinkViewStatusFailed:
 		return true
-	case PortalInvitationInspectResponseRoleOwner:
+	case PayLinkViewStatusPaid:
 		return true
-	case PortalInvitationInspectResponseRoleViewer:
+	case PayLinkViewStatusPending:
+		return true
+	case PayLinkViewStatusReady:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalProfileUpdateRequestLocale.
+// Defines values for PriceResponseCategory.
 const (
-	PortalProfileUpdateRequestLocaleEn PortalProfileUpdateRequestLocale = "en"
-	PortalProfileUpdateRequestLocaleFr PortalProfileUpdateRequestLocale = "fr"
+	PriceResponseCategoryAuthentication PriceResponseCategory = "authentication"
+	PriceResponseCategoryMarketing      PriceResponseCategory = "marketing"
+	PriceResponseCategorySession        PriceResponseCategory = "session"
+	PriceResponseCategoryUtility        PriceResponseCategory = "utility"
 )
 
-// Valid indicates whether the value is a known member of the PortalProfileUpdateRequestLocale enum.
-func (e PortalProfileUpdateRequestLocale) Valid() bool {
+// Valid indicates whether the value is a known member of the PriceResponseCategory enum.
+func (e PriceResponseCategory) Valid() bool {
 	switch e {
-	case PortalProfileUpdateRequestLocaleEn:
+	case PriceResponseCategoryAuthentication:
 		return true
-	case PortalProfileUpdateRequestLocaleFr:
+	case PriceResponseCategoryMarketing:
+		return true
+	case PriceResponseCategorySession:
+		return true
+	case PriceResponseCategoryUtility:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalMeResponseBodyEnv.
+// Defines values for PriceResponseChannel.
 const (
-	PortalMeResponseBodyEnvLive PortalMeResponseBodyEnv = "live"
-	PortalMeResponseBodyEnvTest PortalMeResponseBodyEnv = "test"
+	PriceResponseChannelEmail              PriceResponseChannel = "email"
+	PriceResponseChannelSms                PriceResponseChannel = "sms"
+	PriceResponseChannelTelegram           PriceResponseChannel = "telegram"
+	PriceResponseChannelWhatsapp           PriceResponseChannel = "whatsapp"
+	PriceResponseChannelWhatsappUnofficial PriceResponseChannel = "whatsapp_unofficial"
 )
 
-// Valid indicates whether the value is a known member of the PortalMeResponseBodyEnv enum.
-func (e PortalMeResponseBodyEnv) Valid() bool {
+// Valid indicates whether the value is a known member of the PriceResponseChannel enum.
+func (e PriceResponseChannel) Valid() bool {
 	switch e {
-	case PortalMeResponseBodyEnvLive:
+	case PriceResponseChannelEmail:
 		return true
-	case PortalMeResponseBodyEnvTest:
+	case PriceResponseChannelSms:
+		return true
+	case PriceResponseChannelTelegram:
+		return true
+	case PriceResponseChannelWhatsapp:
+		return true
+	case PriceResponseChannelWhatsappUnofficial:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalMeResponseBodyRole.
+// Defines values for PriceResponseUnit.
 const (
-	PortalMeResponseBodyRoleAdmin     PortalMeResponseBodyRole = "admin"
-	PortalMeResponseBodyRoleBilling   PortalMeResponseBodyRole = "billing"
-	PortalMeResponseBodyRoleDeveloper PortalMeResponseBodyRole = "developer"
-	PortalMeResponseBodyRoleOwner     PortalMeResponseBodyRole = "owner"
-	PortalMeResponseBodyRoleViewer    PortalMeResponseBodyRole = "viewer"
+	Message PriceResponseUnit = "message"
+	Segment PriceResponseUnit = "segment"
 )
 
-// Valid indicates whether the value is a known member of the PortalMeResponseBodyRole enum.
-func (e PortalMeResponseBodyRole) Valid() bool {
+// Valid indicates whether the value is a known member of the PriceResponseUnit enum.
+func (e PriceResponseUnit) Valid() bool {
 	switch e {
-	case PortalMeResponseBodyRoleAdmin:
+	case Message:
 		return true
-	case PortalMeResponseBodyRoleBilling:
-		return true
-	case PortalMeResponseBodyRoleDeveloper:
-		return true
-	case PortalMeResponseBodyRoleOwner:
-		return true
-	case PortalMeResponseBodyRoleViewer:
+	case Segment:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalMeResponseBodySignedInBy.
+// Defines values for PushCredentialViewProvider.
 const (
-	PortalMeResponseBodySignedInByEmailCode PortalMeResponseBodySignedInBy = "email_code"
-	PortalMeResponseBodySignedInByPasskey   PortalMeResponseBodySignedInBy = "passkey"
+	PushCredentialViewProviderApns PushCredentialViewProvider = "apns"
+	PushCredentialViewProviderFcm  PushCredentialViewProvider = "fcm"
 )
 
-// Valid indicates whether the value is a known member of the PortalMeResponseBodySignedInBy enum.
-func (e PortalMeResponseBodySignedInBy) Valid() bool {
+// Valid indicates whether the value is a known member of the PushCredentialViewProvider enum.
+func (e PushCredentialViewProvider) Valid() bool {
 	switch e {
-	case PortalMeResponseBodySignedInByEmailCode:
+	case PushCredentialViewProviderApns:
 		return true
-	case PortalMeResponseBodySignedInByPasskey:
+	case PushCredentialViewProviderFcm:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalSignedInBodyEnv.
+// Defines values for PushCredentialViewStatus.
 const (
-	PortalSignedInBodyEnvLive PortalSignedInBodyEnv = "live"
-	PortalSignedInBodyEnvTest PortalSignedInBodyEnv = "test"
+	PushCredentialViewStatusActive  PushCredentialViewStatus = "active"
+	PushCredentialViewStatusInvalid PushCredentialViewStatus = "invalid"
 )
 
-// Valid indicates whether the value is a known member of the PortalSignedInBodyEnv enum.
-func (e PortalSignedInBodyEnv) Valid() bool {
+// Valid indicates whether the value is a known member of the PushCredentialViewStatus enum.
+func (e PushCredentialViewStatus) Valid() bool {
 	switch e {
-	case PortalSignedInBodyEnvLive:
+	case PushCredentialViewStatusActive:
 		return true
-	case PortalSignedInBodyEnvTest:
+	case PushCredentialViewStatusInvalid:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalSignedInBodyRole.
+// Defines values for PushCredentialsResponseBodySource.
 const (
-	PortalSignedInBodyRoleAdmin     PortalSignedInBodyRole = "admin"
-	PortalSignedInBodyRoleBilling   PortalSignedInBodyRole = "billing"
-	PortalSignedInBodyRoleDeveloper PortalSignedInBodyRole = "developer"
-	PortalSignedInBodyRoleOwner     PortalSignedInBodyRole = "owner"
-	PortalSignedInBodyRoleViewer    PortalSignedInBodyRole = "viewer"
+	Platform PushCredentialsResponseBodySource = "platform"
+	Tenant   PushCredentialsResponseBodySource = "tenant"
 )
 
-// Valid indicates whether the value is a known member of the PortalSignedInBodyRole enum.
-func (e PortalSignedInBodyRole) Valid() bool {
+// Valid indicates whether the value is a known member of the PushCredentialsResponseBodySource enum.
+func (e PushCredentialsResponseBodySource) Valid() bool {
 	switch e {
-	case PortalSignedInBodyRoleAdmin:
+	case Platform:
 		return true
-	case PortalSignedInBodyRoleBilling:
+	case Tenant:
 		return true
-	case PortalSignedInBodyRoleDeveloper:
+	default:
+		return false
+	}
+}
+
+// Defines values for PushDeviceViewPlatform.
+const (
+	PushDeviceViewPlatformAndroid PushDeviceViewPlatform = "android"
+	PushDeviceViewPlatformIos     PushDeviceViewPlatform = "ios"
+	PushDeviceViewPlatformWeb     PushDeviceViewPlatform = "web"
+)
+
+// Valid indicates whether the value is a known member of the PushDeviceViewPlatform enum.
+func (e PushDeviceViewPlatform) Valid() bool {
+	switch e {
+	case PushDeviceViewPlatformAndroid:
 		return true
-	case PortalSignedInBodyRoleOwner:
+	case PushDeviceViewPlatformIos:
 		return true
-	case PortalSignedInBodyRoleViewer:
+	case PushDeviceViewPlatformWeb:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PushDeviceViewProvider.
+const (
+	PushDeviceViewProviderApns PushDeviceViewProvider = "apns"
+	PushDeviceViewProviderFcm  PushDeviceViewProvider = "fcm"
+)
+
+// Valid indicates whether the value is a known member of the PushDeviceViewProvider enum.
+func (e PushDeviceViewProvider) Valid() bool {
+	switch e {
+	case PushDeviceViewProviderApns:
+		return true
+	case PushDeviceViewProviderFcm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PutAPNsCredentialBodyEnvironment.
+const (
+	Production PutAPNsCredentialBodyEnvironment = "production"
+	Sandbox    PutAPNsCredentialBodyEnvironment = "sandbox"
+)
+
+// Valid indicates whether the value is a known member of the PutAPNsCredentialBodyEnvironment enum.
+func (e PutAPNsCredentialBodyEnvironment) Valid() bool {
+	switch e {
+	case Production:
+		return true
+	case Sandbox:
 		return true
 	default:
 		return false
@@ -1239,40 +1209,88 @@ func (e QuoteBodyChannel) Valid() bool {
 
 // Defines values for QuoteBodyCurrency.
 const (
-	GHS QuoteBodyCurrency = "GHS"
+	QuoteBodyCurrencyGHS QuoteBodyCurrency = "GHS"
 )
 
 // Valid indicates whether the value is a known member of the QuoteBodyCurrency enum.
 func (e QuoteBodyCurrency) Valid() bool {
 	switch e {
-	case GHS:
+	case QuoteBodyCurrencyGHS:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for RoleBodyRole.
+// Defines values for RegisterPushDeviceBodyPlatform.
 const (
-	RoleBodyRoleAdmin     RoleBodyRole = "admin"
-	RoleBodyRoleBilling   RoleBodyRole = "billing"
-	RoleBodyRoleDeveloper RoleBodyRole = "developer"
-	RoleBodyRoleOwner     RoleBodyRole = "owner"
-	RoleBodyRoleViewer    RoleBodyRole = "viewer"
+	RegisterPushDeviceBodyPlatformAndroid RegisterPushDeviceBodyPlatform = "android"
+	RegisterPushDeviceBodyPlatformIos     RegisterPushDeviceBodyPlatform = "ios"
+	RegisterPushDeviceBodyPlatformWeb     RegisterPushDeviceBodyPlatform = "web"
 )
 
-// Valid indicates whether the value is a known member of the RoleBodyRole enum.
-func (e RoleBodyRole) Valid() bool {
+// Valid indicates whether the value is a known member of the RegisterPushDeviceBodyPlatform enum.
+func (e RegisterPushDeviceBodyPlatform) Valid() bool {
 	switch e {
-	case RoleBodyRoleAdmin:
+	case RegisterPushDeviceBodyPlatformAndroid:
 		return true
-	case RoleBodyRoleBilling:
+	case RegisterPushDeviceBodyPlatformIos:
 		return true
-	case RoleBodyRoleDeveloper:
+	case RegisterPushDeviceBodyPlatformWeb:
 		return true
-	case RoleBodyRoleOwner:
+	default:
+		return false
+	}
+}
+
+// Defines values for RegisterPushDeviceBodyProvider.
+const (
+	RegisterPushDeviceBodyProviderApns RegisterPushDeviceBodyProvider = "apns"
+	RegisterPushDeviceBodyProviderFcm  RegisterPushDeviceBodyProvider = "fcm"
+)
+
+// Valid indicates whether the value is a known member of the RegisterPushDeviceBodyProvider enum.
+func (e RegisterPushDeviceBodyProvider) Valid() bool {
+	switch e {
+	case RegisterPushDeviceBodyProviderApns:
 		return true
-	case RoleBodyRoleViewer:
+	case RegisterPushDeviceBodyProviderFcm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SegmentBodyMatch.
+const (
+	SegmentBodyMatchAll SegmentBodyMatch = "all"
+	SegmentBodyMatchAny SegmentBodyMatch = "any"
+)
+
+// Valid indicates whether the value is a known member of the SegmentBodyMatch enum.
+func (e SegmentBodyMatch) Valid() bool {
+	switch e {
+	case SegmentBodyMatchAll:
+		return true
+	case SegmentBodyMatchAny:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SegmentViewMatch.
+const (
+	SegmentViewMatchAll SegmentViewMatch = "all"
+	SegmentViewMatchAny SegmentViewMatch = "any"
+)
+
+// Valid indicates whether the value is a known member of the SegmentViewMatch enum.
+func (e SegmentViewMatch) Valid() bool {
+	switch e {
+	case SegmentViewMatchAll:
+		return true
+	case SegmentViewMatchAny:
 		return true
 	default:
 		return false
@@ -1384,126 +1402,6 @@ func (e SendQuoteBodyChannel) Valid() bool {
 	}
 }
 
-// Defines values for SenderRegistrationViewStatus.
-const (
-	SenderRegistrationViewStatusApproved   SenderRegistrationViewStatus = "approved"
-	SenderRegistrationViewStatusBlocked    SenderRegistrationViewStatus = "blocked"
-	SenderRegistrationViewStatusFailed     SenderRegistrationViewStatus = "failed"
-	SenderRegistrationViewStatusPending    SenderRegistrationViewStatus = "pending"
-	SenderRegistrationViewStatusRejected   SenderRegistrationViewStatus = "rejected"
-	SenderRegistrationViewStatusSubmitting SenderRegistrationViewStatus = "submitting"
-)
-
-// Valid indicates whether the value is a known member of the SenderRegistrationViewStatus enum.
-func (e SenderRegistrationViewStatus) Valid() bool {
-	switch e {
-	case SenderRegistrationViewStatusApproved:
-		return true
-	case SenderRegistrationViewStatusBlocked:
-		return true
-	case SenderRegistrationViewStatusFailed:
-		return true
-	case SenderRegistrationViewStatusPending:
-		return true
-	case SenderRegistrationViewStatusRejected:
-		return true
-	case SenderRegistrationViewStatusSubmitting:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SenderRequestViewState.
-const (
-	SenderRequestViewStateApproved         SenderRequestViewState = "approved"
-	SenderRequestViewStateChangesRequested SenderRequestViewState = "changes_requested"
-	SenderRequestViewStateRegistering      SenderRequestViewState = "registering"
-	SenderRequestViewStateRejected         SenderRequestViewState = "rejected"
-	SenderRequestViewStateSubmitted        SenderRequestViewState = "submitted"
-)
-
-// Valid indicates whether the value is a known member of the SenderRequestViewState enum.
-func (e SenderRequestViewState) Valid() bool {
-	switch e {
-	case SenderRequestViewStateApproved:
-		return true
-	case SenderRequestViewStateChangesRequested:
-		return true
-	case SenderRequestViewStateRegistering:
-		return true
-	case SenderRequestViewStateRejected:
-		return true
-	case SenderRequestViewStateSubmitted:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SignupBodyLocale.
-const (
-	SignupBodyLocaleEn SignupBodyLocale = "en"
-	SignupBodyLocaleFr SignupBodyLocale = "fr"
-)
-
-// Valid indicates whether the value is a known member of the SignupBodyLocale enum.
-func (e SignupBodyLocale) Valid() bool {
-	switch e {
-	case SignupBodyLocaleEn:
-		return true
-	case SignupBodyLocaleFr:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SignupCompletedResponseBodyEnv.
-const (
-	SignupCompletedResponseBodyEnvLive SignupCompletedResponseBodyEnv = "live"
-	SignupCompletedResponseBodyEnvTest SignupCompletedResponseBodyEnv = "test"
-)
-
-// Valid indicates whether the value is a known member of the SignupCompletedResponseBodyEnv enum.
-func (e SignupCompletedResponseBodyEnv) Valid() bool {
-	switch e {
-	case SignupCompletedResponseBodyEnvLive:
-		return true
-	case SignupCompletedResponseBodyEnvTest:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SignupCompletedResponseBodyRole.
-const (
-	SignupCompletedResponseBodyRoleAdmin     SignupCompletedResponseBodyRole = "admin"
-	SignupCompletedResponseBodyRoleBilling   SignupCompletedResponseBodyRole = "billing"
-	SignupCompletedResponseBodyRoleDeveloper SignupCompletedResponseBodyRole = "developer"
-	SignupCompletedResponseBodyRoleOwner     SignupCompletedResponseBodyRole = "owner"
-	SignupCompletedResponseBodyRoleViewer    SignupCompletedResponseBodyRole = "viewer"
-)
-
-// Valid indicates whether the value is a known member of the SignupCompletedResponseBodyRole enum.
-func (e SignupCompletedResponseBodyRole) Valid() bool {
-	switch e {
-	case SignupCompletedResponseBodyRoleAdmin:
-		return true
-	case SignupCompletedResponseBodyRoleBilling:
-		return true
-	case SignupCompletedResponseBodyRoleDeveloper:
-		return true
-	case SignupCompletedResponseBodyRoleOwner:
-		return true
-	case SignupCompletedResponseBodyRoleViewer:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for StartBroadcastBodyCategory.
 const (
 	StartBroadcastBodyCategoryMarketing StartBroadcastBodyCategory = "marketing"
@@ -1522,81 +1420,66 @@ func (e StartBroadcastBodyCategory) Valid() bool {
 	}
 }
 
-// Defines values for SupabaseEmailSettingsLanguage.
+// Defines values for StartVerificationBodyChannels.
 const (
-	SupabaseEmailSettingsLanguageEn SupabaseEmailSettingsLanguage = "en"
-	SupabaseEmailSettingsLanguageFr SupabaseEmailSettingsLanguage = "fr"
+	StartVerificationBodyChannelsSms      StartVerificationBodyChannels = "sms"
+	StartVerificationBodyChannelsTelegram StartVerificationBodyChannels = "telegram"
+	StartVerificationBodyChannelsWhatsapp StartVerificationBodyChannels = "whatsapp"
 )
 
-// Valid indicates whether the value is a known member of the SupabaseEmailSettingsLanguage enum.
-func (e SupabaseEmailSettingsLanguage) Valid() bool {
+// Valid indicates whether the value is a known member of the StartVerificationBodyChannels enum.
+func (e StartVerificationBodyChannels) Valid() bool {
 	switch e {
-	case SupabaseEmailSettingsLanguageEn:
+	case StartVerificationBodyChannelsSms:
 		return true
-	case SupabaseEmailSettingsLanguageFr:
+	case StartVerificationBodyChannelsTelegram:
+		return true
+	case StartVerificationBodyChannelsWhatsapp:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for SupabaseSMSSettingsLanguage.
+// Defines values for StartVerificationBodyLocale.
 const (
-	SupabaseSMSSettingsLanguageEn SupabaseSMSSettingsLanguage = "en"
-	SupabaseSMSSettingsLanguageFr SupabaseSMSSettingsLanguage = "fr"
+	En StartVerificationBodyLocale = "en"
+	Fr StartVerificationBodyLocale = "fr"
 )
 
-// Valid indicates whether the value is a known member of the SupabaseSMSSettingsLanguage enum.
-func (e SupabaseSMSSettingsLanguage) Valid() bool {
+// Valid indicates whether the value is a known member of the StartVerificationBodyLocale enum.
+func (e StartVerificationBodyLocale) Valid() bool {
 	switch e {
-	case SupabaseSMSSettingsLanguageEn:
+	case En:
 		return true
-	case SupabaseSMSSettingsLanguageFr:
+	case Fr:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for SupportGrantViewRevokedBy.
+// Defines values for StartVerificationResponseBodyStatus.
 const (
-	SupportGrantViewRevokedByMember  SupportGrantViewRevokedBy = "member"
-	SupportGrantViewRevokedBySupport SupportGrantViewRevokedBy = "support"
+	StartVerificationResponseBodyStatusApproved    StartVerificationResponseBodyStatus = "approved"
+	StartVerificationResponseBodyStatusCancelled   StartVerificationResponseBodyStatus = "cancelled"
+	StartVerificationResponseBodyStatusExpired     StartVerificationResponseBodyStatus = "expired"
+	StartVerificationResponseBodyStatusMaxAttempts StartVerificationResponseBodyStatus = "max_attempts"
+	StartVerificationResponseBodyStatusPending     StartVerificationResponseBodyStatus = "pending"
 )
 
-// Valid indicates whether the value is a known member of the SupportGrantViewRevokedBy enum.
-func (e SupportGrantViewRevokedBy) Valid() bool {
+// Valid indicates whether the value is a known member of the StartVerificationResponseBodyStatus enum.
+func (e StartVerificationResponseBodyStatus) Valid() bool {
 	switch e {
-	case SupportGrantViewRevokedByMember:
+	case StartVerificationResponseBodyStatusApproved:
 		return true
-	case SupportGrantViewRevokedBySupport:
+	case StartVerificationResponseBodyStatusCancelled:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamMemberViewRole.
-const (
-	TeamMemberViewRoleAdmin     TeamMemberViewRole = "admin"
-	TeamMemberViewRoleBilling   TeamMemberViewRole = "billing"
-	TeamMemberViewRoleDeveloper TeamMemberViewRole = "developer"
-	TeamMemberViewRoleOwner     TeamMemberViewRole = "owner"
-	TeamMemberViewRoleViewer    TeamMemberViewRole = "viewer"
-)
-
-// Valid indicates whether the value is a known member of the TeamMemberViewRole enum.
-func (e TeamMemberViewRole) Valid() bool {
-	switch e {
-	case TeamMemberViewRoleAdmin:
+	case StartVerificationResponseBodyStatusExpired:
 		return true
-	case TeamMemberViewRoleBilling:
+	case StartVerificationResponseBodyStatusMaxAttempts:
 		return true
-	case TeamMemberViewRoleDeveloper:
-		return true
-	case TeamMemberViewRoleOwner:
-		return true
-	case TeamMemberViewRoleViewer:
+	case StartVerificationResponseBodyStatusPending:
 		return true
 	default:
 		return false
@@ -1623,19 +1506,19 @@ func (e TelegramBotSummaryStatus) Valid() bool {
 
 // Defines values for TemplateButtonBodyType.
 const (
-	PhoneNumber TemplateButtonBodyType = "phone_number"
-	QuickReply  TemplateButtonBodyType = "quick_reply"
-	Url         TemplateButtonBodyType = "url"
+	TemplateButtonBodyTypePhoneNumber TemplateButtonBodyType = "phone_number"
+	TemplateButtonBodyTypeQuickReply  TemplateButtonBodyType = "quick_reply"
+	TemplateButtonBodyTypeUrl         TemplateButtonBodyType = "url"
 )
 
 // Valid indicates whether the value is a known member of the TemplateButtonBodyType enum.
 func (e TemplateButtonBodyType) Valid() bool {
 	switch e {
-	case PhoneNumber:
+	case TemplateButtonBodyTypePhoneNumber:
 		return true
-	case QuickReply:
+	case TemplateButtonBodyTypeQuickReply:
 		return true
-	case Url:
+	case TemplateButtonBodyTypeUrl:
 		return true
 	default:
 		return false
@@ -1705,6 +1588,8 @@ func (e TemplateViewStatus) Valid() bool {
 // Defines values for TenantChannelViewChannel.
 const (
 	TenantChannelViewChannelEmail              TenantChannelViewChannel = "email"
+	TenantChannelViewChannelInapp              TenantChannelViewChannel = "inapp"
+	TenantChannelViewChannelPush               TenantChannelViewChannel = "push"
 	TenantChannelViewChannelSms                TenantChannelViewChannel = "sms"
 	TenantChannelViewChannelTelegram           TenantChannelViewChannel = "telegram"
 	TenantChannelViewChannelWhatsapp           TenantChannelViewChannel = "whatsapp"
@@ -1715,6 +1600,10 @@ const (
 func (e TenantChannelViewChannel) Valid() bool {
 	switch e {
 	case TenantChannelViewChannelEmail:
+		return true
+	case TenantChannelViewChannelInapp:
+		return true
+	case TenantChannelViewChannelPush:
 		return true
 	case TenantChannelViewChannelSms:
 		return true
@@ -1816,24 +1705,66 @@ func (e UnofficialNumberViewStatus) Valid() bool {
 	}
 }
 
-// Defines values for UseCaseBodyChannel.
+// Defines values for UnregisterPushDeviceBodyProvider.
 const (
-	UseCaseBodyChannelEmail    UseCaseBodyChannel = "email"
-	UseCaseBodyChannelSms      UseCaseBodyChannel = "sms"
-	UseCaseBodyChannelTelegram UseCaseBodyChannel = "telegram"
-	UseCaseBodyChannelWhatsapp UseCaseBodyChannel = "whatsapp"
+	UnregisterPushDeviceBodyProviderApns UnregisterPushDeviceBodyProvider = "apns"
+	UnregisterPushDeviceBodyProviderFcm  UnregisterPushDeviceBodyProvider = "fcm"
 )
 
-// Valid indicates whether the value is a known member of the UseCaseBodyChannel enum.
-func (e UseCaseBodyChannel) Valid() bool {
+// Valid indicates whether the value is a known member of the UnregisterPushDeviceBodyProvider enum.
+func (e UnregisterPushDeviceBodyProvider) Valid() bool {
 	switch e {
-	case UseCaseBodyChannelEmail:
+	case UnregisterPushDeviceBodyProviderApns:
 		return true
-	case UseCaseBodyChannelSms:
+	case UnregisterPushDeviceBodyProviderFcm:
 		return true
-	case UseCaseBodyChannelTelegram:
+	default:
+		return false
+	}
+}
+
+// Defines values for VerificationViewStatus.
+const (
+	VerificationViewStatusApproved    VerificationViewStatus = "approved"
+	VerificationViewStatusCancelled   VerificationViewStatus = "cancelled"
+	VerificationViewStatusExpired     VerificationViewStatus = "expired"
+	VerificationViewStatusMaxAttempts VerificationViewStatus = "max_attempts"
+	VerificationViewStatusPending     VerificationViewStatus = "pending"
+)
+
+// Valid indicates whether the value is a known member of the VerificationViewStatus enum.
+func (e VerificationViewStatus) Valid() bool {
+	switch e {
+	case VerificationViewStatusApproved:
 		return true
-	case UseCaseBodyChannelWhatsapp:
+	case VerificationViewStatusCancelled:
+		return true
+	case VerificationViewStatusExpired:
+		return true
+	case VerificationViewStatusMaxAttempts:
+		return true
+	case VerificationViewStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerifySettingsBodyChannels.
+const (
+	VerifySettingsBodyChannelsSms      VerifySettingsBodyChannels = "sms"
+	VerifySettingsBodyChannelsTelegram VerifySettingsBodyChannels = "telegram"
+	VerifySettingsBodyChannelsWhatsapp VerifySettingsBodyChannels = "whatsapp"
+)
+
+// Valid indicates whether the value is a known member of the VerifySettingsBodyChannels enum.
+func (e VerifySettingsBodyChannels) Valid() bool {
+	switch e {
+	case VerifySettingsBodyChannelsSms:
+		return true
+	case VerifySettingsBodyChannelsTelegram:
+		return true
+	case VerifySettingsBodyChannelsWhatsapp:
 		return true
 	default:
 		return false
@@ -1897,69 +1828,6 @@ func (e WhatsAppTemplateBodyCategory) Valid() bool {
 	case WhatsAppTemplateBodyCategoryMarketing:
 		return true
 	case WhatsAppTemplateBodyCategoryUtility:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WorkspaceKeyViewEnv.
-const (
-	WorkspaceKeyViewEnvLive WorkspaceKeyViewEnv = "live"
-	WorkspaceKeyViewEnvTest WorkspaceKeyViewEnv = "test"
-)
-
-// Valid indicates whether the value is a known member of the WorkspaceKeyViewEnv enum.
-func (e WorkspaceKeyViewEnv) Valid() bool {
-	switch e {
-	case WorkspaceKeyViewEnvLive:
-		return true
-	case WorkspaceKeyViewEnvTest:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WorkspaceKeysResponseBodyEnv.
-const (
-	WorkspaceKeysResponseBodyEnvLive WorkspaceKeysResponseBodyEnv = "live"
-	WorkspaceKeysResponseBodyEnvTest WorkspaceKeysResponseBodyEnv = "test"
-)
-
-// Valid indicates whether the value is a known member of the WorkspaceKeysResponseBodyEnv enum.
-func (e WorkspaceKeysResponseBodyEnv) Valid() bool {
-	switch e {
-	case WorkspaceKeysResponseBodyEnvLive:
-		return true
-	case WorkspaceKeysResponseBodyEnvTest:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WorkspaceViewRole.
-const (
-	WorkspaceViewRoleAdmin     WorkspaceViewRole = "admin"
-	WorkspaceViewRoleBilling   WorkspaceViewRole = "billing"
-	WorkspaceViewRoleDeveloper WorkspaceViewRole = "developer"
-	WorkspaceViewRoleOwner     WorkspaceViewRole = "owner"
-	WorkspaceViewRoleViewer    WorkspaceViewRole = "viewer"
-)
-
-// Valid indicates whether the value is a known member of the WorkspaceViewRole enum.
-func (e WorkspaceViewRole) Valid() bool {
-	switch e {
-	case WorkspaceViewRoleAdmin:
-		return true
-	case WorkspaceViewRoleBilling:
-		return true
-	case WorkspaceViewRoleDeveloper:
-		return true
-	case WorkspaceViewRoleOwner:
-		return true
-	case WorkspaceViewRoleViewer:
 		return true
 	default:
 		return false
@@ -2089,6 +1957,21 @@ func (e ChannelLotsParamsSendgongVersion) Valid() bool {
 	}
 }
 
+// Defines values for AccountPricesParamsSendgongVersion.
+const (
+	AccountPricesParamsSendgongVersionN20261211 AccountPricesParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the AccountPricesParamsSendgongVersion enum.
+func (e AccountPricesParamsSendgongVersion) Valid() bool {
+	switch e {
+	case AccountPricesParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ResetTestCreditParamsSendgongVersion.
 const (
 	ResetTestCreditParamsSendgongVersionN20261211 ResetTestCreditParamsSendgongVersion = "2026-12-11"
@@ -2098,135 +1981,6 @@ const (
 func (e ResetTestCreditParamsSendgongVersion) Valid() bool {
 	switch e {
 	case ResetTestCreditParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListAuditLogParamsGroup.
-const (
-	ListAuditLogParamsGroupBilling   ListAuditLogParamsGroup = "billing"
-	ListAuditLogParamsGroupContacts  ListAuditLogParamsGroup = "contacts"
-	ListAuditLogParamsGroupGolive    ListAuditLogParamsGroup = "golive"
-	ListAuditLogParamsGroupKeys      ListAuditLogParamsGroup = "keys"
-	ListAuditLogParamsGroupMessaging ListAuditLogParamsGroup = "messaging"
-	ListAuditLogParamsGroupTeam      ListAuditLogParamsGroup = "team"
-	ListAuditLogParamsGroupWorkspace ListAuditLogParamsGroup = "workspace"
-)
-
-// Valid indicates whether the value is a known member of the ListAuditLogParamsGroup enum.
-func (e ListAuditLogParamsGroup) Valid() bool {
-	switch e {
-	case ListAuditLogParamsGroupBilling:
-		return true
-	case ListAuditLogParamsGroupContacts:
-		return true
-	case ListAuditLogParamsGroupGolive:
-		return true
-	case ListAuditLogParamsGroupKeys:
-		return true
-	case ListAuditLogParamsGroupMessaging:
-		return true
-	case ListAuditLogParamsGroupTeam:
-		return true
-	case ListAuditLogParamsGroupWorkspace:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListAuditLogParamsActor.
-const (
-	ListAuditLogParamsActorKey     ListAuditLogParamsActor = "key"
-	ListAuditLogParamsActorMember  ListAuditLogParamsActor = "member"
-	ListAuditLogParamsActorSupport ListAuditLogParamsActor = "support"
-	ListAuditLogParamsActorSystem  ListAuditLogParamsActor = "system"
-)
-
-// Valid indicates whether the value is a known member of the ListAuditLogParamsActor enum.
-func (e ListAuditLogParamsActor) Valid() bool {
-	switch e {
-	case ListAuditLogParamsActorKey:
-		return true
-	case ListAuditLogParamsActorMember:
-		return true
-	case ListAuditLogParamsActorSupport:
-		return true
-	case ListAuditLogParamsActorSystem:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListAuditLogParamsSendgongVersion.
-const (
-	ListAuditLogParamsSendgongVersionN20261211 ListAuditLogParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the ListAuditLogParamsSendgongVersion enum.
-func (e ListAuditLogParamsSendgongVersion) Valid() bool {
-	switch e {
-	case ListAuditLogParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetAutoTopUpParamsSendgongVersion.
-const (
-	GetAutoTopUpParamsSendgongVersionN20261211 GetAutoTopUpParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the GetAutoTopUpParamsSendgongVersion enum.
-func (e GetAutoTopUpParamsSendgongVersion) Valid() bool {
-	switch e {
-	case GetAutoTopUpParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetAutoTopUpParamsSendgongVersion.
-const (
-	SetAutoTopUpParamsSendgongVersionN20261211 SetAutoTopUpParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the SetAutoTopUpParamsSendgongVersion enum.
-func (e SetAutoTopUpParamsSendgongVersion) Valid() bool {
-	switch e {
-	case SetAutoTopUpParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetAutoTopUpParamsChannel.
-const (
-	SetAutoTopUpParamsChannelEmail              SetAutoTopUpParamsChannel = "email"
-	SetAutoTopUpParamsChannelSms                SetAutoTopUpParamsChannel = "sms"
-	SetAutoTopUpParamsChannelTelegram           SetAutoTopUpParamsChannel = "telegram"
-	SetAutoTopUpParamsChannelWhatsapp           SetAutoTopUpParamsChannel = "whatsapp"
-	SetAutoTopUpParamsChannelWhatsappUnofficial SetAutoTopUpParamsChannel = "whatsapp_unofficial"
-)
-
-// Valid indicates whether the value is a known member of the SetAutoTopUpParamsChannel enum.
-func (e SetAutoTopUpParamsChannel) Valid() bool {
-	switch e {
-	case SetAutoTopUpParamsChannelEmail:
-		return true
-	case SetAutoTopUpParamsChannelSms:
-		return true
-	case SetAutoTopUpParamsChannelTelegram:
-		return true
-	case SetAutoTopUpParamsChannelWhatsapp:
-		return true
-	case SetAutoTopUpParamsChannelWhatsappUnofficial:
 		return true
 	default:
 		return false
@@ -2443,6 +2197,8 @@ func (e PutChannelSettingParamsSendgongVersion) Valid() bool {
 // Defines values for PutChannelSettingParamsChannel.
 const (
 	PutChannelSettingParamsChannelEmail              PutChannelSettingParamsChannel = "email"
+	PutChannelSettingParamsChannelInapp              PutChannelSettingParamsChannel = "inapp"
+	PutChannelSettingParamsChannelPush               PutChannelSettingParamsChannel = "push"
 	PutChannelSettingParamsChannelSms                PutChannelSettingParamsChannel = "sms"
 	PutChannelSettingParamsChannelTelegram           PutChannelSettingParamsChannel = "telegram"
 	PutChannelSettingParamsChannelWhatsapp           PutChannelSettingParamsChannel = "whatsapp"
@@ -2453,6 +2209,10 @@ const (
 func (e PutChannelSettingParamsChannel) Valid() bool {
 	switch e {
 	case PutChannelSettingParamsChannelEmail:
+		return true
+	case PutChannelSettingParamsChannelInapp:
+		return true
+	case PutChannelSettingParamsChannelPush:
 		return true
 	case PutChannelSettingParamsChannelSms:
 		return true
@@ -2476,111 +2236,6 @@ const (
 func (e ListChannelsParamsSendgongVersion) Valid() bool {
 	switch e {
 	case ListChannelsParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CliDeviceCodeParamsSendgongVersion.
-const (
-	CliDeviceCodeParamsSendgongVersionN20261211 CliDeviceCodeParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the CliDeviceCodeParamsSendgongVersion enum.
-func (e CliDeviceCodeParamsSendgongVersion) Valid() bool {
-	switch e {
-	case CliDeviceCodeParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CliDeviceTokenParamsSendgongVersion.
-const (
-	CliDeviceTokenParamsSendgongVersionN20261211 CliDeviceTokenParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the CliDeviceTokenParamsSendgongVersion enum.
-func (e CliDeviceTokenParamsSendgongVersion) Valid() bool {
-	switch e {
-	case CliDeviceTokenParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CliSignOutParamsSendgongVersion.
-const (
-	CliSignOutParamsSendgongVersionN20261211 CliSignOutParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the CliSignOutParamsSendgongVersion enum.
-func (e CliSignOutParamsSendgongVersion) Valid() bool {
-	switch e {
-	case CliSignOutParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListComposeDraftsParamsSendgongVersion.
-const (
-	ListComposeDraftsParamsSendgongVersionN20261211 ListComposeDraftsParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the ListComposeDraftsParamsSendgongVersion enum.
-func (e ListComposeDraftsParamsSendgongVersion) Valid() bool {
-	switch e {
-	case ListComposeDraftsParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateComposeDraftParamsSendgongVersion.
-const (
-	CreateComposeDraftParamsSendgongVersionN20261211 CreateComposeDraftParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the CreateComposeDraftParamsSendgongVersion enum.
-func (e CreateComposeDraftParamsSendgongVersion) Valid() bool {
-	switch e {
-	case CreateComposeDraftParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteComposeDraftParamsSendgongVersion.
-const (
-	DeleteComposeDraftParamsSendgongVersionN20261211 DeleteComposeDraftParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the DeleteComposeDraftParamsSendgongVersion enum.
-func (e DeleteComposeDraftParamsSendgongVersion) Valid() bool {
-	switch e {
-	case DeleteComposeDraftParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SaveComposeDraftParamsSendgongVersion.
-const (
-	SaveComposeDraftParamsSendgongVersionN20261211 SaveComposeDraftParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the SaveComposeDraftParamsSendgongVersion enum.
-func (e SaveComposeDraftParamsSendgongVersion) Valid() bool {
-	switch e {
-	case SaveComposeDraftParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -2626,6 +2281,96 @@ const (
 func (e PutContactFieldParamsSendgongVersion) Valid() bool {
 	switch e {
 	case PutContactFieldParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListContactGroupsParamsSendgongVersion.
+const (
+	ListContactGroupsParamsSendgongVersionN20261211 ListContactGroupsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListContactGroupsParamsSendgongVersion enum.
+func (e ListContactGroupsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListContactGroupsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateContactGroupParamsSendgongVersion.
+const (
+	CreateContactGroupParamsSendgongVersionN20261211 CreateContactGroupParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CreateContactGroupParamsSendgongVersion enum.
+func (e CreateContactGroupParamsSendgongVersion) Valid() bool {
+	switch e {
+	case CreateContactGroupParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteContactGroupParamsSendgongVersion.
+const (
+	DeleteContactGroupParamsSendgongVersionN20261211 DeleteContactGroupParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the DeleteContactGroupParamsSendgongVersion enum.
+func (e DeleteContactGroupParamsSendgongVersion) Valid() bool {
+	switch e {
+	case DeleteContactGroupParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PutContactGroupParamsSendgongVersion.
+const (
+	PutContactGroupParamsSendgongVersionN20261211 PutContactGroupParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the PutContactGroupParamsSendgongVersion enum.
+func (e PutContactGroupParamsSendgongVersion) Valid() bool {
+	switch e {
+	case PutContactGroupParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddContactGroupMembersParamsSendgongVersion.
+const (
+	AddContactGroupMembersParamsSendgongVersionN20261211 AddContactGroupMembersParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the AddContactGroupMembersParamsSendgongVersion enum.
+func (e AddContactGroupMembersParamsSendgongVersion) Valid() bool {
+	switch e {
+	case AddContactGroupMembersParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveContactGroupMembersParamsSendgongVersion.
+const (
+	RemoveContactGroupMembersParamsSendgongVersionN20261211 RemoveContactGroupMembersParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the RemoveContactGroupMembersParamsSendgongVersion enum.
+func (e RemoveContactGroupMembersParamsSendgongVersion) Valid() bool {
+	switch e {
+	case RemoveContactGroupMembersParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -2812,6 +2557,231 @@ func (e PutContactParamsSendgongVersion) Valid() bool {
 	}
 }
 
+// Defines values for ListContactInappItemsParamsSendgongVersion.
+const (
+	ListContactInappItemsParamsSendgongVersionN20261211 ListContactInappItemsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListContactInappItemsParamsSendgongVersion enum.
+func (e ListContactInappItemsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListContactInappItemsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListConversationsParamsStatus.
+const (
+	ListConversationsParamsStatusClosed ListConversationsParamsStatus = "closed"
+	ListConversationsParamsStatusEmpty  ListConversationsParamsStatus = ""
+	ListConversationsParamsStatusOpen   ListConversationsParamsStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the ListConversationsParamsStatus enum.
+func (e ListConversationsParamsStatus) Valid() bool {
+	switch e {
+	case ListConversationsParamsStatusClosed:
+		return true
+	case ListConversationsParamsStatusEmpty:
+		return true
+	case ListConversationsParamsStatusOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListConversationsParamsChannel.
+const (
+	ListConversationsParamsChannelEmpty              ListConversationsParamsChannel = ""
+	ListConversationsParamsChannelTelegram           ListConversationsParamsChannel = "telegram"
+	ListConversationsParamsChannelWhatsapp           ListConversationsParamsChannel = "whatsapp"
+	ListConversationsParamsChannelWhatsappUnofficial ListConversationsParamsChannel = "whatsapp_unofficial"
+)
+
+// Valid indicates whether the value is a known member of the ListConversationsParamsChannel enum.
+func (e ListConversationsParamsChannel) Valid() bool {
+	switch e {
+	case ListConversationsParamsChannelEmpty:
+		return true
+	case ListConversationsParamsChannelTelegram:
+		return true
+	case ListConversationsParamsChannelWhatsapp:
+		return true
+	case ListConversationsParamsChannelWhatsappUnofficial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListConversationsParamsSendgongVersion.
+const (
+	ListConversationsParamsSendgongVersionN20261211 ListConversationsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListConversationsParamsSendgongVersion enum.
+func (e ListConversationsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListConversationsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListConversationAssigneesParamsSendgongVersion.
+const (
+	ListConversationAssigneesParamsSendgongVersionN20261211 ListConversationAssigneesParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListConversationAssigneesParamsSendgongVersion enum.
+func (e ListConversationAssigneesParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListConversationAssigneesParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StreamConversationsParamsSendgongVersion.
+const (
+	StreamConversationsParamsSendgongVersionN20261211 StreamConversationsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the StreamConversationsParamsSendgongVersion enum.
+func (e StreamConversationsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case StreamConversationsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInboxSummaryParamsSendgongVersion.
+const (
+	GetInboxSummaryParamsSendgongVersionN20261211 GetInboxSummaryParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetInboxSummaryParamsSendgongVersion enum.
+func (e GetInboxSummaryParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetInboxSummaryParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetConversationParamsSendgongVersion.
+const (
+	GetConversationParamsSendgongVersionN20261211 GetConversationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetConversationParamsSendgongVersion enum.
+func (e GetConversationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetConversationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AssignConversationParamsSendgongVersion.
+const (
+	AssignConversationParamsSendgongVersionN20261211 AssignConversationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the AssignConversationParamsSendgongVersion enum.
+func (e AssignConversationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case AssignConversationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CloseConversationParamsSendgongVersion.
+const (
+	CloseConversationParamsSendgongVersionN20261211 CloseConversationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CloseConversationParamsSendgongVersion enum.
+func (e CloseConversationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case CloseConversationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListConversationMessagesParamsSendgongVersion.
+const (
+	ListConversationMessagesParamsSendgongVersionN20261211 ListConversationMessagesParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListConversationMessagesParamsSendgongVersion enum.
+func (e ListConversationMessagesParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListConversationMessagesParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReplyToConversationParamsSendgongVersion.
+const (
+	ReplyToConversationParamsSendgongVersionN20261211 ReplyToConversationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ReplyToConversationParamsSendgongVersion enum.
+func (e ReplyToConversationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ReplyToConversationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MarkConversationReadParamsSendgongVersion.
+const (
+	MarkConversationReadParamsSendgongVersionN20261211 MarkConversationReadParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the MarkConversationReadParamsSendgongVersion enum.
+func (e MarkConversationReadParamsSendgongVersion) Valid() bool {
+	switch e {
+	case MarkConversationReadParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReopenConversationParamsSendgongVersion.
+const (
+	ReopenConversationParamsSendgongVersionN20261211 ReopenConversationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ReopenConversationParamsSendgongVersion enum.
+func (e ReopenConversationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ReopenConversationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SendEmailParamsSendgongVersion.
 const (
 	SendEmailParamsSendgongVersionN20261211 SendEmailParamsSendgongVersion = "2026-12-11"
@@ -2914,75 +2884,105 @@ func (e PutFallbackDefaultParamsCategory) Valid() bool {
 	}
 }
 
-// Defines values for GetGoLiveParamsSendgongVersion.
+// Defines values for GetInappFeedParamsSendgongVersion.
 const (
-	GetGoLiveParamsSendgongVersionN20261211 GetGoLiveParamsSendgongVersion = "2026-12-11"
+	GetInappFeedParamsSendgongVersionN20261211 GetInappFeedParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the GetGoLiveParamsSendgongVersion enum.
-func (e GetGoLiveParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the GetInappFeedParamsSendgongVersion enum.
+func (e GetInappFeedParamsSendgongVersion) Valid() bool {
 	switch e {
-	case GetGoLiveParamsSendgongVersionN20261211:
+	case GetInappFeedParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for SaveGoLiveParamsSendgongVersion.
+// Defines values for MarkInappReadAllParamsSendgongVersion.
 const (
-	SaveGoLiveParamsSendgongVersionN20261211 SaveGoLiveParamsSendgongVersion = "2026-12-11"
+	MarkInappReadAllParamsSendgongVersionN20261211 MarkInappReadAllParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the SaveGoLiveParamsSendgongVersion enum.
-func (e SaveGoLiveParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the MarkInappReadAllParamsSendgongVersion enum.
+func (e MarkInappReadAllParamsSendgongVersion) Valid() bool {
 	switch e {
-	case SaveGoLiveParamsSendgongVersionN20261211:
+	case MarkInappReadAllParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for DeleteGoLiveDocumentParamsSendgongVersion.
+// Defines values for StreamInappFeedParamsSendgongVersion.
 const (
-	DeleteGoLiveDocumentParamsSendgongVersionN20261211 DeleteGoLiveDocumentParamsSendgongVersion = "2026-12-11"
+	StreamInappFeedParamsSendgongVersionN20261211 StreamInappFeedParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the DeleteGoLiveDocumentParamsSendgongVersion enum.
-func (e DeleteGoLiveDocumentParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the StreamInappFeedParamsSendgongVersion enum.
+func (e StreamInappFeedParamsSendgongVersion) Valid() bool {
 	switch e {
-	case DeleteGoLiveDocumentParamsSendgongVersionN20261211:
+	case StreamInappFeedParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for SubmitGoLiveParamsSendgongVersion.
+// Defines values for GetInappUnreadCountParamsSendgongVersion.
 const (
-	SubmitGoLiveParamsSendgongVersionN20261211 SubmitGoLiveParamsSendgongVersion = "2026-12-11"
+	GetInappUnreadCountParamsSendgongVersionN20261211 GetInappUnreadCountParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the SubmitGoLiveParamsSendgongVersion enum.
-func (e SubmitGoLiveParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the GetInappUnreadCountParamsSendgongVersion enum.
+func (e GetInappUnreadCountParamsSendgongVersion) Valid() bool {
 	switch e {
-	case SubmitGoLiveParamsSendgongVersionN20261211:
+	case GetInappUnreadCountParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for DownloadGoLiveDocumentParamsSendgongVersion.
+// Defines values for MarkInappReadParamsSendgongVersion.
 const (
-	DownloadGoLiveDocumentParamsSendgongVersionN20261211 DownloadGoLiveDocumentParamsSendgongVersion = "2026-12-11"
+	MarkInappReadParamsSendgongVersionN20261211 MarkInappReadParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the DownloadGoLiveDocumentParamsSendgongVersion enum.
-func (e DownloadGoLiveDocumentParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the MarkInappReadParamsSendgongVersion enum.
+func (e MarkInappReadParamsSendgongVersion) Valid() bool {
 	switch e {
-	case DownloadGoLiveDocumentParamsSendgongVersionN20261211:
+	case MarkInappReadParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MarkInappUnreadParamsSendgongVersion.
+const (
+	MarkInappUnreadParamsSendgongVersionN20261211 MarkInappUnreadParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the MarkInappUnreadParamsSendgongVersion enum.
+func (e MarkInappUnreadParamsSendgongVersion) Valid() bool {
+	switch e {
+	case MarkInappUnreadParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MintInappTokenParamsSendgongVersion.
+const (
+	MintInappTokenParamsSendgongVersionN20261211 MintInappTokenParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the MintInappTokenParamsSendgongVersion enum.
+func (e MintInappTokenParamsSendgongVersion) Valid() bool {
+	switch e {
+	case MintInappTokenParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -3019,135 +3019,15 @@ func (e GetInboundMediaParamsSendgongVersion) Valid() bool {
 	}
 }
 
-// Defines values for TeamInvitationsParamsSendgongVersion.
+// Defines values for UploadMediaParamsSendgongVersion.
 const (
-	TeamInvitationsParamsSendgongVersionN20261211 TeamInvitationsParamsSendgongVersion = "2026-12-11"
+	UploadMediaParamsSendgongVersionN20261211 UploadMediaParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the TeamInvitationsParamsSendgongVersion enum.
-func (e TeamInvitationsParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the UploadMediaParamsSendgongVersion enum.
+func (e UploadMediaParamsSendgongVersion) Valid() bool {
 	switch e {
-	case TeamInvitationsParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamInviteParamsSendgongVersion.
-const (
-	TeamInviteParamsSendgongVersionN20261211 TeamInviteParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the TeamInviteParamsSendgongVersion enum.
-func (e TeamInviteParamsSendgongVersion) Valid() bool {
-	switch e {
-	case TeamInviteParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamInvitationRevokeParamsSendgongVersion.
-const (
-	TeamInvitationRevokeParamsSendgongVersionN20261211 TeamInvitationRevokeParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the TeamInvitationRevokeParamsSendgongVersion enum.
-func (e TeamInvitationRevokeParamsSendgongVersion) Valid() bool {
-	switch e {
-	case TeamInvitationRevokeParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamInvitationResendParamsSendgongVersion.
-const (
-	TeamInvitationResendParamsSendgongVersionN20261211 TeamInvitationResendParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the TeamInvitationResendParamsSendgongVersion enum.
-func (e TeamInvitationResendParamsSendgongVersion) Valid() bool {
-	switch e {
-	case TeamInvitationResendParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListInvoicesParamsSendgongVersion.
-const (
-	ListInvoicesParamsSendgongVersionN20261211 ListInvoicesParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the ListInvoicesParamsSendgongVersion enum.
-func (e ListInvoicesParamsSendgongVersion) Valid() bool {
-	switch e {
-	case ListInvoicesParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetInvoicePdfParamsSendgongVersion.
-const (
-	GetInvoicePdfParamsSendgongVersionN20261211 GetInvoicePdfParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the GetInvoicePdfParamsSendgongVersion enum.
-func (e GetInvoicePdfParamsSendgongVersion) Valid() bool {
-	switch e {
-	case GetInvoicePdfParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamMembersParamsSendgongVersion.
-const (
-	TeamMembersParamsSendgongVersionN20261211 TeamMembersParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the TeamMembersParamsSendgongVersion enum.
-func (e TeamMembersParamsSendgongVersion) Valid() bool {
-	switch e {
-	case TeamMembersParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamMemberRemoveParamsSendgongVersion.
-const (
-	TeamMemberRemoveParamsSendgongVersionN20261211 TeamMemberRemoveParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the TeamMemberRemoveParamsSendgongVersion enum.
-func (e TeamMemberRemoveParamsSendgongVersion) Valid() bool {
-	switch e {
-	case TeamMemberRemoveParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamMemberRoleParamsSendgongVersion.
-const (
-	TeamMemberRoleParamsSendgongVersionN20261211 TeamMemberRoleParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the TeamMemberRoleParamsSendgongVersion enum.
-func (e TeamMemberRoleParamsSendgongVersion) Valid() bool {
-	switch e {
-	case TeamMemberRoleParamsSendgongVersionN20261211:
+	case UploadMediaParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -3368,6 +3248,8 @@ func (e ListOutboundMessagesParamsCategory) Valid() bool {
 const (
 	ListOutboundMessagesParamsChannelEmail              ListOutboundMessagesParamsChannel = "email"
 	ListOutboundMessagesParamsChannelEmpty              ListOutboundMessagesParamsChannel = ""
+	ListOutboundMessagesParamsChannelInapp              ListOutboundMessagesParamsChannel = "inapp"
+	ListOutboundMessagesParamsChannelPush               ListOutboundMessagesParamsChannel = "push"
 	ListOutboundMessagesParamsChannelSms                ListOutboundMessagesParamsChannel = "sms"
 	ListOutboundMessagesParamsChannelTelegram           ListOutboundMessagesParamsChannel = "telegram"
 	ListOutboundMessagesParamsChannelWhatsapp           ListOutboundMessagesParamsChannel = "whatsapp"
@@ -3380,6 +3262,10 @@ func (e ListOutboundMessagesParamsChannel) Valid() bool {
 	case ListOutboundMessagesParamsChannelEmail:
 		return true
 	case ListOutboundMessagesParamsChannelEmpty:
+		return true
+	case ListOutboundMessagesParamsChannelInapp:
+		return true
+	case ListOutboundMessagesParamsChannelPush:
 		return true
 	case ListOutboundMessagesParamsChannelSms:
 		return true
@@ -3523,6 +3409,99 @@ const (
 func (e StreamOutboundMessageParamsSendgongVersion) Valid() bool {
 	switch e {
 	case StreamOutboundMessageParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListPayLinksParamsStatus.
+const (
+	ListPayLinksParamsStatusCancelled ListPayLinksParamsStatus = "cancelled"
+	ListPayLinksParamsStatusEmpty     ListPayLinksParamsStatus = ""
+	ListPayLinksParamsStatusExpired   ListPayLinksParamsStatus = "expired"
+	ListPayLinksParamsStatusFailed    ListPayLinksParamsStatus = "failed"
+	ListPayLinksParamsStatusPaid      ListPayLinksParamsStatus = "paid"
+	ListPayLinksParamsStatusPending   ListPayLinksParamsStatus = "pending"
+	ListPayLinksParamsStatusReady     ListPayLinksParamsStatus = "ready"
+)
+
+// Valid indicates whether the value is a known member of the ListPayLinksParamsStatus enum.
+func (e ListPayLinksParamsStatus) Valid() bool {
+	switch e {
+	case ListPayLinksParamsStatusCancelled:
+		return true
+	case ListPayLinksParamsStatusEmpty:
+		return true
+	case ListPayLinksParamsStatusExpired:
+		return true
+	case ListPayLinksParamsStatusFailed:
+		return true
+	case ListPayLinksParamsStatusPaid:
+		return true
+	case ListPayLinksParamsStatusPending:
+		return true
+	case ListPayLinksParamsStatusReady:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListPayLinksParamsSendgongVersion.
+const (
+	ListPayLinksParamsSendgongVersionN20261211 ListPayLinksParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListPayLinksParamsSendgongVersion enum.
+func (e ListPayLinksParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListPayLinksParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatePayLinkParamsSendgongVersion.
+const (
+	CreatePayLinkParamsSendgongVersionN20261211 CreatePayLinkParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CreatePayLinkParamsSendgongVersion enum.
+func (e CreatePayLinkParamsSendgongVersion) Valid() bool {
+	switch e {
+	case CreatePayLinkParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPayLinkParamsSendgongVersion.
+const (
+	GetPayLinkParamsSendgongVersionN20261211 GetPayLinkParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetPayLinkParamsSendgongVersion enum.
+func (e GetPayLinkParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetPayLinkParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CancelPayLinkParamsSendgongVersion.
+const (
+	CancelPayLinkParamsSendgongVersionN20261211 CancelPayLinkParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CancelPayLinkParamsSendgongVersion enum.
+func (e CancelPayLinkParamsSendgongVersion) Valid() bool {
+	switch e {
+	case CancelPayLinkParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -3757,621 +3736,153 @@ func (e PaymentReconcileParamsSendgongVersion) Valid() bool {
 	}
 }
 
-// Defines values for PortalCodeRequestParamsSendgongVersion.
+// Defines values for GetPushCredentialsParamsSendgongVersion.
 const (
-	PortalCodeRequestParamsSendgongVersionN20261211 PortalCodeRequestParamsSendgongVersion = "2026-12-11"
+	GetPushCredentialsParamsSendgongVersionN20261211 GetPushCredentialsParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalCodeRequestParamsSendgongVersion enum.
-func (e PortalCodeRequestParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the GetPushCredentialsParamsSendgongVersion enum.
+func (e GetPushCredentialsParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalCodeRequestParamsSendgongVersionN20261211:
+	case GetPushCredentialsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalCodeVerifyParamsSendgongVersion.
+// Defines values for PutPushApnsCredentialsParamsSendgongVersion.
 const (
-	PortalCodeVerifyParamsSendgongVersionN20261211 PortalCodeVerifyParamsSendgongVersion = "2026-12-11"
+	PutPushApnsCredentialsParamsSendgongVersionN20261211 PutPushApnsCredentialsParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalCodeVerifyParamsSendgongVersion enum.
-func (e PortalCodeVerifyParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the PutPushApnsCredentialsParamsSendgongVersion enum.
+func (e PutPushApnsCredentialsParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalCodeVerifyParamsSendgongVersionN20261211:
+	case PutPushApnsCredentialsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalSignInBeginParamsSendgongVersion.
+// Defines values for PutPushFcmCredentialsParamsSendgongVersion.
 const (
-	PortalSignInBeginParamsSendgongVersionN20261211 PortalSignInBeginParamsSendgongVersion = "2026-12-11"
+	PutPushFcmCredentialsParamsSendgongVersionN20261211 PutPushFcmCredentialsParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalSignInBeginParamsSendgongVersion enum.
-func (e PortalSignInBeginParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the PutPushFcmCredentialsParamsSendgongVersion enum.
+func (e PutPushFcmCredentialsParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalSignInBeginParamsSendgongVersionN20261211:
+	case PutPushFcmCredentialsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalSignInFinishParamsSendgongVersion.
+// Defines values for DeletePushCredentialsParamsSendgongVersion.
 const (
-	PortalSignInFinishParamsSendgongVersionN20261211 PortalSignInFinishParamsSendgongVersion = "2026-12-11"
+	DeletePushCredentialsParamsSendgongVersionN20261211 DeletePushCredentialsParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalSignInFinishParamsSendgongVersion enum.
-func (e PortalSignInFinishParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the DeletePushCredentialsParamsSendgongVersion enum.
+func (e DeletePushCredentialsParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalSignInFinishParamsSendgongVersionN20261211:
+	case DeletePushCredentialsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalCliDecideParamsSendgongVersion.
+// Defines values for DeletePushCredentialsParamsProvider.
 const (
-	PortalCliDecideParamsSendgongVersionN20261211 PortalCliDecideParamsSendgongVersion = "2026-12-11"
+	DeletePushCredentialsParamsProviderApns DeletePushCredentialsParamsProvider = "apns"
+	DeletePushCredentialsParamsProviderFcm  DeletePushCredentialsParamsProvider = "fcm"
 )
 
-// Valid indicates whether the value is a known member of the PortalCliDecideParamsSendgongVersion enum.
-func (e PortalCliDecideParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the DeletePushCredentialsParamsProvider enum.
+func (e DeletePushCredentialsParamsProvider) Valid() bool {
 	switch e {
-	case PortalCliDecideParamsSendgongVersionN20261211:
+	case DeletePushCredentialsParamsProviderApns:
+		return true
+	case DeletePushCredentialsParamsProviderFcm:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalCliInspectParamsSendgongVersion.
+// Defines values for ListPushDevicesParamsSendgongVersion.
 const (
-	PortalCliInspectParamsSendgongVersionN20261211 PortalCliInspectParamsSendgongVersion = "2026-12-11"
+	ListPushDevicesParamsSendgongVersionN20261211 ListPushDevicesParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalCliInspectParamsSendgongVersion enum.
-func (e PortalCliInspectParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the ListPushDevicesParamsSendgongVersion enum.
+func (e ListPushDevicesParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalCliInspectParamsSendgongVersionN20261211:
+	case ListPushDevicesParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalEmailAccountsParamsSendgongVersion.
+// Defines values for RegisterPushDeviceParamsSendgongVersion.
 const (
-	PortalEmailAccountsParamsSendgongVersionN20261211 PortalEmailAccountsParamsSendgongVersion = "2026-12-11"
+	RegisterPushDeviceParamsSendgongVersionN20261211 RegisterPushDeviceParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalEmailAccountsParamsSendgongVersion enum.
-func (e PortalEmailAccountsParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the RegisterPushDeviceParamsSendgongVersion enum.
+func (e RegisterPushDeviceParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalEmailAccountsParamsSendgongVersionN20261211:
+	case RegisterPushDeviceParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalEmailAccountConnectParamsSendgongVersion.
+// Defines values for UnregisterPushTokenParamsSendgongVersion.
 const (
-	PortalEmailAccountConnectParamsSendgongVersionN20261211 PortalEmailAccountConnectParamsSendgongVersion = "2026-12-11"
+	UnregisterPushTokenParamsSendgongVersionN20261211 UnregisterPushTokenParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalEmailAccountConnectParamsSendgongVersion enum.
-func (e PortalEmailAccountConnectParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the UnregisterPushTokenParamsSendgongVersion enum.
+func (e UnregisterPushTokenParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalEmailAccountConnectParamsSendgongVersionN20261211:
+	case UnregisterPushTokenParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalEmailAccountDisconnectParamsSendgongVersion.
+// Defines values for DeletePushDeviceParamsSendgongVersion.
 const (
-	PortalEmailAccountDisconnectParamsSendgongVersionN20261211 PortalEmailAccountDisconnectParamsSendgongVersion = "2026-12-11"
+	DeletePushDeviceParamsSendgongVersionN20261211 DeletePushDeviceParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalEmailAccountDisconnectParamsSendgongVersion enum.
-func (e PortalEmailAccountDisconnectParamsSendgongVersion) Valid() bool {
+// Valid indicates whether the value is a known member of the DeletePushDeviceParamsSendgongVersion enum.
+func (e DeletePushDeviceParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalEmailAccountDisconnectParamsSendgongVersionN20261211:
+	case DeletePushDeviceParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PortalEmailAccountDisconnectParamsProvider.
+// Defines values for PutPushSettingsParamsSendgongVersion.
 const (
-	PortalEmailAccountDisconnectParamsProviderBrevo  PortalEmailAccountDisconnectParamsProvider = "brevo"
-	PortalEmailAccountDisconnectParamsProviderResend PortalEmailAccountDisconnectParamsProvider = "resend"
+	PutPushSettingsParamsSendgongVersionN20261211 PutPushSettingsParamsSendgongVersion = "2026-12-11"
 )
 
-// Valid indicates whether the value is a known member of the PortalEmailAccountDisconnectParamsProvider enum.
-func (e PortalEmailAccountDisconnectParamsProvider) Valid() bool {
+// Valid indicates whether the value is a known member of the PutPushSettingsParamsSendgongVersion enum.
+func (e PutPushSettingsParamsSendgongVersion) Valid() bool {
 	switch e {
-	case PortalEmailAccountDisconnectParamsProviderBrevo:
-		return true
-	case PortalEmailAccountDisconnectParamsProviderResend:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalEmailAccountUpdateParamsSendgongVersion.
-const (
-	PortalEmailAccountUpdateParamsSendgongVersionN20261211 PortalEmailAccountUpdateParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalEmailAccountUpdateParamsSendgongVersion enum.
-func (e PortalEmailAccountUpdateParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalEmailAccountUpdateParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalEmailAccountUpdateParamsProvider.
-const (
-	PortalEmailAccountUpdateParamsProviderBrevo  PortalEmailAccountUpdateParamsProvider = "brevo"
-	PortalEmailAccountUpdateParamsProviderResend PortalEmailAccountUpdateParamsProvider = "resend"
-)
-
-// Valid indicates whether the value is a known member of the PortalEmailAccountUpdateParamsProvider enum.
-func (e PortalEmailAccountUpdateParamsProvider) Valid() bool {
-	switch e {
-	case PortalEmailAccountUpdateParamsProviderBrevo:
-		return true
-	case PortalEmailAccountUpdateParamsProviderResend:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalEmailAccountSigningSecretParamsSendgongVersion.
-const (
-	PortalEmailAccountSigningSecretParamsSendgongVersionN20261211 PortalEmailAccountSigningSecretParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalEmailAccountSigningSecretParamsSendgongVersion enum.
-func (e PortalEmailAccountSigningSecretParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalEmailAccountSigningSecretParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalEmailAccountSigningSecretParamsProvider.
-const (
-	PortalEmailAccountSigningSecretParamsProviderResend PortalEmailAccountSigningSecretParamsProvider = "resend"
-)
-
-// Valid indicates whether the value is a known member of the PortalEmailAccountSigningSecretParamsProvider enum.
-func (e PortalEmailAccountSigningSecretParamsProvider) Valid() bool {
-	switch e {
-	case PortalEmailAccountSigningSecretParamsProviderResend:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSupabaseHooksParamsSendgongVersion.
-const (
-	PortalSupabaseHooksParamsSendgongVersionN20261211 PortalSupabaseHooksParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSupabaseHooksParamsSendgongVersion enum.
-func (e PortalSupabaseHooksParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSupabaseHooksParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSupabaseHookCreateParamsSendgongVersion.
-const (
-	PortalSupabaseHookCreateParamsSendgongVersionN20261211 PortalSupabaseHookCreateParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSupabaseHookCreateParamsSendgongVersion enum.
-func (e PortalSupabaseHookCreateParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSupabaseHookCreateParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSupabaseHookDeleteParamsSendgongVersion.
-const (
-	PortalSupabaseHookDeleteParamsSendgongVersionN20261211 PortalSupabaseHookDeleteParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSupabaseHookDeleteParamsSendgongVersion enum.
-func (e PortalSupabaseHookDeleteParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSupabaseHookDeleteParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSupabaseHookUpdateParamsSendgongVersion.
-const (
-	PortalSupabaseHookUpdateParamsSendgongVersionN20261211 PortalSupabaseHookUpdateParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSupabaseHookUpdateParamsSendgongVersion enum.
-func (e PortalSupabaseHookUpdateParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSupabaseHookUpdateParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalInvitationAcceptParamsSendgongVersion.
-const (
-	PortalInvitationAcceptParamsSendgongVersionN20261211 PortalInvitationAcceptParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalInvitationAcceptParamsSendgongVersion enum.
-func (e PortalInvitationAcceptParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalInvitationAcceptParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalInvitationInspectParamsSendgongVersion.
-const (
-	PortalInvitationInspectParamsSendgongVersionN20261211 PortalInvitationInspectParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalInvitationInspectParamsSendgongVersion enum.
-func (e PortalInvitationInspectParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalInvitationInspectParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalKeysParamsSendgongVersion.
-const (
-	PortalKeysParamsSendgongVersionN20261211 PortalKeysParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalKeysParamsSendgongVersion enum.
-func (e PortalKeysParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalKeysParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalKeyCreateParamsSendgongVersion.
-const (
-	PortalKeyCreateParamsSendgongVersionN20261211 PortalKeyCreateParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalKeyCreateParamsSendgongVersion enum.
-func (e PortalKeyCreateParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalKeyCreateParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalKeyRevokeParamsSendgongVersion.
-const (
-	PortalKeyRevokeParamsSendgongVersionN20261211 PortalKeyRevokeParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalKeyRevokeParamsSendgongVersion enum.
-func (e PortalKeyRevokeParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalKeyRevokeParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalKeyRollParamsSendgongVersion.
-const (
-	PortalKeyRollParamsSendgongVersionN20261211 PortalKeyRollParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalKeyRollParamsSendgongVersion enum.
-func (e PortalKeyRollParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalKeyRollParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalMeParamsSendgongVersion.
-const (
-	PortalMeParamsSendgongVersionN20261211 PortalMeParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalMeParamsSendgongVersion enum.
-func (e PortalMeParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalMeParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalProfileUpdateParamsSendgongVersion.
-const (
-	PortalProfileUpdateParamsSendgongVersionN20261211 PortalProfileUpdateParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalProfileUpdateParamsSendgongVersion enum.
-func (e PortalProfileUpdateParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalProfileUpdateParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalPasskeysParamsSendgongVersion.
-const (
-	PortalPasskeysParamsSendgongVersionN20261211 PortalPasskeysParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalPasskeysParamsSendgongVersion enum.
-func (e PortalPasskeysParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalPasskeysParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalPasskeysBeginParamsSendgongVersion.
-const (
-	PortalPasskeysBeginParamsSendgongVersionN20261211 PortalPasskeysBeginParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalPasskeysBeginParamsSendgongVersion enum.
-func (e PortalPasskeysBeginParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalPasskeysBeginParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalPasskeysFinishParamsSendgongVersion.
-const (
-	PortalPasskeysFinishParamsSendgongVersionN20261211 PortalPasskeysFinishParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalPasskeysFinishParamsSendgongVersion enum.
-func (e PortalPasskeysFinishParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalPasskeysFinishParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalPasskeyRemoveParamsSendgongVersion.
-const (
-	PortalPasskeyRemoveParamsSendgongVersionN20261211 PortalPasskeyRemoveParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalPasskeyRemoveParamsSendgongVersion enum.
-func (e PortalPasskeyRemoveParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalPasskeyRemoveParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalEnvSwitchParamsSendgongVersion.
-const (
-	PortalEnvSwitchParamsSendgongVersionN20261211 PortalEnvSwitchParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalEnvSwitchParamsSendgongVersion enum.
-func (e PortalEnvSwitchParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalEnvSwitchParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalWorkspaceSwitchParamsSendgongVersion.
-const (
-	PortalWorkspaceSwitchParamsSendgongVersionN20261211 PortalWorkspaceSwitchParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalWorkspaceSwitchParamsSendgongVersion enum.
-func (e PortalWorkspaceSwitchParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalWorkspaceSwitchParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSessionsParamsSendgongVersion.
-const (
-	PortalSessionsParamsSendgongVersionN20261211 PortalSessionsParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSessionsParamsSendgongVersion enum.
-func (e PortalSessionsParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSessionsParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSessionRevokeParamsSendgongVersion.
-const (
-	PortalSessionRevokeParamsSendgongVersionN20261211 PortalSessionRevokeParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSessionRevokeParamsSendgongVersion enum.
-func (e PortalSessionRevokeParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSessionRevokeParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSignOutParamsSendgongVersion.
-const (
-	PortalSignOutParamsSendgongVersionN20261211 PortalSignOutParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSignOutParamsSendgongVersion enum.
-func (e PortalSignOutParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSignOutParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSignupParamsSendgongVersion.
-const (
-	PortalSignupParamsSendgongVersionN20261211 PortalSignupParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSignupParamsSendgongVersion enum.
-func (e PortalSignupParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSignupParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalSignupVerifyParamsSendgongVersion.
-const (
-	PortalSignupVerifyParamsSendgongVersionN20261211 PortalSignupVerifyParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalSignupVerifyParamsSendgongVersion enum.
-func (e PortalSignupVerifyParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalSignupVerifyParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalStepUpBeginParamsSendgongVersion.
-const (
-	PortalStepUpBeginParamsSendgongVersionN20261211 PortalStepUpBeginParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalStepUpBeginParamsSendgongVersion enum.
-func (e PortalStepUpBeginParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalStepUpBeginParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalStepUpCodeParamsSendgongVersion.
-const (
-	PortalStepUpCodeParamsSendgongVersionN20261211 PortalStepUpCodeParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalStepUpCodeParamsSendgongVersion enum.
-func (e PortalStepUpCodeParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalStepUpCodeParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalStepUpCodeVerifyParamsSendgongVersion.
-const (
-	PortalStepUpCodeVerifyParamsSendgongVersionN20261211 PortalStepUpCodeVerifyParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalStepUpCodeVerifyParamsSendgongVersion enum.
-func (e PortalStepUpCodeVerifyParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalStepUpCodeVerifyParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PortalStepUpFinishParamsSendgongVersion.
-const (
-	PortalStepUpFinishParamsSendgongVersionN20261211 PortalStepUpFinishParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the PortalStepUpFinishParamsSendgongVersion enum.
-func (e PortalStepUpFinishParamsSendgongVersion) Valid() bool {
-	switch e {
-	case PortalStepUpFinishParamsSendgongVersionN20261211:
+	case PutPushSettingsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -4471,81 +3982,6 @@ func (e ListRequestLogsParamsSendgongVersion) Valid() bool {
 	}
 }
 
-// Defines values for RemoveSavedCardParamsSendgongVersion.
-const (
-	RemoveSavedCardParamsSendgongVersionN20261211 RemoveSavedCardParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the RemoveSavedCardParamsSendgongVersion enum.
-func (e RemoveSavedCardParamsSendgongVersion) Valid() bool {
-	switch e {
-	case RemoveSavedCardParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListSenderIdRequestsParamsSendgongVersion.
-const (
-	ListSenderIdRequestsParamsSendgongVersionN20261211 ListSenderIdRequestsParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the ListSenderIdRequestsParamsSendgongVersion enum.
-func (e ListSenderIdRequestsParamsSendgongVersion) Valid() bool {
-	switch e {
-	case ListSenderIdRequestsParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RequestSenderIdParamsSendgongVersion.
-const (
-	RequestSenderIdParamsSendgongVersionN20261211 RequestSenderIdParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the RequestSenderIdParamsSendgongVersion enum.
-func (e RequestSenderIdParamsSendgongVersion) Valid() bool {
-	switch e {
-	case RequestSenderIdParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ReviseSenderIdRequestParamsSendgongVersion.
-const (
-	ReviseSenderIdRequestParamsSendgongVersionN20261211 ReviseSenderIdRequestParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the ReviseSenderIdRequestParamsSendgongVersion enum.
-func (e ReviseSenderIdRequestParamsSendgongVersion) Valid() bool {
-	switch e {
-	case ReviseSenderIdRequestParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WithdrawSenderIdRequestParamsSendgongVersion.
-const (
-	WithdrawSenderIdRequestParamsSendgongVersionN20261211 WithdrawSenderIdRequestParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the WithdrawSenderIdRequestParamsSendgongVersion enum.
-func (e WithdrawSenderIdRequestParamsSendgongVersion) Valid() bool {
-	switch e {
-	case WithdrawSenderIdRequestParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for SendSmsParamsSendgongVersion.
 const (
 	SendSmsParamsSendgongVersionN20261211 SendSmsParamsSendgongVersion = "2026-12-11"
@@ -4570,66 +4006,6 @@ const (
 func (e SendPersonalisedSmsParamsSendgongVersion) Valid() bool {
 	switch e {
 	case SendPersonalisedSmsParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetSpendCapParamsSendgongVersion.
-const (
-	GetSpendCapParamsSendgongVersionN20261211 GetSpendCapParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the GetSpendCapParamsSendgongVersion enum.
-func (e GetSpendCapParamsSendgongVersion) Valid() bool {
-	switch e {
-	case GetSpendCapParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetSpendCapParamsSendgongVersion.
-const (
-	SetSpendCapParamsSendgongVersionN20261211 SetSpendCapParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the SetSpendCapParamsSendgongVersion enum.
-func (e SetSpendCapParamsSendgongVersion) Valid() bool {
-	switch e {
-	case SetSpendCapParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListSupportAccessParamsSendgongVersion.
-const (
-	ListSupportAccessParamsSendgongVersionN20261211 ListSupportAccessParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the ListSupportAccessParamsSendgongVersion enum.
-func (e ListSupportAccessParamsSendgongVersion) Valid() bool {
-	switch e {
-	case ListSupportAccessParamsSendgongVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RevokeSupportAccessParamsSendgongVersion.
-const (
-	RevokeSupportAccessParamsSendgongVersionN20261211 RevokeSupportAccessParamsSendgongVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the RevokeSupportAccessParamsSendgongVersion enum.
-func (e RevokeSupportAccessParamsSendgongVersion) Valid() bool {
-	switch e {
-	case RevokeSupportAccessParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -4945,6 +4321,96 @@ const (
 func (e GetUsageOutcomesParamsSendgongVersion) Valid() bool {
 	switch e {
 	case GetUsageOutcomesParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StartVerificationParamsSendgongVersion.
+const (
+	StartVerificationParamsSendgongVersionN20261211 StartVerificationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the StartVerificationParamsSendgongVersion enum.
+func (e StartVerificationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case StartVerificationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetVerificationParamsSendgongVersion.
+const (
+	GetVerificationParamsSendgongVersionN20261211 GetVerificationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetVerificationParamsSendgongVersion enum.
+func (e GetVerificationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetVerificationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CancelVerificationParamsSendgongVersion.
+const (
+	CancelVerificationParamsSendgongVersionN20261211 CancelVerificationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CancelVerificationParamsSendgongVersion enum.
+func (e CancelVerificationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case CancelVerificationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckVerificationParamsSendgongVersion.
+const (
+	CheckVerificationParamsSendgongVersionN20261211 CheckVerificationParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CheckVerificationParamsSendgongVersion enum.
+func (e CheckVerificationParamsSendgongVersion) Valid() bool {
+	switch e {
+	case CheckVerificationParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetVerifySettingsParamsSendgongVersion.
+const (
+	GetVerifySettingsParamsSendgongVersionN20261211 GetVerifySettingsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetVerifySettingsParamsSendgongVersion enum.
+func (e GetVerifySettingsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetVerifySettingsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateVerifySettingsParamsSendgongVersion.
+const (
+	UpdateVerifySettingsParamsSendgongVersionN20261211 UpdateVerifySettingsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the UpdateVerifySettingsParamsSendgongVersion enum.
+func (e UpdateVerifySettingsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case UpdateVerifySettingsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -5341,6 +4807,21 @@ func (e SetWhatsappUnofficialSettingsParamsSendgongVersion) Valid() bool {
 	}
 }
 
+// Defines values for GetWhatsappSignupParamsSendgongVersion.
+const (
+	GetWhatsappSignupParamsSendgongVersionN20261211 GetWhatsappSignupParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetWhatsappSignupParamsSendgongVersion enum.
+func (e GetWhatsappSignupParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetWhatsappSignupParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OnboardWhatsappParamsSendgongVersion.
 const (
 	OnboardWhatsappParamsSendgongVersionN20261211 OnboardWhatsappParamsSendgongVersion = "2026-12-11"
@@ -5356,16 +4837,18 @@ func (e OnboardWhatsappParamsSendgongVersion) Valid() bool {
 	}
 }
 
-// AcceptWhatsappUnofficialRiskRequest defines model for Accept-whatsapp-unofficial-riskRequest.
+// AcceptWhatsappUnofficialRiskRequest Example: {"version":"2026-11-24.1"}
 type AcceptWhatsappUnofficialRiskRequest struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/Accept-whatsapp-unofficial-riskRequest.json
-	Schema  *string `json:"$schema,omitempty"`
-	Version string  `json:"version"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Version The version of the notice you accept, as GET .../risk-notice returned it; only the current version is accepted
+	Version string `json:"version"`
 }
 
-// AccountResponseBody defines model for AccountResponseBody.
+// AccountResponseBody Example: {"channels":[{"availableMinorDecimal":"9934","blocked":false,"channel":"sms","currency":"GHS","debtMinorDecimal":"0","frozenMinorDecimal":"0","heldMinorDecimal":"6","postedMinorDecimal":"9940","usage":[{"availableDecimal":"478","frozenDecimal":"0","heldDecimal":"2","noExpiry":true,"remainingDecimal":"480","scope":{"channel":"sms","prefixes":["233"]}}]}],"currency":"GHS","name":"BlueSprint Logistics","senderIds":["BlueSprint","notify@example.test"],"status":"active","tenantId":"0193b3d0-0001-7000-8000-00000000a001"}
 type AccountResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -5433,8 +4916,10 @@ type AppendRecipientListBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/AppendRecipientListBody.json
-	Schema *string             `json:"$schema,omitempty"`
-	Rows   *[]RecipientRowBody `json:"rows"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Rows Up to 2,000 rows a request; a list holds at most 10,000 rows in all
+	Rows *[]RecipientRowBody `json:"rows"`
 }
 
 // AttemptView defines model for AttemptView.
@@ -5454,119 +4939,45 @@ type AttemptView struct {
 	WillFallback      *bool      `json:"willFallback,omitempty"`
 }
 
-// AudienceBody defines model for AudienceBody.
+// AudienceBody Example: {"conditions":[{"op":"has_tag","value":"vip"},{"channel":"sms","op":"reachable"}]}
 type AudienceBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/AudienceBody.json
-	Schema     *string          `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Conditions Further conditions, combined by match
 	Conditions *[]ConditionBody `json:"conditions"`
-	Segment    *string          `json:"segment,omitempty"`
-	Tag        *string          `json:"tag,omitempty"`
+
+	// Exclude Leaves out contacts in any of these groups or smart groups, even when included
+	Exclude *[]AudienceRefBody `json:"exclude"`
+
+	// Include Only contacts in at least one of these groups or smart groups; each contact counts once however many it is in
+	Include *[]AudienceRefBody `json:"include"`
+
+	// Match How conditions combine: all must hold (the default), or any one
+	Match *AudienceBodyMatch `json:"match,omitempty"`
+
+	// Segment Only contacts in this saved segment (smart group); 404 if it is not yours
+	Segment *string `json:"segment,omitempty"`
+
+	// Tag Only contacts in this group (by key, the tag its members carry)
+	Tag *string `json:"tag,omitempty"`
 }
 
-// AuditActorView defines model for AuditActorView.
-type AuditActorView struct {
-	// Id The member or key id
-	Id *string `json:"id,omitempty"`
+// AudienceBodyMatch How conditions combine: all must hold (the default), or any one
+type AudienceBodyMatch string
 
-	// Kind support is Sendgong staff; system is Sendgong itself
-	Kind AuditActorViewKind `json:"kind"`
+// AudienceRefBody defines model for AudienceRefBody.
+type AudienceRefBody struct {
+	// Group A group's key
+	Group *string `json:"group,omitempty"`
 
-	// Name The member's or key's name
-	Name *string `json:"name,omitempty"`
+	// Segment A smart group's (segment's) id; 404 if it is not yours
+	Segment *string `json:"segment,omitempty"`
 }
 
-// AuditActorViewKind support is Sendgong staff; system is Sendgong itself
-type AuditActorViewKind string
-
-// AuditEntryView defines model for AuditEntryView.
-type AuditEntryView struct {
-	Action      string                    `json:"action"`
-	Actor       AuditActorView            `json:"actor"`
-	After       any                       `json:"after,omitempty"`
-	At          time.Time                 `json:"at"`
-	Before      any                       `json:"before,omitempty"`
-	Environment AuditEntryViewEnvironment `json:"environment"`
-	Id          string                    `json:"id"`
-	Reason      *string                   `json:"reason,omitempty"`
-	Target      string                    `json:"target"`
-}
-
-// AuditEntryViewEnvironment defines model for AuditEntryView.Environment.
-type AuditEntryViewEnvironment string
-
-// AuditPageView defines model for AuditPageView.
-type AuditPageView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/AuditPageView.json
-	Schema *string           `json:"$schema,omitempty"`
-	Items  *[]AuditEntryView `json:"items"`
-
-	// Next Pass as cursor for the next, older page
-	Next *string `json:"next,omitempty"`
-}
-
-// AutoTopUpChannelView defines model for AutoTopUpChannelView.
-type AutoTopUpChannelView struct {
-	AmountMinor int64 `json:"amountMinor"`
-
-	// Available false when credit is not sold on this channel
-	Available bool   `json:"available"`
-	CardId    string `json:"cardId"`
-	Channel   string `json:"channel"`
-
-	// Charging A charge is waiting for its outcome
-	Charging   bool   `json:"charging"`
-	Configured bool   `json:"configured"`
-	Currency   string `json:"currency"`
-	Enabled    bool   `json:"enabled"`
-
-	// Failures Declines in a row; three switch it off
-	Failures int64 `json:"failures"`
-	MaxMinor int64 `json:"maxMinor"`
-	MinMinor int64 `json:"minMinor"`
-
-	// Off Why it is off; empty while on
-	Off            AutoTopUpChannelViewOff `json:"off"`
-	ThresholdMinor int64                   `json:"thresholdMinor"`
-
-	// Version Send it back unchanged with an update
-	Version int64 `json:"version"`
-}
-
-// AutoTopUpChannelViewOff Why it is off; empty while on
-type AutoTopUpChannelViewOff string
-
-// AutoTopUpChargeView defines model for AutoTopUpChargeView.
-type AutoTopUpChargeView struct {
-	// AmountMinor Charged to the card, fees included
-	AmountMinor int64                    `json:"amountMinor"`
-	Channel     string                   `json:"channel"`
-	CreatedAt   time.Time                `json:"createdAt"`
-	Id          string                   `json:"id"`
-	PurchaseId  string                   `json:"purchaseId"`
-	Reason      string                   `json:"reason"`
-	SettledAt   *time.Time               `json:"settledAt"`
-	State       AutoTopUpChargeViewState `json:"state"`
-}
-
-// AutoTopUpChargeViewState defines model for AutoTopUpChargeView.State.
-type AutoTopUpChargeViewState string
-
-// AutoTopUpView defines model for AutoTopUpView.
-type AutoTopUpView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/AutoTopUpView.json
-	Schema   *string                 `json:"$schema,omitempty"`
-	Cards    *[]SavedCardView        `json:"cards"`
-	Channels *[]AutoTopUpChannelView `json:"channels"`
-	Charges  *[]AutoTopUpChargeView  `json:"charges"`
-}
-
-// BalancesResponse defines model for BalancesResponse.
+// BalancesResponse Example: {"items":[{"availableMinorDecimal":"9934","blocked":false,"channel":"sms","currency":"GHS","debtMinorDecimal":"0","frozenMinorDecimal":"0","heldMinorDecimal":"6","postedMinorDecimal":"9940","usage":[{"availableDecimal":"478","frozenDecimal":"0","heldDecimal":"2","noExpiry":true,"remainingDecimal":"480","scope":{"channel":"sms","prefixes":["233"]}}]},{"availableMinorDecimal":"2500","blocked":false,"channel":"whatsapp","currency":"GHS","debtMinorDecimal":"0","frozenMinorDecimal":"0","heldMinorDecimal":"0","postedMinorDecimal":"2500","usage":[]}]}
 type BalancesResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -5625,7 +5036,7 @@ type BatchJobView struct {
 // BatchJobViewStatus defines model for BatchJobView.Status.
 type BatchJobViewStatus string
 
-// BatchView defines model for BatchView.
+// BatchView Example: {"channel":"sms","clientRef":"promo-2026-12-14","createdAt":"2026-12-14T09:00:01.905Z","currency":"GHS","from":"BlueSprint","id":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","messages":[{"amountMinor":3,"batchId":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","id":"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15","provider":"hubtel","status":"delivered","to":"+233200000001","updatedAt":"2026-12-14T09:00:07.412Z"},{"amountMinor":3,"batchId":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","id":"0193b3d0-2003-7c3a-8f41-2b6d9e0a7c15","provider":"hubtel","status":"submitted","to":"+233200000002","updatedAt":"2026-12-14T09:00:02.118Z"}],"status":"dispatched","summary":{"delivered":1,"failed":0,"pending":1,"total":2},"totalMinor":6,"unitsPerRecipient":1}
 type BatchView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -5675,6 +5086,30 @@ type BroadcastListView struct {
 	Schema *string          `json:"$schema,omitempty"`
 	Items  *[]BroadcastView `json:"items"`
 }
+
+// BroadcastPayLinkBody defines model for BroadcastPayLinkBody.
+type BroadcastPayLinkBody struct {
+	// AmountMinor One amount for everyone, in minor units (GHS 150.00 is 15000); or amountMinorField
+	AmountMinor *int64 `json:"amountMinor,omitempty"`
+
+	// AmountMinorField The variable holding each recipient's amount, in whole minor units (a list column, or a contact field)
+	AmountMinorField *string `json:"amountMinorField,omitempty"`
+
+	// Currency GHS
+	Currency BroadcastPayLinkBodyCurrency `json:"currency"`
+
+	// Description Shown on the pay page; may use variables
+	Description *string `json:"description,omitempty"`
+
+	// ExpiresAt When every link expires: at most 30 days ahead and at least 15 minutes after the last message can start; omit for 7 days after each message starts
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+
+	// ReferenceField The variable holding each recipient's reference (your invoice number, say); by default the reference is the recipient's message clientRef, bc-{broadcast}-{row}. Each must be one your workspace has not used
+	ReferenceField *string `json:"referenceField,omitempty"`
+}
+
+// BroadcastPayLinkBodyCurrency GHS
+type BroadcastPayLinkBodyCurrency string
 
 // BroadcastPreviewView Example: {"blocked":0,"columns":["first_name","branch"],"firstStart":"2026-12-14T08:00:00Z","issues":{"duplicate":0,"invalid_email":0,"invalid_phone":0,"invalid_ref":0,"missing_values":0,"no_address":0},"lastStart":"2026-12-14T08:15:00Z","missingValues":{},"problems":[],"quiet":0,"quotes":[{"amountMinor":70,"channel":"sms","currency":"GHS","parts":1,"simulated":false}],"recipients":2,"sendable":2,"skipped":0,"unknownZone":0}
 type BroadcastPreviewView struct {
@@ -5764,8 +5199,12 @@ type BroadcastRecipientsView struct {
 	Schema *string                   `json:"$schema,omitempty"`
 	Items  *[]BroadcastRecipientView `json:"items"`
 
-	// NextAfter Pass as ?after= for the next page
+	// NextAfter Deprecated: use nextCursor
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextAfter *int64 `json:"nextAfter,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
 // BroadcastScheduleBody defines model for BroadcastScheduleBody.
@@ -5794,6 +5233,7 @@ type BroadcastScheduleBodyMode string
 
 // BroadcastSourceBody defines model for BroadcastSourceBody.
 type BroadcastSourceBody struct {
+	// Audience Example: {"conditions":[{"op":"has_tag","value":"vip"},{"channel":"sms","op":"reachable"}]}
 	Audience *AudienceBody `json:"audience,omitempty"`
 
 	// List An uploaded list (POST /v1/recipient-lists)
@@ -5805,7 +5245,9 @@ type BroadcastSpecBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/BroadcastSpecBody.json
-	Schema   *string                   `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Category As for one send; a broadcast never carries authentication codes
 	Category BroadcastSpecBodyCategory `json:"category"`
 
 	// Channels As for one send
@@ -5813,11 +5255,16 @@ type BroadcastSpecBody struct {
 	Content  Content   `json:"content"`
 
 	// ExpiresAfterSeconds Each message expires this long after it starts; omit for the default
-	ExpiresAfterSeconds *int64                 `json:"expiresAfterSeconds,omitempty"`
-	Fallback            *OutboundFallbackBody  `json:"fallback,omitempty"`
-	Metadata            *map[string]string     `json:"metadata,omitempty"`
-	OptOutLink          *bool                  `json:"optOutLink,omitempty"`
-	Schedule            *BroadcastScheduleBody `json:"schedule,omitempty"`
+	ExpiresAfterSeconds *int64                `json:"expiresAfterSeconds,omitempty"`
+	Fallback            *OutboundFallbackBody `json:"fallback,omitempty"`
+
+	// Metadata Set on every message of the broadcast and echoed on its webhooks: at most 32 keys and 1 KiB, dropped for sensitive messages
+	Metadata *map[string]string `json:"metadata,omitempty"`
+
+	// OptOutLink As for one send: a short opt-out link in every text, where it says {{opt_out_url}} or at the end. A text that uses {{opt_out_url}} needs it (problem opt_out_link_off)
+	OptOutLink *bool                  `json:"optOutLink,omitempty"`
+	PayLink    *BroadcastPayLinkBody  `json:"payLink,omitempty"`
+	Schedule   *BroadcastScheduleBody `json:"schedule,omitempty"`
 
 	// Sensitive As for one send: starts now, unspread
 	Sensitive *bool `json:"sensitive,omitempty"`
@@ -5825,10 +5272,12 @@ type BroadcastSpecBody struct {
 	// SkipMissing Skip list rows missing a variable's value instead of refusing to start
 	SkipMissing *bool               `json:"skipMissing,omitempty"`
 	Source      BroadcastSourceBody `json:"source"`
-	TrackLinks  *bool               `json:"trackLinks,omitempty"`
+
+	// TrackLinks As for one send: each http(s) URL in the text becomes a short link that counts clicks
+	TrackLinks *bool `json:"trackLinks,omitempty"`
 }
 
-// BroadcastSpecBodyCategory defines model for BroadcastSpecBody.Category.
+// BroadcastSpecBodyCategory As for one send; a broadcast never carries authentication codes
 type BroadcastSpecBodyCategory string
 
 // BroadcastView Example: {"accepted":1,"category":"utility","channels":["sms"],"clientRef":"sunday-reminder-12","createdAt":"2026-12-13T09:00:00Z","id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e51","planned":2,"processed":1,"refused":0,"schedule":"local","skipped":0,"source":"list","startedAt":"2026-12-13T09:00:00Z","status":"running","updatedAt":"2026-12-13T09:00:05Z"}
@@ -5875,10 +5324,18 @@ type BroadcastViewStatus string
 
 // ButtonParam defines model for ButtonParam.
 type ButtonParam struct {
-	Index   int64  `json:"index"`
-	SubType string `json:"subType"`
-	Value   string `json:"value"`
+	// Index The button's position in the template, 0 to 9
+	Index int64 `json:"index"`
+
+	// SubType url for a dynamic link button, copy_code for a copy-code button
+	SubType ButtonParamSubType `json:"subType"`
+
+	// Value For url, the suffix appended to the button's link (no spaces); for copy_code, the code copied, at most 15 characters
+	Value string `json:"value"`
 }
+
+// ButtonParamSubType url for a dynamic link button, copy_code for a copy-code button
+type ButtonParamSubType string
 
 // CancelResultList defines model for CancelResultList.
 type CancelResultList struct {
@@ -5900,7 +5357,7 @@ type CancelResultView struct {
 // CancelResultViewOutcome defines model for CancelResultView.Outcome.
 type CancelResultViewOutcome string
 
-// CatalogResponse defines model for CatalogResponse.
+// CatalogResponse Example: {"channel":"sms","currency":"GHS","maxCustomMinor":500000,"minCustomMinor":500,"offers":[{"active":true,"channel":"sms","creditMinor":10000,"currency":"GHS","eligibility":{"channel":"sms"},"id":"0193b3d0-1002-7c3a-8f41-2b6d9e0a7c15","kind":"money","noExpiry":true,"priceMinor":10000,"unitCount":0,"version":3},{"active":true,"channel":"sms","creditMinor":0,"currency":"GHS","eligibility":{"channel":"sms","prefixes":["233"]},"id":"0193b3d0-1011-7c3a-8f41-2b6d9e0a7c15","kind":"usage","noExpiry":true,"priceMinor":2500,"unitCount":1000,"version":1}]}
 type CatalogResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -5911,26 +5368,6 @@ type CatalogResponse struct {
 	MaxCustomMinor int64                   `json:"maxCustomMinor"`
 	MinCustomMinor int64                   `json:"minCustomMinor"`
 	Offers         *[]PaymentOfferResponse `json:"offers"`
-}
-
-// CeremonyAnswer defines model for CeremonyAnswer.
-type CeremonyAnswer struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/CeremonyAnswer.json
-	Schema     *string        `json:"$schema,omitempty"`
-	CeremonyId string         `json:"ceremonyId"`
-	Credential map[string]any `json:"credential"`
-}
-
-// CeremonyResponseBody defines model for CeremonyResponseBody.
-type CeremonyResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/CeremonyResponseBody.json
-	Schema     *string        `json:"$schema,omitempty"`
-	CeremonyId string         `json:"ceremonyId"`
-	Options    map[string]any `json:"options"`
 }
 
 // ChannelBalanceResponse defines model for ChannelBalanceResponse.
@@ -5951,11 +5388,13 @@ type ChannelSettingBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/ChannelSettingBody.json
-	Schema  *string `json:"$schema,omitempty"`
-	Enabled bool    `json:"enabled"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Enabled true to offer the channel to this workspace, false to switch it off
+	Enabled bool `json:"enabled"`
 }
 
-// ChannelsResponseBody defines model for ChannelsResponseBody.
+// ChannelsResponseBody Example: {"items":[{"channel":"whatsapp","configured":true,"enabled":true,"sandbox":false,"state":"in_use","whatsapp":{"displayPhone":"+233 20 000 0009","messagingTier":"TIER_1K","phoneNumberId":"1000000041","qualityRating":"GREEN","status":"active","verifiedName":"BlueSprint"}},{"channel":"whatsapp_unofficial","configured":true,"enabled":false,"sandbox":false,"state":"needs_sender"},{"channel":"telegram","configured":true,"enabled":true,"sandbox":false,"state":"in_use","telegram":{"status":"active","username":"bluesprint_example_bot"}},{"channel":"sms","configured":true,"enabled":true,"sandbox":false,"senderIds":["BlueSprint","notify@example.test"],"state":"in_use"},{"channel":"email","configured":true,"enabled":true,"sandbox":false,"senderIds":["BlueSprint","notify@example.test"],"state":"in_use"}]}
 type ChannelsResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -5964,21 +5403,58 @@ type ChannelsResponseBody struct {
 	Items  *[]TenantChannelView `json:"items"`
 }
 
-// ConditionBody defines model for ConditionBody.
-type ConditionBody struct {
-	Channel *ConditionBodyChannel `json:"channel,omitempty"`
-	Field   *string               `json:"field,omitempty"`
-	Op      ConditionBodyOp       `json:"op"`
-	Value   *string               `json:"value,omitempty"`
+// CheckVerificationBody Example: {"code":"123456"}
+type CheckVerificationBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/CheckVerificationBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Code The code the person entered, as sent: 4 to 10 digits
+	Code string `json:"code"`
 }
 
-// ConditionBodyChannel defines model for ConditionBody.Channel.
+// CheckVerificationResponseBody Example: {"attemptsLeft":0,"id":"0193b2c0-5d1e-7c3a-8f41-2b6d9e0a7c15","reason":"approved","status":"approved","valid":true}
+type CheckVerificationResponseBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/CheckVerificationResponseBody.json
+	Schema       *string                             `json:"$schema,omitempty"`
+	AttemptsLeft int64                               `json:"attemptsLeft"`
+	Id           string                              `json:"id"`
+	Reason       CheckVerificationResponseBodyReason `json:"reason"`
+	Status       CheckVerificationResponseBodyStatus `json:"status"`
+	Valid        bool                                `json:"valid"`
+}
+
+// CheckVerificationResponseBodyReason defines model for CheckVerificationResponseBody.Reason.
+type CheckVerificationResponseBodyReason string
+
+// CheckVerificationResponseBodyStatus defines model for CheckVerificationResponseBody.Status.
+type CheckVerificationResponseBodyStatus string
+
+// ConditionBody defines model for ConditionBody.
+type ConditionBody struct {
+	// Channel For opted_out and reachable: the channel tested
+	Channel *ConditionBodyChannel `json:"channel,omitempty"`
+
+	// Field For eq, neq, contains, gt, lt, set and unset: a field key, or name. An unknown one is 422 contact_field_unknown
+	Field *string `json:"field,omitempty"`
+
+	// Op has_tag and not_tag test membership of a group (value: its key, the tag); eq, neq, contains (text only), gt and lt (numbers and dates), set and unset test a field; opted_out and reachable (an address and no opt-out) test a channel
+	Op ConditionBodyOp `json:"op"`
+
+	// Value The group key (tag) for has_tag and not_tag; otherwise a value of the field's type (1 to 100 characters for name and contains). Not used by set, unset, opted_out and reachable
+	Value *string `json:"value,omitempty"`
+}
+
+// ConditionBodyChannel For opted_out and reachable: the channel tested
 type ConditionBodyChannel string
 
-// ConditionBodyOp defines model for ConditionBody.Op.
+// ConditionBodyOp has_tag and not_tag test membership of a group (value: its key, the tag); eq, neq, contains (text only), gt and lt (numbers and dates), set and unset test a field; opted_out and reachable (an address and no opt-out) test a channel
 type ConditionBodyOp string
 
-// ConnectWhatsappUnofficialNumberRequest defines model for Connect-whatsapp-unofficial-numberRequest.
+// ConnectWhatsappUnofficialNumberRequest Example: {"pairWith":"+233200000004"}
 type ConnectWhatsappUnofficialNumberRequest struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -5988,28 +5464,6 @@ type ConnectWhatsappUnofficialNumberRequest struct {
 	// PairWith E.164; pair by code instead of QR
 	PairWith *string `json:"pairWith,omitempty"`
 }
-
-// ConnectEmailAccountBody defines model for ConnectEmailAccountBody.
-type ConnectEmailAccountBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/ConnectEmailAccountBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// ApiKey Resend: re_…; Brevo: an API key (xkeysib-…), not an SMTP key
-	ApiKey           string                          `json:"apiKey"`
-	PlatformFallback *bool                           `json:"platformFallback,omitempty"`
-	Provider         ConnectEmailAccountBodyProvider `json:"provider"`
-
-	// RequestsPerMinute Your plan's limit; 0 uses the provider's default
-	RequestsPerMinute *int64 `json:"requestsPerMinute,omitempty"`
-
-	// SigningSecret Resend with a sending-only key: the whsec_ secret of the webhook you created
-	SigningSecret *string `json:"signingSecret,omitempty"`
-}
-
-// ConnectEmailAccountBodyProvider defines model for ConnectEmailAccountBody.Provider.
-type ConnectEmailAccountBodyProvider string
 
 // ContactAddressView defines model for ContactAddressView.
 type ContactAddressView struct {
@@ -6023,7 +5477,7 @@ type ContactAddressView struct {
 // ContactAddressViewChannel defines model for ContactAddressView.Channel.
 type ContactAddressViewChannel string
 
-// ContactBody defines model for ContactBody.
+// ContactBody Example: {"attributes":{"tier":"gold"},"email":"ama.mensah@example.test","locale":"en-GH","name":"Ama Mensah","optOuts":{"email":true},"phone":"+233200000001","tags":["accra","vip"]}
 type ContactBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6034,9 +5488,13 @@ type ContactBody struct {
 	Attributes *map[string]string `json:"attributes,omitempty"`
 
 	// Email Sets the email address; an empty string clears it
-	Email  *string `json:"email,omitempty"`
+	Email *string `json:"email,omitempty"`
+
+	// Locale A language tag such as en or fr-CI (422 if malformed). Omit to keep it
 	Locale *string `json:"locale,omitempty"`
-	Name   *string `json:"name,omitempty"`
+
+	// Name The person's name, at most 120 printable characters; runs of spaces become one. Omit to keep it
+	Name *string `json:"name,omitempty"`
 
 	// OptOuts Per channel (sms, whatsapp, telegram, email): true opts out, false opts back in
 	OptOuts *map[string]bool `json:"optOuts,omitempty"`
@@ -6044,11 +5502,11 @@ type ContactBody struct {
 	// Phone Sets the SMS and WhatsApp address
 	Phone *string `json:"phone,omitempty"`
 
-	// Tags Replaces the contact's tags
+	// Tags Replaces the contact's groups, by key (a group's key is the tag its members carry); at most 50
 	Tags *[]string `json:"tags,omitempty"`
 }
 
-// ContactFieldBody defines model for ContactFieldBody.
+// ContactFieldBody Example: {"choices":["bronze","silver","gold"],"label":"Loyalty tier","position":1,"type":"choice"}
 type ContactFieldBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6056,13 +5514,19 @@ type ContactFieldBody struct {
 	Schema *string `json:"$schema,omitempty"`
 
 	// Choices For a choice field: the allowed values
-	Choices  *[]string            `json:"choices"`
-	Label    string               `json:"label"`
-	Position *int64               `json:"position,omitempty"`
-	Type     ContactFieldBodyType `json:"type"`
+	Choices *[]string `json:"choices"`
+
+	// Label The name people see; 1 to 60 printable characters, trimmed
+	Label string `json:"label"`
+
+	// Position Where the field sorts among your fields, 0 to 49
+	Position *int64 `json:"position,omitempty"`
+
+	// Type text (at most 500 characters a value), number, date (YYYY-MM-DD) or choice. Fixed once the field exists: a different type is 409 contact_field_invalid
+	Type ContactFieldBodyType `json:"type"`
 }
 
-// ContactFieldBodyType defines model for ContactFieldBody.Type.
+// ContactFieldBodyType text (at most 500 characters a value), number, date (YYYY-MM-DD) or choice. Fixed once the field exists: a different type is 409 contact_field_invalid
 type ContactFieldBodyType string
 
 // ContactFieldView defines model for ContactFieldView.
@@ -6084,17 +5548,73 @@ type ContactFieldView struct {
 // ContactFieldViewType defines model for ContactFieldView.Type.
 type ContactFieldViewType string
 
-// ContactOptOutView defines model for ContactOptOutView.
-type ContactOptOutView struct {
-	At      time.Time               `json:"at"`
-	Channel string                  `json:"channel"`
-	Source  ContactOptOutViewSource `json:"source"`
+// ContactGroupBody Example: {"description":"Sunday choir, all voices","name":"Choir – Kumasi"}
+type ContactGroupBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ContactGroupBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Description At most 200 characters
+	Description *string `json:"description,omitempty"`
+
+	// Name 1 to 60 printable characters, unique in the workspace ignoring case (409 contact_group_invalid if taken); runs of spaces become one
+	Name string `json:"name"`
 }
 
-// ContactOptOutViewSource defines model for ContactOptOutView.Source.
+// ContactGroupView Example: {"createdAt":"2026-12-14T09:00:00Z","description":"Sunday choir, all voices","key":"choir-kumasi","members":0,"name":"Choir – Kumasi","named":true,"updatedAt":"2026-12-14T09:00:00Z"}
+type ContactGroupView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ContactGroupView.json
+	Schema      *string    `json:"$schema,omitempty"`
+	CreatedAt   *time.Time `json:"createdAt,omitempty"`
+	Description string     `json:"description"`
+
+	// Key The tag the group's members carry; fixed for the group's life
+	Key string `json:"key"`
+
+	// Members How many contacts are in the group
+	Members int64 `json:"members"`
+
+	// Name The name people see; for a tag nobody has named yet, the key
+	Name string `json:"name"`
+
+	// Named false for a tag set through the API that nobody has named yet; it is a group all the same
+	Named     bool       `json:"named"`
+	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
+}
+
+// ContactInAppItemsBody Example: {"items":[{"actionUrl":"https://kentepay.example/orders/KP-1042","body":"Your order KP-1042 is on its way.","category":"utility","createdAt":"2026-12-14T09:00:00Z","id":"0193b2c0-7b20-7c55-8d3e-2f4a6b8c0d12","messageId":"0193b2c0-5d1f-7e02-9a6b-4c8d1f3e5a27","read":false,"title":"Order shipped"},{"body":"We received your payment for KP-1041.","category":"utility","createdAt":"2026-12-13T16:30:00Z","id":"0193b2bf-1a00-7c55-8d3e-2f4a6b8c0d11","messageId":"0193b2bf-19ff-7e02-9a6b-4c8d1f3e5a26","read":true,"readAt":"2026-12-13T17:02:11Z"}],"nextCursor":"MTc2NTY0MTAwMDAwMDAwMC4wMTkzYjJiZi0xYTAwLTdjNTUtOGQzZS0yZjRhNmI4YzBkMTE","unreadCount":1}
+type ContactInAppItemsBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ContactInAppItemsBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Items Newest first, exactly as the contact's app reads them
+	Items *[]InAppItemView `json:"items"`
+
+	// NextCursor Pass as cursor for the next page; absent on the last
+	NextCursor *string `json:"nextCursor,omitempty"`
+
+	// UnreadCount The contact's unread items, capped at 999
+	UnreadCount int64 `json:"unreadCount"`
+}
+
+// ContactOptOutView defines model for ContactOptOutView.
+type ContactOptOutView struct {
+	At      time.Time `json:"at"`
+	Channel string    `json:"channel"`
+
+	// Source How the opt-out was recorded: portal (a member of your team, in the portal), api (an API key), import (a contact import), inbound (the person replied STOP) or link (the person followed a message's opt-out link)
+	Source ContactOptOutViewSource `json:"source"`
+}
+
+// ContactOptOutViewSource How the opt-out was recorded: portal (a member of your team, in the portal), api (an API key), import (a contact import), inbound (the person replied STOP) or link (the person followed a message's opt-out link)
 type ContactOptOutViewSource string
 
-// ContactView defines model for ContactView.
+// ContactView Example: {"addresses":[{"channel":"sms","status":"active","value":"+233•••••••01"},{"channel":"whatsapp","status":"active","value":"+233•••••••01"},{"channel":"email","status":"active","value":"a•••@example.test"}],"attributes":{"joined":"2025-03-01","tier":"gold"},"createdAt":"2026-10-01T08:00:00Z","locale":"en-GH","masked":true,"name":"Ama Mensah","optOuts":[{"at":"2026-11-02T10:15:00Z","channel":"email","source":"api"}],"ref":"cust_1042","tags":["accra","vip"],"updatedAt":"2026-12-14T09:00:00Z"}
 type ContactView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6115,10 +5635,207 @@ type ContactView struct {
 // Content defines model for Content.
 type Content struct {
 	Email              *EmailContent              `json:"email,omitempty"`
+	Inapp              *InAppContent              `json:"inapp,omitempty"`
+	Push               *PushContent               `json:"push,omitempty"`
 	Sms                *SMSContent                `json:"sms,omitempty"`
 	Telegram           *TelegramContent           `json:"telegram,omitempty"`
 	Whatsapp           *WhatsAppContent           `json:"whatsapp,omitempty"`
 	WhatsappUnofficial *WhatsAppUnofficialContent `json:"whatsappUnofficial,omitempty"`
+}
+
+// ConversationAssignBody Example: {"assigneeId":"0193b0a4-0000-7000-8000-0000000000a1"}
+type ConversationAssignBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ConversationAssignBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AssigneeId A member of the workspace whose role reads the inbox; null to unassign
+	AssigneeId *string `json:"assigneeId"`
+}
+
+// ConversationAssigneeView defines model for ConversationAssigneeView.
+type ConversationAssigneeView struct {
+	Id   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// ConversationAssigneesView Example: {"items":[{"id":"0193b0a4-0000-7000-8000-0000000000a1","name":"Afia Synthetic"}]}
+type ConversationAssigneesView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ConversationAssigneesView.json
+	Schema *string                     `json:"$schema,omitempty"`
+	Items  *[]ConversationAssigneeView `json:"items"`
+}
+
+// ConversationListView Example: {"items":[{"address":"+233200000001","channel":"whatsapp","contactName":"Ama","createdAt":"2026-12-14T08:55:00Z","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1c01","lastDirection":"inbound","lastInboundAt":"2026-12-14T09:12:00Z","lastMessageAt":"2026-12-14T09:12:00Z","preview":"Is my order on its way?","recipientRef":"cust_1042","status":"open","unread":2,"updatedAt":"2026-12-14T09:12:01Z","version":4,"window":{"expiresAt":"2026-12-15T09:12:00Z","freeText":true,"templateRequired":false}},{"address":"5550001","channel":"telegram","contactName":"Kofi","createdAt":"2026-12-13T17:40:01Z","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1c02","lastDirection":"outbound","lastInboundAt":"2026-12-13T17:40:00Z","lastMessageAt":"2026-12-13T17:41:30Z","preview":"Thanks, received.","recipientRef":"cust_2210","status":"open","unread":0,"updatedAt":"2026-12-13T17:41:30Z","version":3,"window":{"freeText":true,"templateRequired":false}}],"nextCursor":"eyJhdCI6IjIwMjYtMTItMTNUMTc6NDE6MzBaIiwiaWQiOiIwMTkzYjBhNC03YzFlLTdhM2ItOWYyZS01ZDRjM2IyYTFjMDIifQ"}
+type ConversationListView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ConversationListView.json
+	Schema *string             `json:"$schema,omitempty"`
+	Items  *[]ConversationView `json:"items"`
+
+	// NextCursor Pass as cursor for the next page; absent on the last
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+// ConversationMediaView defines model for ConversationMediaView.
+type ConversationMediaView struct {
+	Caption  *string `json:"caption,omitempty"`
+	Filename *string `json:"filename,omitempty"`
+	MimeType *string `json:"mimeType,omitempty"`
+
+	// Url Fetch the bytes with your API key (WhatsApp through Meta, 30 days); absent on other channels
+	Url *string `json:"url,omitempty"`
+}
+
+// ConversationMessageView defines model for ConversationMessageView.
+type ConversationMessageView struct {
+	Direction ConversationMessageViewDirection `json:"direction"`
+
+	// Expired Its content is gone: past retention, or erased
+	Expired       *bool   `json:"expired,omitempty"`
+	FailureReason *string `json:"failureReason,omitempty"`
+
+	// Id The inbound message id, or the outbound message id of a reply
+	Id    string                 `json:"id"`
+	Media *ConversationMediaView `json:"media,omitempty"`
+
+	// MemberId The member who sent a reply from the portal
+	MemberId   *string   `json:"memberId,omitempty"`
+	OccurredAt time.Time `json:"occurredAt"`
+
+	// Status A reply's delivery status
+	Status *string `json:"status,omitempty"`
+
+	// Template The template a reply sent
+	Template *string `json:"template,omitempty"`
+	Text     *string `json:"text,omitempty"`
+
+	// Type text, template, image, document, audio, video, sticker, ...
+	Type *string `json:"type,omitempty"`
+}
+
+// ConversationMessageViewDirection defines model for ConversationMessageView.Direction.
+type ConversationMessageViewDirection string
+
+// ConversationMessagesView Example: {"items":[{"direction":"inbound","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1d03","media":{"caption":"This one","mimeType":"image/jpeg","url":"/v1/inbound-messages/0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1d03/media"},"occurredAt":"2026-12-14T09:12:00Z","text":"This one","type":"image"},{"direction":"outbound","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1d02","memberId":"0193b0a4-0000-7000-8000-0000000000a1","occurredAt":"2026-12-14T09:05:00Z","status":"delivered","text":"Which item do you mean?","type":"text"},{"direction":"inbound","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1d01","occurredAt":"2026-12-14T08:55:00Z","text":"Is my order on its way?","type":"text"}]}
+type ConversationMessagesView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ConversationMessagesView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Items Newest first
+	Items      *[]ConversationMessageView `json:"items"`
+	NextCursor *string                    `json:"nextCursor,omitempty"`
+}
+
+// ConversationPing defines model for ConversationPing.
+type ConversationPing struct {
+	At time.Time `json:"at"`
+}
+
+// ConversationReplyBody Example: {"clientRef":"reply-1042-1","text":"It left our warehouse this morning."}
+type ConversationReplyBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ConversationReplyBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Category A template's category; utility when absent
+	Category *ConversationReplyBodyCategory `json:"category,omitempty"`
+
+	// ClientRef Your idempotency key for the reply; one is made up when absent
+	ClientRef *string   `json:"clientRef,omitempty"`
+	Template  *Template `json:"template,omitempty"`
+
+	// Text Free text. On WhatsApp through Meta only within 24 hours of the person's last message (409 whatsapp_window_closed after)
+	Text *string `json:"text,omitempty"`
+}
+
+// ConversationReplyBodyCategory A template's category; utility when absent
+type ConversationReplyBodyCategory string
+
+// ConversationReplyView Example: {"clientRef":"reply-1042-1","conversation":{"address":"+233200000001","assigneeId":"0193b0a4-0000-7000-8000-0000000000a1","channel":"whatsapp","contactName":"Ama","createdAt":"2026-12-14T08:55:00Z","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1c01","lastDirection":"outbound","lastInboundAt":"2026-12-14T09:12:00Z","lastMessageAt":"2026-12-14T09:12:00Z","preview":"It left our warehouse this morning.","recipientRef":"cust_1042","status":"open","unread":0,"updatedAt":"2026-12-14T09:12:01Z","version":4,"via":"+233 20 000 0009","window":{"expiresAt":"2026-12-15T09:12:00Z","freeText":true,"templateRequired":false}},"deduplicated":false,"messageId":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1d04","status":"queued"}
+type ConversationReplyView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ConversationReplyView.json
+	Schema    *string `json:"$schema,omitempty"`
+	ClientRef string  `json:"clientRef"`
+
+	// Conversation Example: {"address":"+233200000001","assigneeId":"0193b0a4-0000-7000-8000-0000000000a1","channel":"whatsapp","contactName":"Ama","createdAt":"2026-12-14T08:55:00Z","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1c01","lastDirection":"inbound","lastInboundAt":"2026-12-14T09:12:00Z","lastMessageAt":"2026-12-14T09:12:00Z","preview":"Is my order on its way?","recipientRef":"cust_1042","status":"open","unread":2,"updatedAt":"2026-12-14T09:12:01Z","version":4,"via":"+233 20 000 0009","window":{"expiresAt":"2026-12-15T09:12:00Z","freeText":true,"templateRequired":false}}
+	Conversation ConversationView `json:"conversation"`
+	Deduplicated bool             `json:"deduplicated"`
+
+	// MessageId The outbound message: follow it with GET /v1/outbound-messages/{id} and message.* events
+	MessageId string `json:"messageId"`
+	Status    string `json:"status"`
+}
+
+// ConversationView Example: {"address":"+233200000001","assigneeId":"0193b0a4-0000-7000-8000-0000000000a1","channel":"whatsapp","contactName":"Ama","createdAt":"2026-12-14T08:55:00Z","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1c01","lastDirection":"inbound","lastInboundAt":"2026-12-14T09:12:00Z","lastMessageAt":"2026-12-14T09:12:00Z","preview":"Is my order on its way?","recipientRef":"cust_1042","status":"open","unread":2,"updatedAt":"2026-12-14T09:12:01Z","version":4,"via":"+233 20 000 0009","window":{"expiresAt":"2026-12-15T09:12:00Z","freeText":true,"templateRequired":false}}
+type ConversationView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ConversationView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Address The person: a number in E.164, or a Telegram chat id
+	Address string `json:"address"`
+
+	// AssigneeId The member working it
+	AssigneeId *string                 `json:"assigneeId,omitempty"`
+	Channel    ConversationViewChannel `json:"channel"`
+
+	// ContactName The name the person shows on the channel
+	ContactName   *string                       `json:"contactName,omitempty"`
+	CreatedAt     time.Time                     `json:"createdAt"`
+	Id            string                        `json:"id"`
+	LastDirection ConversationViewLastDirection `json:"lastDirection"`
+	LastInboundAt *time.Time                    `json:"lastInboundAt,omitempty"`
+	LastMessageAt time.Time                     `json:"lastMessageAt"`
+
+	// Preview The start of the latest message
+	Preview *string `json:"preview,omitempty"`
+
+	// RecipientRef Your recipient with this address, when exactly one has it
+	RecipientRef *string                `json:"recipientRef,omitempty"`
+	Status       ConversationViewStatus `json:"status"`
+
+	// Unread Messages from the person since the last reply or read
+	Unread    int64     `json:"unread"`
+	UpdatedAt time.Time `json:"updatedAt"`
+
+	// Version Grows with every change
+	Version int64 `json:"version"`
+
+	// Via What the person wrote to: your number, or your bot's @username (on GET /v1/conversations/{id} and changes only)
+	Via    *string                `json:"via,omitempty"`
+	Window ConversationWindowView `json:"window"`
+}
+
+// ConversationViewChannel defines model for ConversationView.Channel.
+type ConversationViewChannel string
+
+// ConversationViewLastDirection defines model for ConversationView.LastDirection.
+type ConversationViewLastDirection string
+
+// ConversationViewStatus defines model for ConversationView.Status.
+type ConversationViewStatus string
+
+// ConversationWindowView defines model for ConversationWindowView.
+type ConversationWindowView struct {
+	// ExpiresAt When free text stops being allowed, on WhatsApp through Meta
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+
+	// FreeText Free text can be sent now
+	FreeText bool `json:"freeText"`
+
+	// TemplateRequired Only an approved template can be sent (WhatsApp through Meta, more than 24 hours after the person last wrote)
+	TemplateRequired bool `json:"templateRequired"`
 }
 
 // Cost defines model for Cost.
@@ -6138,6 +5855,58 @@ type CountContactsResponse struct {
 	AtLeast bool  `json:"atLeast"`
 	Count   int64 `json:"count"`
 }
+
+// CreatePayLinkResponseBody Example: {"amountMinor":150050,"createdAt":"2026-12-14T09:00:00Z","currency":"GHS","deduplicated":false,"description":"Invoice INV-2026-0142","environment":"live","expiresAt":"2026-12-21T09:00:00Z","id":"0193b2c1-7a20-7c3a-8f41-2b6d9e0a7c15","messageId":"0193b2c1-7a1f-7e02-9a6b-4c8d1f3e5a27","reference":"INV-2026-0142","status":"pending","url":"https://api.sendgong.com/p/4fK9qT2mZx8LbN3c"}
+type CreatePayLinkResponseBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/CreatePayLinkResponseBody.json
+	Schema      *string `json:"$schema,omitempty"`
+	AmountMinor int64   `json:"amountMinor"`
+
+	// BroadcastId The broadcast that sent that message, if one did
+	BroadcastId *string `json:"broadcastId,omitempty"`
+
+	// Channel mobile_money or card, once paid
+	Channel      *string                              `json:"channel,omitempty"`
+	CreatedAt    time.Time                            `json:"createdAt"`
+	Currency     string                               `json:"currency"`
+	Deduplicated bool                                 `json:"deduplicated"`
+	Description  *string                              `json:"description,omitempty"`
+	Environment  CreatePayLinkResponseBodyEnvironment `json:"environment"`
+	ExpiresAt    time.Time                            `json:"expiresAt"`
+
+	// Failure Why it failed, or evidence_mismatch when Paystack's record did not match the link (never counted as paid)
+	Failure *string `json:"failure,omitempty"`
+	Id      string  `json:"id"`
+
+	// Late Paid after it expired or was cancelled
+	Late *bool `json:"late,omitempty"`
+
+	// MessageId The message that carried it, if one did
+	MessageId *string `json:"messageId,omitempty"`
+
+	// PaidAmountMinor What Paystack received, fees included where the payer bore them
+	PaidAmountMinor *int64     `json:"paidAmountMinor,omitempty"`
+	PaidAt          *time.Time `json:"paidAt,omitempty"`
+	Reference       string     `json:"reference"`
+	SettledAt       *time.Time `json:"settledAt,omitempty"`
+
+	// Status pending: the checkout is being created; ready: payable; paid: confirmed with Paystack
+	Status CreatePayLinkResponseBodyStatus `json:"status"`
+
+	// TransactionId Paystack's transaction id, once paid
+	TransactionId *string `json:"transactionId,omitempty"`
+
+	// Url The short link to send the payer; it opens the Paystack checkout (mobile money or card)
+	Url string `json:"url"`
+}
+
+// CreatePayLinkResponseBodyEnvironment defines model for CreatePayLinkResponseBody.Environment.
+type CreatePayLinkResponseBodyEnvironment string
+
+// CreatePayLinkResponseBodyStatus pending: the checkout is being created; ready: payable; paid: confirmed with Paystack
+type CreatePayLinkResponseBodyStatus string
 
 // CreateRecipientListBody Example: {"region":"GH","rows":[{"phone":"0200000001","ref":"member-1","vars":{"branch":"Tema","first_name":"Ama"}},{"phone":"+233200000002","vars":{"branch":"Accra","first_name":"Kofi"}}]}
 type CreateRecipientListBody struct {
@@ -6193,110 +5962,6 @@ type DeliveryView struct {
 	State string `json:"state"`
 }
 
-// DeviceCodeBody Example: {"clientName":"afia-laptop"}
-type DeviceCodeBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DeviceCodeBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// ClientName Shown on the approval page, e.g. the host name
-	ClientName string `json:"clientName"`
-}
-
-// DeviceCodeResponseBody Example: {"deviceCode":"Zm9yLWRvY3Mtb25seS1ub3QtYS1yZWFsLWRldmljZS1jb2Rl","expiresIn":600,"interval":5,"userCode":"BCDF-GHJK","verificationUri":"https://portal.example.com/cli","verificationUriComplete":"https://portal.example.com/cli?code=BCDF-GHJK"}
-type DeviceCodeResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DeviceCodeResponseBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// DeviceCode Secret. Poll with it; never show it.
-	DeviceCode string `json:"deviceCode"`
-
-	// ExpiresIn Seconds the codes work
-	ExpiresIn int64 `json:"expiresIn"`
-
-	// Interval Seconds to wait between polls
-	Interval int64 `json:"interval"`
-
-	// UserCode Show it: the person types or confirms it in the portal
-	UserCode        string `json:"userCode"`
-	VerificationUri string `json:"verificationUri"`
-
-	// VerificationUriComplete The portal page with the code filled in
-	VerificationUriComplete string `json:"verificationUriComplete"`
-}
-
-// DeviceDecisionBody Example: {"approve":true,"userCode":"BCDF-GHJK"}
-type DeviceDecisionBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DeviceDecisionBody.json
-	Schema   *string `json:"$schema,omitempty"`
-	Approve  bool    `json:"approve"`
-	UserCode string  `json:"userCode"`
-}
-
-// DeviceRequestResponseBody Example: {"clientName":"afia-laptop","env":"test","expiresAt":"2026-12-12T09:10:00Z","requestedAt":"2026-12-12T09:00:00Z","scopes":["messages:send","messages:read","account:read","webhooks:manage"]}
-type DeviceRequestResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DeviceRequestResponseBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// ClientName What the terminal calls itself
-	ClientName string `json:"clientName"`
-
-	// Env The mode the key will be in: your session's
-	Env         DeviceRequestResponseBodyEnv `json:"env"`
-	ExpiresAt   time.Time                    `json:"expiresAt"`
-	RequestedAt time.Time                    `json:"requestedAt"`
-
-	// Scopes What the key will carry
-	Scopes *[]string `json:"scopes"`
-}
-
-// DeviceRequestResponseBodyEnv The mode the key will be in: your session's
-type DeviceRequestResponseBodyEnv string
-
-// DeviceTokenBody Example: {"deviceCode":"Zm9yLWRvY3Mtb25seS1ub3QtYS1yZWFsLWRldmljZS1jb2Rl"}
-type DeviceTokenBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DeviceTokenBody.json
-	Schema     *string `json:"$schema,omitempty"`
-	DeviceCode string  `json:"deviceCode"`
-}
-
-// DeviceTokenResponseBody Example: {"interval":5,"status":"pending"}
-type DeviceTokenResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DeviceTokenResponseBody.json
-	Schema *string                     `json:"$schema,omitempty"`
-	Env    *DeviceTokenResponseBodyEnv `json:"env,omitempty"`
-
-	// ExpiresAt When the key stops working
-	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
-
-	// Interval Seconds to wait before the next poll
-	Interval int64 `json:"interval"`
-
-	// Key The CLI's API key. Shown once.
-	Key *string `json:"key,omitempty"`
-
-	// Status pending and slow_down: poll again after interval seconds. approved: key is set, once.
-	Status        DeviceTokenResponseBodyStatus `json:"status"`
-	WorkspaceName *string                       `json:"workspaceName,omitempty"`
-}
-
-// DeviceTokenResponseBodyEnv defines model for DeviceTokenResponseBody.Env.
-type DeviceTokenResponseBodyEnv string
-
-// DeviceTokenResponseBodyStatus pending and slow_down: poll again after interval seconds. approved: key is set, once.
-type DeviceTokenResponseBodyStatus string
-
 // DisputeReceiptResponse defines model for DisputeReceiptResponse.
 type DisputeReceiptResponse struct {
 	DueAt *time.Time `json:"dueAt"`
@@ -6304,122 +5969,11 @@ type DisputeReceiptResponse struct {
 	State string     `json:"state"`
 }
 
-// DraftBody defines model for DraftBody.
-type DraftBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DraftBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// Body A JSON object of at most 64 KiB
-	Body any    `json:"body"`
-	Name string `json:"name"`
-}
-
-// DraftList defines model for DraftList.
-type DraftList struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DraftList.json
-	Schema *string      `json:"$schema,omitempty"`
-	Items  *[]DraftView `json:"items"`
-}
-
-// DraftView defines model for DraftView.
-type DraftView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/DraftView.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// Body The portal's draft document, as saved
-	Body          any       `json:"body"`
-	CreatedAt     time.Time `json:"createdAt"`
-	Id            string    `json:"id"`
-	Name          string    `json:"name"`
-	UpdatedAt     time.Time `json:"updatedAt"`
-	UpdatedByName string    `json:"updatedByName"`
-	Version       int64     `json:"version"`
-}
-
 // Eligibility defines model for Eligibility.
 type Eligibility struct {
 	Channel  string    `json:"channel"`
 	Classes  *[]string `json:"classes"`
 	Prefixes *[]string `json:"prefixes"`
-}
-
-// EmailAccountRemovalResponseBody defines model for EmailAccountRemovalResponseBody.
-type EmailAccountRemovalResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/EmailAccountRemovalResponseBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// WebhookRemoved false: removing the webhook Sendgong created failed; delete it in the provider's dashboard (it reaches nothing now)
-	WebhookRemoved *bool `json:"webhookRemoved,omitempty"`
-}
-
-// EmailAccountSettingsBody defines model for EmailAccountSettingsBody.
-type EmailAccountSettingsBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/EmailAccountSettingsBody.json
-	Schema           *string `json:"$schema,omitempty"`
-	PlatformFallback bool    `json:"platformFallback"`
-
-	// RequestsPerMinute 0 keeps the current budget
-	RequestsPerMinute *int64 `json:"requestsPerMinute,omitempty"`
-}
-
-// EmailAccountView defines model for EmailAccountView.
-type EmailAccountView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/EmailAccountView.json
-	Schema      *string   `json:"$schema,omitempty"`
-	ConnectedAt time.Time `json:"connectedAt"`
-
-	// KeyHint The key's last characters
-	KeyHint string `json:"keyHint"`
-
-	// Label The account as the provider names it (Brevo: company; Resend: verified domains)
-	Label *string `json:"label,omitempty"`
-
-	// LastReportAt When the account's webhook last reported (to within five minutes)
-	LastReportAt *time.Time `json:"lastReportAt,omitempty"`
-
-	// PlatformFallback Sendgong's own email providers may send when this account cannot
-	PlatformFallback  bool                     `json:"platformFallback"`
-	Provider          EmailAccountViewProvider `json:"provider"`
-	RequestsPerMinute int64                    `json:"requestsPerMinute"`
-
-	// Status awaiting_webhook: create the webhook in Resend pointing at webhookUrl, then give its signing secret
-	Status EmailAccountViewStatus `json:"status"`
-
-	// WebhookMode managed: Sendgong created the webhook with your key; manual: you created it
-	WebhookMode EmailAccountViewWebhookMode `json:"webhookMode"`
-
-	// WebhookUrl Where a webhook you manage must point. Keep it private: it carries the account's token.
-	WebhookUrl *string `json:"webhookUrl,omitempty"`
-}
-
-// EmailAccountViewProvider defines model for EmailAccountView.Provider.
-type EmailAccountViewProvider string
-
-// EmailAccountViewStatus awaiting_webhook: create the webhook in Resend pointing at webhookUrl, then give its signing secret
-type EmailAccountViewStatus string
-
-// EmailAccountViewWebhookMode managed: Sendgong created the webhook with your key; manual: you created it
-type EmailAccountViewWebhookMode string
-
-// EmailAccountsResponseBody defines model for EmailAccountsResponseBody.
-type EmailAccountsResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/EmailAccountsResponseBody.json
-	Schema *string             `json:"$schema,omitempty"`
-	Items  *[]EmailAccountView `json:"items"`
 }
 
 // EmailContent defines model for EmailContent.
@@ -6434,39 +5988,52 @@ type EmailContent struct {
 	Subject  *string        `json:"subject,omitempty"`
 	Template *EmailTemplate `json:"template,omitempty"`
 
-	// Text Plain-text body; required unless template is set
+	// Text Plain-text body; required unless template is set. Text and html together at most 512 KiB
 	Text *string `json:"text,omitempty"`
 }
 
 // EmailTemplate defines model for EmailTemplate.
 type EmailTemplate struct {
-	// Language Defaults to en
-	Language *string            `json:"language,omitempty"`
-	Name     string             `json:"name"`
-	Params   *map[string]string `json:"params,omitempty"`
+	// Language Language code of the template version; defaults to en
+	Language *string `json:"language,omitempty"`
+
+	// Name The stored email template's name (PUT /v1/templates/email)
+	Name string `json:"name"`
+
+	// Params Values of the template's {{name}} variables, by name: at most 100, each value at most 8 KiB; HTML-escaped in the HTML part
+	Params *map[string]string `json:"params,omitempty"`
 }
 
-// EmailTemplateBody defines model for EmailTemplateBody.
+// EmailTemplateBody Example: {"html":"\u003cp\u003eHi {{first_name|there}}, your order \u003cb\u003e{{order_id}}\u003c/b\u003e is on its way.\u003c/p\u003e","language":"en","subject":"Your order {{order_id}} has shipped","text":"Hi {{first_name|there}}, your order {{order_id}} is on its way."}
 type EmailTemplateBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/EmailTemplateBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// Html Variables are HTML-escaped when rendered
-	Html     *string `json:"html,omitempty"`
+	// Html Optional HTML body; variables are HTML-escaped when rendered. text and html together are at most 512 KiB
+	Html *string `json:"html,omitempty"`
+
+	// Language The template's language code; with the name, it identifies the template
 	Language *string `json:"language,omitempty"`
 
 	// Subject May contain {{variables}}
 	Subject string `json:"subject"`
-	Text    string `json:"text"`
+
+	// Text Plain-text body, with {{name}} or {{name|fallback}} variables. text and html together are at most 512 KiB
+	Text string `json:"text"`
 }
 
 // EmailTemplateRef defines model for EmailTemplateRef.
 type EmailTemplateRef struct {
-	Language *string            `json:"language,omitempty"`
-	Name     string             `json:"name"`
-	Params   *map[string]string `json:"params,omitempty"`
+	// Language The stored template's language
+	Language *string `json:"language,omitempty"`
+
+	// Name The stored email template's name (PUT /v1/templates/email/{name})
+	Name string `json:"name"`
+
+	// Params A value for each {{name}} variable, by name; a variable without a value or fallback is refused. Values are HTML-escaped in the HTML body
+	Params *map[string]string `json:"params,omitempty"`
 }
 
 // ErrorDetail defines model for ErrorDetail.
@@ -6488,10 +6055,10 @@ type ErrorModel struct {
 	// Example: https://api.sendgong.com/schemas/ErrorModel.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// Code Stable machine-readable reason, present on errors the service classifies (for example client_ref_conflict, no_deliverable_channel; on 429: rate_limited, batch_quota_exceeded, otp_cooldown, telegram_link_rate_limited, each with Retry-After). Absent on request-schema validation errors and on 401/500.
+	// Code Stable machine-readable reason: branch on it, never on detail. Always present: a specific code where one applies (client_ref_conflict, no_deliverable_channel, otp_cooldown, …), else the status's generic one (validation_failed, unauthenticated, rate_limited, internal_error, …). Every code: https://docs.sendgong.com/reference/error-codes/
 	//
 	// Example: client_ref_conflict
-	Code *string `json:"code,omitempty"`
+	Code string `json:"code"`
 
 	// Detail A human-readable explanation specific to this occurrence of the problem.
 	//
@@ -6505,6 +6072,11 @@ type ErrorModel struct {
 	//
 	// Example: https://example.com/error-log/abc123
 	Instance *string `json:"instance,omitempty"`
+
+	// RequestId The request's id, as in the X-Request-Id response header: quote it to support.
+	//
+	// Example: 0193b9a2-7c4e-7d10-9a6f-2b51c0d3e4f5
+	RequestId *string `json:"requestId,omitempty"`
 
 	// Status HTTP status code
 	//
@@ -6522,14 +6094,14 @@ type ErrorModel struct {
 	Type *string `json:"type,omitempty"`
 }
 
-// FallbackDefaultBody defines model for FallbackDefaultBody.
+// FallbackDefaultBody Example: {"channels":["whatsapp","sms"],"onAmbiguous":"stop","receiptTimeoutSeconds":{"whatsapp":600},"ttlSeconds":86400}
 type FallbackDefaultBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/FallbackDefaultBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// Channels Channels in order: whatsapp, telegram, sms
+	// Channels Distinct channels in the order to try them: whatsapp, whatsapp_unofficial, telegram, sms, email, push, inapp (at most outbound.MaxSteps, 7)
 	Channels *[]string `json:"channels"`
 
 	// OnAmbiguous What an ambiguous submit means
@@ -6553,7 +6125,7 @@ type FallbackDefaultView struct {
 	Schema   *string                     `json:"$schema,omitempty"`
 	Category FallbackDefaultViewCategory `json:"category"`
 
-	// Channels Channels in order: whatsapp, telegram, sms
+	// Channels Distinct channels in the order to try them: whatsapp, whatsapp_unofficial, telegram, sms, email, push, inapp (at most outbound.MaxSteps, 7)
 	Channels *[]string `json:"channels"`
 
 	// OnAmbiguous What an ambiguous submit means
@@ -6586,7 +6158,7 @@ type FallbackDefaultsResponseBody struct {
 	System *[]FallbackDefaultView `json:"system"`
 }
 
-// FinancialEventPage defines model for FinancialEventPage.
+// FinancialEventPage Example: {"items":[{"channel":"sms","event":"payment.fulfilled","id":"0193b3d0-1007-7c3a-8f41-2b6d9e0a7c15","occurredAt":"2026-12-14T09:01:12Z","payload":{"data":{"channel":"sms","creditMinor":"10000","currency":"GHS","eventId":"0193b3d0-1007-7c3a-8f41-2b6d9e0a7c15","feeMinor":"200","occurredAt":"2026-12-14T09:01:12Z","priceMinor":"10000","purchaseId":"0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15","quoteId":"0193b3d0-1001-7c3a-8f41-2b6d9e0a7c15","totalMinor":"10200","unitCount":"0"},"event":"payment.fulfilled","version":1},"purchaseId":"0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15","version":1}]}
 type FinancialEventPage struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6607,7 +6179,7 @@ type FinancialEventResponse struct {
 	Version    int64     `json:"version"`
 }
 
-// FinancialReplayResponse defines model for FinancialReplayResponse.
+// FinancialReplayResponse Example: {"deliveryId":"0193b3d0-7201-7c3a-8f41-2b6d9e0a7c15","eventId":"0193b3d0-1007-7c3a-8f41-2b6d9e0a7c15"}
 type FinancialReplayResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6615,65 +6187,6 @@ type FinancialReplayResponse struct {
 	Schema     *string `json:"$schema,omitempty"`
 	DeliveryId string  `json:"deliveryId"`
 	EventId    string  `json:"eventId"`
-}
-
-// GoLiveApplicationView defines model for GoLiveApplicationView.
-type GoLiveApplicationView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/GoLiveApplicationView.json
-	Schema    *string               `json:"$schema,omitempty"`
-	CreatedAt time.Time             `json:"createdAt"`
-	DecidedAt *time.Time            `json:"decidedAt,omitempty"`
-	Details   GoLiveDetailsBody     `json:"details"`
-	Documents *[]GoLiveDocumentView `json:"documents"`
-	Id        string                `json:"id"`
-
-	// Missing What a submission still lacks, by field
-	Missing *[]string `json:"missing"`
-
-	// ReviewNote What to change, or why it was rejected
-	ReviewNote  *string                    `json:"reviewNote,omitempty"`
-	State       GoLiveApplicationViewState `json:"state"`
-	SubmittedAt *time.Time                 `json:"submittedAt,omitempty"`
-	UpdatedAt   time.Time                  `json:"updatedAt"`
-
-	// Version Send it back with a save; a save over a newer version is refused
-	Version int64 `json:"version"`
-}
-
-// GoLiveApplicationViewState defines model for GoLiveApplicationView.State.
-type GoLiveApplicationViewState string
-
-// GoLiveDetailsBody defines model for GoLiveDetailsBody.
-type GoLiveDetailsBody struct {
-	Address            *string        `json:"address,omitempty"`
-	Country            *string        `json:"country,omitempty"`
-	LegalName          *string        `json:"legalName,omitempty"`
-	MonthlyVolume      *int64         `json:"monthlyVolume,omitempty"`
-	RegistrationNumber *string        `json:"registrationNumber,omitempty"`
-	SampleMessages     *[]string      `json:"sampleMessages"`
-	UseCases           *[]UseCaseBody `json:"useCases"`
-	Website            *string        `json:"website,omitempty"`
-}
-
-// GoLiveDocumentView defines model for GoLiveDocumentView.
-type GoLiveDocumentView struct {
-	Id         string    `json:"id"`
-	MimeType   string    `json:"mimeType"`
-	Name       string    `json:"name"`
-	Size       int64     `json:"size"`
-	UploadedAt time.Time `json:"uploadedAt"`
-}
-
-// GoLiveStatusView defines model for GoLiveStatusView.
-type GoLiveStatusView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/GoLiveStatusView.json
-	Schema      *string                `json:"$schema,omitempty"`
-	Application *GoLiveApplicationView `json:"application,omitempty"`
-	Live        bool                   `json:"live"`
 }
 
 // GrantReceiptResponse defines model for GrantReceiptResponse.
@@ -6689,34 +6202,98 @@ type GrantReceiptResponse struct {
 	VerifiedAt            time.Time `json:"verifiedAt"`
 }
 
+// GroupMembersBody Example: {"audience":{"exclude":[{"group":"leaders"}],"include":[{"group":"youth"},{"segment":"0193b3d0-3002-7c3a-8f41-2b6d9e0a7c15"}]}}
+type GroupMembersBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/GroupMembersBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Audience Example: {"conditions":[{"op":"has_tag","value":"vip"},{"channel":"sms","op":"reachable"}]}
+	Audience *AudienceBody `json:"audience,omitempty"`
+
+	// Refs The contacts, by ref (1 to 1,000). Give refs or audience, not both
+	Refs *[]string `json:"refs"`
+}
+
+// GroupMembershipView Example: {"capped":false,"changed":120,"full":0,"unmatched":0}
+type GroupMembershipView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/GroupMembershipView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Capped The audience was larger than one call changes: call again to go on (contacts already changed are skipped)
+	Capped bool `json:"capped"`
+
+	// Changed Contacts that joined (or left) the group
+	Changed int64 `json:"changed"`
+
+	// Full Contacts not added: already in 50 groups
+	Full int64 `json:"full"`
+
+	// Unmatched Refs that name no contact
+	Unmatched int64 `json:"unmatched"`
+}
+
 // HeaderParam defines model for HeaderParam.
 type HeaderParam struct {
+	// Link An https link of at most 2048 characters to the image, video or document of a media header. Give text or link, not both
 	Link *string `json:"link,omitempty"`
+
+	// Text The value of a text header's variable. Give text or link, not both
 	Text *string `json:"text,omitempty"`
 }
 
-// ImportBody defines model for ImportBody.
+// Hint defines model for Hint.
+type Hint struct {
+	BundleId    *string `json:"bundleId,omitempty"`
+	ClientEmail *string `json:"clientEmail,omitempty"`
+	Environment *string `json:"environment,omitempty"`
+	KeyId       *string `json:"keyId,omitempty"`
+	ProjectId   *string `json:"projectId,omitempty"`
+	TeamId      *string `json:"teamId,omitempty"`
+}
+
+// ImportBody Example: {"addTags":["import-2026-12"],"rows":[{"attributes":{"tier":"gold"},"email":"ama.mensah@example.test","locale":"en-GH","name":"Ama Mensah","phone":"+233200000001","ref":"cust_1042","tags":["vip"]},{"attributes":{"tier":"silver"},"name":"Kofi Boateng","phone":"+233200000002","ref":"cust_2210"},{"attributes":{"shoe_size":"38"},"name":"Efua Owusu","phone":"+233200000003","ref":"cust_3307"}]}
 type ImportBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/ImportBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// AddTags Tags added to every imported contact
-	AddTags *[]string        `json:"addTags"`
-	Rows    *[]ImportRowBody `json:"rows"`
+	// AddTags Groups (by key) every imported contact joins
+	AddTags *[]string `json:"addTags"`
+
+	// Rows 1 to 10,000 contacts, applied in order; a refused row is reported by line and the rest go on
+	Rows *[]ImportRowBody `json:"rows"`
 }
 
 // ImportRowBody defines model for ImportRowBody.
 type ImportRowBody struct {
+	// Attributes Field values by key, as a patch: an empty value clears a field
 	Attributes *map[string]string `json:"attributes,omitempty"`
-	Email      *string            `json:"email,omitempty"`
-	Locale     *string            `json:"locale,omitempty"`
-	Name       *string            `json:"name,omitempty"`
-	OptOuts    *map[string]bool   `json:"optOuts,omitempty"`
-	Phone      *string            `json:"phone,omitempty"`
-	Ref        string             `json:"ref"`
-	Tags       *[]string          `json:"tags"`
+
+	// Email Sets the email address; an empty string clears it
+	Email *string `json:"email,omitempty"`
+
+	// Locale A language tag such as en or fr-CI
+	Locale *string `json:"locale,omitempty"`
+
+	// Name As for PUT /v1/contacts/{ref}
+	Name *string `json:"name,omitempty"`
+
+	// OptOuts Per channel (sms, whatsapp, telegram, email): true opts out (source import), false opts back in
+	OptOuts *map[string]bool `json:"optOuts,omitempty"`
+
+	// Phone Sets the SMS and WhatsApp address; E.164, or national for your workspace's region
+	Phone *string `json:"phone,omitempty"`
+
+	// Ref Your id for the contact (A-Z a-z 0-9 _ : . -, not a phone number or email); the row creates or updates this contact
+	Ref string `json:"ref"`
+
+	// Tags Replaces the contact's groups by key (with addTags added); at most 50 in all
+	Tags *[]string `json:"tags"`
 }
 
 // ImportRowError defines model for ImportRowError.
@@ -6725,7 +6302,7 @@ type ImportRowError struct {
 	Line int64  `json:"line"`
 }
 
-// ImportView defines model for ImportView.
+// ImportView Example: {"created":2,"createdAt":"2026-12-14T09:00:00Z","errors":[{"code":"contact_field_unknown","line":3}],"failed":1,"finishedAt":"2026-12-14T09:00:04Z","id":"0193b3d0-3001-7c3a-8f41-2b6d9e0a7c15","processed":3,"status":"done","total":3,"updated":0}
 type ImportView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6748,147 +6325,148 @@ type ImportView struct {
 // ImportViewStatus defines model for ImportView.Status.
 type ImportViewStatus string
 
-// InboundMessageView defines model for InboundMessageView.
+// InAppContent defines model for InAppContent.
+type InAppContent struct {
+	// ActionUrl An https link the inbox opens when the message is chosen
+	ActionUrl *string `json:"actionUrl,omitempty"`
+
+	// Body 1 to 4000 characters of plain text
+	Body string `json:"body"`
+
+	// Data At most 20 string pairs, 3000 bytes in all, for your app
+	Data *map[string]string `json:"data,omitempty"`
+
+	// Title At most 256 characters
+	Title *string `json:"title,omitempty"`
+}
+
+// InAppFeedBody Example: {"data":[{"body":"Your order KP-1042 is on its way.","category":"utility","createdAt":"2026-12-14T09:00:00Z","id":"0193b2c0-7b20-7c55-8d3e-2f4a6b8c0d12","messageId":"0193b2c0-5d1f-7e02-9a6b-4c8d1f3e5a27","read":false,"title":"Order shipped"}],"nextCursor":"MTc2NTcwMjgwMDAwMDAwMC4wMTkzYjJjMA","unreadCount":1}
+type InAppFeedBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/InAppFeedBody.json
+	Schema *string          `json:"$schema,omitempty"`
+	Data   *[]InAppItemView `json:"data"`
+
+	// NextCursor Pass as cursor for the next page; absent on the last
+	NextCursor *string `json:"nextCursor,omitempty"`
+
+	// UnreadCount Capped at 999
+	UnreadCount int64 `json:"unreadCount"`
+}
+
+// InAppItemView Example: {"actionUrl":"https://kentepay.example/orders/KP-1042","body":"Your order KP-1042 is on its way.","category":"utility","createdAt":"2026-12-14T09:00:00Z","data":{"orderId":"KP-1042"},"id":"0193b2c0-7b20-7c55-8d3e-2f4a6b8c0d12","messageId":"0193b2c0-5d1f-7e02-9a6b-4c8d1f3e5a27","read":false,"title":"Order shipped"}
+type InAppItemView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/InAppItemView.json
+	Schema    *string               `json:"$schema,omitempty"`
+	ActionUrl *string               `json:"actionUrl,omitempty"`
+	Body      string                `json:"body"`
+	Category  InAppItemViewCategory `json:"category"`
+	CreatedAt time.Time             `json:"createdAt"`
+	Data      *map[string]string    `json:"data,omitempty"`
+	Id        string                `json:"id"`
+
+	// MessageId The outbound message that carried it
+	MessageId string     `json:"messageId"`
+	Read      bool       `json:"read"`
+	ReadAt    *time.Time `json:"readAt,omitempty"`
+	Title     *string    `json:"title,omitempty"`
+}
+
+// InAppItemViewCategory defines model for InAppItemView.Category.
+type InAppItemViewCategory string
+
+// InAppPing defines model for InAppPing.
+type InAppPing struct {
+	At time.Time `json:"at"`
+}
+
+// InAppReadAllBody Example: {"marked":3,"more":false}
+type InAppReadAllBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/InAppReadAllBody.json
+	Schema *string `json:"$schema,omitempty"`
+	Marked int64   `json:"marked"`
+
+	// More True when unread items remain past this call's 200: call again
+	More bool `json:"more"`
+}
+
+// InAppTokenView Example: {"expiresAt":"2026-12-14T10:00:00Z","recipientRef":"cust_8812","token":"sgit_c3ludGhldGljLXN1YnNjcmliZXItdG9rZW4tZm9yLWRvY3M"}
+type InAppTokenView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/InAppTokenView.json
+	Schema       *string   `json:"$schema,omitempty"`
+	ExpiresAt    time.Time `json:"expiresAt"`
+	RecipientRef string    `json:"recipientRef"`
+
+	// Token Give it to the contact's app only: it reads this contact's inbox and nothing else
+	Token string `json:"token"`
+}
+
+// InAppUnreadBody Example: {"unreadCount":3}
+type InAppUnreadBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/InAppUnreadBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// UnreadCount Capped at 999
+	UnreadCount int64 `json:"unreadCount"`
+}
+
+// InboundMessageView Example: {"channel":"whatsapp","from":"+233200000001","id":"0193b3d0-6001-7c3a-8f41-2b6d9e0a7c15","media":{"caption":"Here is the damaged parcel","mimeType":"image/jpeg","sha256":"3b7c9e1f0a2d4c6e8b0a1c3e5f7d9b2a4c6e8f0a1b3d5f7e9c2a4b6d8f0e1c3a","url":"/v1/inbound-messages/0193b3d0-6001-7c3a-8f41-2b6d9e0a7c15/media"},"receivedAt":"2026-12-14T09:12:00Z","replyTo":{"messageId":null,"providerMessageId":"wamid.SYNTHETIC0042"},"sender":"1000000041","text":"Here is the damaged parcel","type":"image"}
 type InboundMessageView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/InboundMessageView.json
-	Schema  *string `json:"$schema,omitempty"`
-	Channel string  `json:"channel"`
+	Schema  *string                   `json:"$schema,omitempty"`
+	Channel InboundMessageViewChannel `json:"channel"`
 
 	// Detail Location or contacts, as WhatsApp sent them
 	Detail any `json:"detail,omitempty"`
 
-	// From The sender's number in E.164
-	From       string    `json:"from"`
-	Id         string    `json:"id"`
-	Media      MediaView `json:"media"`
-	ReceivedAt time.Time `json:"receivedAt"`
-	ReplyTo    ReplyTo   `json:"replyTo"`
+	// From The sender's number in E.164, or a Telegram chat id
+	From       string     `json:"from"`
+	Id         string     `json:"id"`
+	Media      *MediaView `json:"media,omitempty"`
+	ReceivedAt time.Time  `json:"receivedAt"`
+	ReplyTo    *ReplyTo   `json:"replyTo,omitempty"`
 
-	// Sender Your WhatsApp phone number id that received it
+	// Sender What received it: your WhatsApp phone number id, your linked-device number, or your Telegram bot's @username
 	Sender string  `json:"sender"`
 	Text   *string `json:"text"`
 	Type   string  `json:"type"`
 }
 
-// InvitationTokenBody defines model for InvitationTokenBody.
-type InvitationTokenBody struct {
+// InboundMessageViewChannel defines model for InboundMessageView.Channel.
+type InboundMessageViewChannel string
+
+// InboxSummaryView Example: {"mine":3,"open":14,"unread":5}
+type InboxSummaryView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/InvitationTokenBody.json
-	Schema *string `json:"$schema,omitempty"`
-	Token  string  `json:"token"`
-}
-
-// InvitationView defines model for InvitationView.
-type InvitationView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/InvitationView.json
-	Schema    *string            `json:"$schema,omitempty"`
-	CreatedAt time.Time          `json:"createdAt"`
-	Email     string             `json:"email"`
-	ExpiresAt time.Time          `json:"expiresAt"`
-	Id        string             `json:"id"`
-	InvitedBy string             `json:"invitedBy"`
-	Role      InvitationViewRole `json:"role"`
-}
-
-// InvitationViewRole defines model for InvitationView.Role.
-type InvitationViewRole string
-
-// InviteBody defines model for InviteBody.
-type InviteBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/InviteBody.json
-	Schema *string        `json:"$schema,omitempty"`
-	Email  string         `json:"email"`
-	Role   InviteBodyRole `json:"role"`
-}
-
-// InviteBodyRole defines model for InviteBody.Role.
-type InviteBodyRole string
-
-// InvoicePage defines model for InvoicePage.
-type InvoicePage struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/InvoicePage.json
-	Schema     *string        `json:"$schema,omitempty"`
-	Items      *[]InvoiceView `json:"items"`
-	NextCursor *string        `json:"nextCursor,omitempty"`
-}
-
-// InvoiceView defines model for InvoiceView.
-type InvoiceView struct {
-	Channel    string     `json:"channel"`
-	CreatedAt  time.Time  `json:"createdAt"`
-	Currency   string     `json:"currency"`
-	IssuedAt   *time.Time `json:"issuedAt,omitempty"`
-	Number     *string    `json:"number,omitempty"`
-	PurchaseId string     `json:"purchaseId"`
-
-	// State pending until invoice-me issues it; failed needs support
-	State InvoiceViewState `json:"state"`
-
-	// TotalMinor What was paid, fees included
-	TotalMinor int64 `json:"totalMinor"`
-}
-
-// InvoiceViewState pending until invoice-me issues it; failed needs support
-type InvoiceViewState string
-
-// IssuedWorkspaceKeyResponseBody defines model for IssuedWorkspaceKeyResponseBody.
-type IssuedWorkspaceKeyResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/IssuedWorkspaceKeyResponseBody.json
+	// Example: https://api.sendgong.com/schemas/InboxSummaryView.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// ApiVersion The dated API version the key is pinned to: requests without a Sendgong-Version header run on it
-	ApiVersion string `json:"apiVersion"`
-	CreatedAt  string `json:"createdAt"`
+	// Capped Counts stop at 1000: read them as at least
+	Capped *bool `json:"capped,omitempty"`
 
-	// Env test keys act on the workspace's test mode; live keys send for real
-	Env       IssuedWorkspaceKeyResponseBodyEnv `json:"env"`
-	ExpiresAt *string                           `json:"expiresAt,omitempty"`
-	Id        string                            `json:"id"`
+	// Mine Open conversations assigned to you (signed-in members)
+	Mine int64 `json:"mine"`
 
-	// Key Plaintext key. Shown once.
-	Key    string `json:"key"`
-	Lookup string `json:"lookup"`
-	Name   string `json:"name"`
+	// Open Open conversations
+	Open int64 `json:"open"`
 
-	// Prefix The key's public part, e.g. sg_live_AbC123, to recognise it by
-	Prefix    string    `json:"prefix"`
-	RevokedAt *string   `json:"revokedAt,omitempty"`
-	Scopes    *[]string `json:"scopes"`
+	// Unread Open conversations with unread messages
+	Unread int64 `json:"unread"`
 }
 
-// IssuedWorkspaceKeyResponseBodyEnv test keys act on the workspace's test mode; live keys send for real
-type IssuedWorkspaceKeyResponseBodyEnv string
-
-// ItemsOfSenderRequestView defines model for ItemsOfSenderRequestView.
-type ItemsOfSenderRequestView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/ItemsOfSenderRequestView.json
-	Schema *string              `json:"$schema,omitempty"`
-	Items  *[]SenderRequestView `json:"items"`
-}
-
-// ItemsOfSupportGrantView defines model for ItemsOfSupportGrantView.
-type ItemsOfSupportGrantView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/ItemsOfSupportGrantView.json
-	Schema *string             `json:"$schema,omitempty"`
-	Items  *[]SupportGrantView `json:"items"`
-}
-
-// JournalPage defines model for JournalPage.
+// JournalPage Example: {"items":[{"accountId":"0193b3d0-1004-7c3a-8f41-2b6d9e0a7c15","actor":"outbound","channel":"sms","createdAt":"2026-12-14T09:10:04Z","id":"0193b3d0-7001-7c3a-8f41-2b6d9e0a7c15","kind":"capture","lotId":"0193b3d0-1005-7c3a-8f41-2b6d9e0a7c15","messageId":"0193b3d0-100a-7c3a-8f41-2b6d9e0a7c15","operationId":"0193b3d0-7002-7c3a-8f41-2b6d9e0a7c15","quantityDecimal":"3","reason":"outbound attempt outcome","resource":"money","sourceKey":"0193b3d0-1009-7c3a-8f41-2b6d9e0a7c15:0193b3d0-7003-7c3a-8f41-2b6d9e0a7c15"},{"accountId":"0193b3d0-1004-7c3a-8f41-2b6d9e0a7c15","actor":"verified-payment","channel":"sms","createdAt":"2026-12-14T09:01:12Z","id":"0193b3d0-7004-7c3a-8f41-2b6d9e0a7c15","kind":"grant","lotId":"0193b3d0-1005-7c3a-8f41-2b6d9e0a7c15","messageId":"00000000-0000-0000-0000-000000000000","operationId":"0193b3d0-1006-7c3a-8f41-2b6d9e0a7c15","quantityDecimal":"10000","reason":"verified customer payment","resource":"money","sourceKey":"purchase:0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15"}],"nextCursor":"eyJjcmVhdGVkQXQiOiIyMDI2LTEyLTE0VDA5OjAxOjEyWiIsImlkIjoiMDE5M2IzZDAtNzAwNC03YzNhLThmNDEtMmI2ZDllMGE3YzE1In0"}
 type JournalPage struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6900,19 +6478,21 @@ type JournalPage struct {
 
 // JournalResponse defines model for JournalResponse.
 type JournalResponse struct {
-	AccountId       string    `json:"accountId"`
-	Actor           string    `json:"actor"`
-	Channel         string    `json:"channel"`
-	CreatedAt       time.Time `json:"createdAt"`
-	Id              string    `json:"id"`
-	Kind            string    `json:"kind"`
-	LotId           string    `json:"lotId"`
-	MessageId       string    `json:"messageId"`
-	OperationId     string    `json:"operationId"`
-	QuantityDecimal string    `json:"quantityDecimal"`
-	Reason          string    `json:"reason"`
-	Resource        string    `json:"resource"`
-	SourceKey       string    `json:"sourceKey"`
+	AccountId string    `json:"accountId"`
+	Actor     string    `json:"actor"`
+	Channel   string    `json:"channel"`
+	CreatedAt time.Time `json:"createdAt"`
+	Id        string    `json:"id"`
+	Kind      string    `json:"kind"`
+	LotId     string    `json:"lotId"`
+
+	// MessageId The message the entry is for; absent when no message caused it
+	MessageId       *string `json:"messageId,omitempty"`
+	OperationId     string  `json:"operationId"`
+	QuantityDecimal string  `json:"quantityDecimal"`
+	Reason          string  `json:"reason"`
+	Resource        string  `json:"resource"`
+	SourceKey       string  `json:"sourceKey"`
 }
 
 // LedgerEntryView defines model for LedgerEntryView.
@@ -6926,7 +6506,7 @@ type LedgerEntryView struct {
 	Ref         *string `json:"ref,omitempty"`
 }
 
-// ListContactFieldsResponse defines model for List-contact-fieldsResponse.
+// ListContactFieldsResponse Example: {"items":[{"choices":["bronze","silver","gold"],"deleting":false,"key":"tier","label":"Loyalty tier","position":1,"type":"choice"},{"choices":[],"deleting":false,"key":"joined","label":"Joined on","position":2,"type":"date"}]}
 type ListContactFieldsResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6935,7 +6515,16 @@ type ListContactFieldsResponse struct {
 	Items  *[]ContactFieldView `json:"items"`
 }
 
-// ListContactImportsResponse defines model for List-contact-importsResponse.
+// ListContactGroupsResponse Example: {"items":[{"createdAt":"2026-12-14T09:00:00Z","description":"Sunday choir, all voices","key":"choir-kumasi","members":48,"name":"Choir – Kumasi","named":true,"updatedAt":"2026-12-14T09:00:00Z"},{"description":"","key":"vip","members":12,"name":"vip","named":false}]}
+type ListContactGroupsResponse struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/List-contact-groupsResponse.json
+	Schema *string             `json:"$schema,omitempty"`
+	Items  *[]ContactGroupView `json:"items"`
+}
+
+// ListContactImportsResponse Example: {"items":[{"created":2,"createdAt":"2026-12-14T09:00:00Z","errors":[{"code":"contact_field_unknown","line":3}],"failed":1,"finishedAt":"2026-12-14T09:00:04Z","id":"0193b3d0-3001-7c3a-8f41-2b6d9e0a7c15","processed":3,"status":"done","total":3,"updated":0}]}
 type ListContactImportsResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6944,7 +6533,7 @@ type ListContactImportsResponse struct {
 	Items  *[]ImportView `json:"items"`
 }
 
-// ListContactSegmentsResponse defines model for List-contact-segmentsResponse.
+// ListContactSegmentsResponse Example: {"items":[{"conditions":[{"field":"tier","op":"eq","value":"gold"},{"op":"has_tag","value":"accra"},{"channel":"whatsapp","op":"reachable"}],"createdAt":"2026-12-01T10:00:00Z","id":"0193b3d0-3002-7c3a-8f41-2b6d9e0a7c15","match":"all","name":"Gold members in Accra","updatedAt":"2026-12-10T12:00:00Z"}]}
 type ListContactSegmentsResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6953,17 +6542,23 @@ type ListContactSegmentsResponse struct {
 	Items  *[]SegmentView `json:"items"`
 }
 
-// ListContactsResponse defines model for List-contactsResponse.
+// ListContactsResponse Example: {"items":[{"addresses":[{"channel":"sms","status":"active","value":"+233•••••••01"},{"channel":"whatsapp","status":"active","value":"+233•••••••01"},{"channel":"email","status":"active","value":"a•••@example.test"}],"attributes":{"joined":"2025-03-01","tier":"gold"},"createdAt":"2026-10-01T08:00:00Z","locale":"en-GH","masked":true,"name":"Ama Mensah","optOuts":[{"at":"2026-11-02T10:15:00Z","channel":"email","source":"api"}],"ref":"cust_1042","tags":["accra","vip"],"updatedAt":"2026-12-14T09:00:00Z"}]}
 type ListContactsResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/List-contactsResponse.json
 	Schema *string        `json:"$schema,omitempty"`
 	Items  *[]ContactView `json:"items"`
-	Next   *string        `json:"next,omitempty"`
+
+	// Next Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Next *string `json:"next,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListOutboundResponseBody Example: {"items":[{"category":"authentication","channels":["whatsapp","sms"],"clientRef":"login-7f3a9c10","content":{"redacted":true,"whatsappTemplate":"login_code"},"cost":{"amountMinor":0,"currency":"GHS"},"createdAt":"2026-09-27T10:00:00Z","expiresAt":"2026-09-27T10:10:00Z","id":"0192f6c1-9a2b-7c3d-8e4f-5a6b7c8d9e0f","recipientRef":"cust_01J9Z8K2M4","sandbox":false,"sensitive":true,"status":"sending","updatedAt":"2026-09-27T10:00:01Z"},{"category":"utility","channels":["sms"],"clientRef":"order-1041-shipped","content":null,"cost":{"amountMinor":9,"currency":"GHS"},"createdAt":"2026-09-26T09:00:00Z","expiresAt":"2026-09-27T09:00:00Z","finalChannel":"sms","finalizedAt":"2026-09-26T09:00:04Z","id":"0192f6c1-8a2b-7c3d-8e4f-5a6b7c8d9e0e","recipientErased":true,"recipientRef":"cust_01J9Z8K2M3","sandbox":false,"sensitive":false,"status":"delivered","updatedAt":"2026-09-26T09:00:04Z"}],"nextAfter":"0192f6c1-8a2b-7c3d-8e4f-5a6b7c8d9e0e"}
+// ListOutboundResponseBody Example: {"items":[{"category":"authentication","channels":["whatsapp","sms"],"clientRef":"login-7f3a9c10","content":{"redacted":true,"whatsappTemplate":"login_code"},"cost":{"amountMinor":0,"currency":"GHS"},"createdAt":"2026-09-27T10:00:00Z","expiresAt":"2026-09-27T10:10:00Z","id":"0192f6c1-9a2b-7c3d-8e4f-5a6b7c8d9e0f","recipientRef":"cust_01J9Z8K2M4","sandbox":false,"sensitive":true,"status":"sending","updatedAt":"2026-09-27T10:00:01Z"},{"category":"utility","channels":["sms"],"clientRef":"order-1041-shipped","content":null,"cost":{"amountMinor":9,"currency":"GHS"},"createdAt":"2026-09-26T09:00:00Z","expiresAt":"2026-09-27T09:00:00Z","finalChannel":"sms","finalizedAt":"2026-09-26T09:00:04Z","id":"0192f6c1-8a2b-7c3d-8e4f-5a6b7c8d9e0e","recipientErased":true,"recipientRef":"cust_01J9Z8K2M3","sandbox":false,"sensitive":false,"status":"delivered","updatedAt":"2026-09-26T09:00:04Z"}],"nextAfter":"0192f6c1-8a2b-7c3d-8e4f-5a6b7c8d9e0e","nextCursor":"0192f6c1-8a2b-7c3d-8e4f-5a6b7c8d9e0e"}
 type ListOutboundResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6971,11 +6566,15 @@ type ListOutboundResponseBody struct {
 	Schema *string                `json:"$schema,omitempty"`
 	Items  *[]OutboundMessageView `json:"items"`
 
-	// NextAfter Pass as ?after= to fetch the next page
+	// NextAfter Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextAfter *string `json:"nextAfter,omitempty"`
+
+	// NextCursor Pass as ?cursor= (with the same filters) for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponseBatchViewBody defines model for ListResponseBatchViewBody.
+// ListResponseBatchViewBody Example: {"items":[{"channel":"sms","clientRef":"promo-2026-12-14","createdAt":"2026-12-14T09:00:01.905Z","currency":"GHS","from":"BlueSprint","id":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","status":"dispatched","summary":{"delivered":1,"failed":0,"pending":1,"total":2},"totalMinor":6,"unitsPerRecipient":1}],"nextBefore":"2026-12-14T09:00:01.905Z","nextCursor":"2026-12-14T09:00:01.905Z"}
 type ListResponseBatchViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6983,11 +6582,15 @@ type ListResponseBatchViewBody struct {
 	Schema *string      `json:"$schema,omitempty"`
 	Items  *[]BatchView `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponseDeliveryViewBody defines model for ListResponseDeliveryViewBody.
+// ListResponseDeliveryViewBody Example: {"items":[{"attempts":1,"eventId":"0193b3d0-4003-7c3a-8f41-2b6d9e0a7c15","eventType":"message.status","id":"0193b3d0-4004-7c3a-8f41-2b6d9e0a7c15","nextAt":"2026-12-14T09:00:07.5Z","payload":"{\"batchId\":\"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15\",\"recipient\":\"+233200000001\",\"smsId\":\"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15\",\"messageId\":\"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15\",\"channel\":\"sms\",\"status\":\"delivered\",\"timestamp\":\"2026-12-14T09:00:07Z\"}","state":"succeeded"}]}
 type ListResponseDeliveryViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -6995,23 +6598,15 @@ type ListResponseDeliveryViewBody struct {
 	Schema *string         `json:"$schema,omitempty"`
 	Items  *[]DeliveryView `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponseInvitationViewBody defines model for ListResponseInvitationViewBody.
-type ListResponseInvitationViewBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/ListResponseInvitationViewBody.json
-	Schema *string           `json:"$schema,omitempty"`
-	Items  *[]InvitationView `json:"items"`
-
-	// NextBefore Pass as ?before= to fetch the next page
-	NextBefore *string `json:"nextBefore,omitempty"`
-}
-
-// ListResponseLedgerEntryViewBody defines model for ListResponseLedgerEntryViewBody.
+// ListResponseLedgerEntryViewBody Example: {"items":[{"amountMinor":6,"createdAt":"2026-09-30T10:00:02Z","currency":"GHS","id":"0193b3d0-7101-7c3a-8f41-2b6d9e0a7c15","kind":"capture","ref":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15"},{"amountMinor":5000,"createdAt":"2026-09-29T08:00:00Z","currency":"GHS","id":"0193b3d0-7102-7c3a-8f41-2b6d9e0a7c15","kind":"topup","reason":"Bank transfer received"}]}
 type ListResponseLedgerEntryViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7019,23 +6614,15 @@ type ListResponseLedgerEntryViewBody struct {
 	Schema *string            `json:"$schema,omitempty"`
 	Items  *[]LedgerEntryView `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponseMemberSessionViewBody defines model for ListResponseMemberSessionViewBody.
-type ListResponseMemberSessionViewBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/ListResponseMemberSessionViewBody.json
-	Schema *string              `json:"$schema,omitempty"`
-	Items  *[]MemberSessionView `json:"items"`
-
-	// NextBefore Pass as ?before= to fetch the next page
-	NextBefore *string `json:"nextBefore,omitempty"`
-}
-
-// ListResponseMessageViewBody defines model for ListResponseMessageViewBody.
+// ListResponseMessageViewBody Example: {"items":[{"amountMinor":3,"batchId":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","id":"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15","provider":"hubtel","status":"delivered","to":"+233200000001","updatedAt":"2026-12-14T09:00:07.412Z"},{"amountMinor":3,"batchId":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","id":"0193b3d0-2003-7c3a-8f41-2b6d9e0a7c15","provider":"hubtel","status":"submitted","to":"+233200000002","updatedAt":"2026-12-14T09:00:02.118Z"}],"nextBefore":"2026-12-14T09:00:02.118Z","nextCursor":"2026-12-14T09:00:02.118Z"}
 type ListResponseMessageViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7043,35 +6630,15 @@ type ListResponseMessageViewBody struct {
 	Schema *string        `json:"$schema,omitempty"`
 	Items  *[]MessageView `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponsePasskeyViewBody defines model for ListResponsePasskeyViewBody.
-type ListResponsePasskeyViewBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/ListResponsePasskeyViewBody.json
-	Schema *string        `json:"$schema,omitempty"`
-	Items  *[]PasskeyView `json:"items"`
-
-	// NextBefore Pass as ?before= to fetch the next page
-	NextBefore *string `json:"nextBefore,omitempty"`
-}
-
-// ListResponseTeamMemberViewBody defines model for ListResponseTeamMemberViewBody.
-type ListResponseTeamMemberViewBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/ListResponseTeamMemberViewBody.json
-	Schema *string           `json:"$schema,omitempty"`
-	Items  *[]TeamMemberView `json:"items"`
-
-	// NextBefore Pass as ?before= to fetch the next page
-	NextBefore *string `json:"nextBefore,omitempty"`
-}
-
-// ListResponseTemplateViewBody defines model for ListResponseTemplateViewBody.
+// ListResponseTemplateViewBody Example: {"items":[{"body":"Hi {{first_name|there}}, order {{order_id}} has shipped.","channel":"sms","language":"en","name":"order_shipped","paramCount":2,"status":"local","syncedAt":"2026-12-10T08:00:00Z","updatedAt":"2026-12-10T08:00:00Z","variables":["first_name","order_id"]},{"body":"Hi {{name}}, your order {{order_id}} has shipped.","category":"UTILITY","channel":"whatsapp","components":[{"example":{"body_text_named_params":[{"example":"Ama","param_name":"name"},{"example":"1042","param_name":"order_id"}]},"text":"Hi {{name}}, your order {{order_id}} has shipped.","type":"BODY"}],"language":"en","name":"order_shipped","paramCount":2,"providerRef":"1000000000000042","qualityScore":"GREEN","status":"approved","syncedAt":"2026-12-14T08:30:00Z","updatedAt":"2026-12-14T08:30:00Z","variables":["name","order_id"]}]}
 type ListResponseTemplateViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7079,11 +6646,15 @@ type ListResponseTemplateViewBody struct {
 	Schema *string         `json:"$schema,omitempty"`
 	Items  *[]TemplateView `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponseTestAddressBody defines model for ListResponseTestAddressBody.
+// ListResponseTestAddressBody Example: {"items":[{"address":"+233200000000","channel":"sms","outcome":"delivered"},{"address":"+233200000000","channel":"whatsapp","outcome":"delivered"},{"address":"test0@example.com","channel":"email","outcome":"delivered"},{"address":"-1001000000000","channel":"telegram","outcome":"delivered"},{"address":"+233200000001","channel":"sms","outcome":"failed"},{"address":"+233200000001","channel":"whatsapp","outcome":"failed"},{"address":"test1@example.com","channel":"email","outcome":"failed"},{"address":"-1001000000001","channel":"telegram","outcome":"failed"}]}
 type ListResponseTestAddressBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7091,11 +6662,15 @@ type ListResponseTestAddressBody struct {
 	Schema *string        `json:"$schema,omitempty"`
 	Items  *[]TestAddress `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponseTestCreditGrantBody defines model for ListResponseTestCreditGrantBody.
+// ListResponseTestCreditGrantBody Example: {"items":[{"channel":"email","grantedMinor":100000},{"channel":"sms","grantedMinor":1240}]}
 type ListResponseTestCreditGrantBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7103,11 +6678,15 @@ type ListResponseTestCreditGrantBody struct {
 	Schema *string            `json:"$schema,omitempty"`
 	Items  *[]TestCreditGrant `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// ListResponseWebhookEndpointViewBody defines model for ListResponseWebhookEndpointViewBody.
+// ListResponseWebhookEndpointViewBody Example: {"items":[{"createdAt":"2026-12-01T10:00:00Z","description":"Order service","enabled":true,"eventTypes":["message.delivered","message.failed","inbound.received"],"health":{"failed":0,"failing":true,"lastError":"HTTP 503","lastFailedAt":"2026-12-14T09:00:03Z","lastSucceededAt":"2026-12-14T08:59:58Z","retrying":1,"succeeded":1250,"waiting":0},"id":"0193b3d0-4001-7c3a-8f41-2b6d9e0a7c15","url":"https://hooks.example.test/sendgong"},{"createdAt":"2026-12-05T14:00:00Z","description":"Billing","enabled":true,"eventTypes":["payment.fulfilled"],"health":{"failed":0,"failing":false,"lastSucceededAt":"2026-12-14T09:01:13Z","retrying":0,"succeeded":3,"waiting":0},"id":"0193b3d0-4002-7c3a-8f41-2b6d9e0a7c15","url":"https://billing.example.test/hooks/payments"}]}
 type ListResponseWebhookEndpointViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7115,11 +6694,15 @@ type ListResponseWebhookEndpointViewBody struct {
 	Schema *string                `json:"$schema,omitempty"`
 	Items  *[]WebhookEndpointView `json:"items"`
 
-	// NextBefore Pass as ?before= to fetch the next page
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// LotPage defines model for LotPage.
+// LotPage Example: {"items":[{"accountId":"0193b3d0-1004-7c3a-8f41-2b6d9e0a7c15","availableDecimal":"9934","eligibility":{"channel":"sms"},"frozenDecimal":"0","grantedAt":"2026-12-14T09:01:12Z","heldDecimal":"6","id":"0193b3d0-1005-7c3a-8f41-2b6d9e0a7c15","noExpiry":true,"originalDecimal":"10000","priceBasisMinorDecimal":"10000","remainingDecimal":"9940","resource":"money","sourceKey":"purchase:0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15"}]}
 type LotPage struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7148,17 +6731,43 @@ type LotResponse struct {
 
 // MediaPart defines model for MediaPart.
 type MediaPart struct {
-	// Filename Shown for documents; required for a document sent by URL without a usable name
+	// Filename Shown for documents; required for a document sent by URL without a usable name. A plain file name of at most 240 characters: no slashes, no leading dot
 	Filename *string `json:"filename,omitempty"`
 
 	// MediaId From POST /v1/media; usable for 7 days
 	MediaId *string `json:"mediaId,omitempty"`
 
-	// Url Public https URL; fetched by Sendgong, never by the recipient
+	// Url Public https URL of at most 2048 characters; fetched by Sendgong, never by the recipient. Give mediaId or url, not both
 	Url *string `json:"url,omitempty"`
 
 	// Voice Send audio as a voice note
 	Voice *bool `json:"voice,omitempty"`
+}
+
+// MediaUploadResponse Example: {"expiresAt":"2026-12-21T09:00:00Z","filename":"invoice-0142.pdf","id":"0193b2c1-8b40-7c3a-8f41-2b6d9e0a7c15","mimeType":"application/pdf","sha256":"9f2c1e7a4b8d3f6e0a5c2b9d7e1f4a3c8b6d0e2f5a7c9b1d3e6f8a0c2b4d6e8f","size":48213}
+type MediaUploadResponse struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/MediaUploadResponse.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// ExpiresAt Until when messages can use it
+	ExpiresAt time.Time `json:"expiresAt"`
+
+	// Filename The filename given, when it was a plain name of at most 240 characters
+	Filename *string `json:"filename,omitempty"`
+
+	// Id The mediaId to put in a message's media
+	Id string `json:"id"`
+
+	// MimeType The type read from the file's bytes
+	MimeType string `json:"mimeType"`
+
+	// Sha256 Hex SHA-256 of the bytes
+	Sha256 string `json:"sha256"`
+
+	// Size Bytes stored
+	Size int64 `json:"size"`
 }
 
 // MediaView defines model for MediaView.
@@ -7169,36 +6778,6 @@ type MediaView struct {
 	Sha256   *string `json:"sha256,omitempty"`
 	Url      string  `json:"url"`
 }
-
-// MemberSessionView defines model for MemberSessionView.
-type MemberSessionView struct {
-	CreatedAt  time.Time                   `json:"createdAt"`
-	Current    bool                        `json:"current"`
-	ExpiresAt  time.Time                   `json:"expiresAt"`
-	Id         string                      `json:"id"`
-	Ip         string                      `json:"ip"`
-	LastSeenAt time.Time                   `json:"lastSeenAt"`
-	SignedInBy MemberSessionViewSignedInBy `json:"signedInBy"`
-	UserAgent  string                      `json:"userAgent"`
-}
-
-// MemberSessionViewSignedInBy defines model for MemberSessionView.SignedInBy.
-type MemberSessionViewSignedInBy string
-
-// MemberView defines model for MemberView.
-type MemberView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/MemberView.json
-	Schema *string          `json:"$schema,omitempty"`
-	Email  string           `json:"email"`
-	Id     string           `json:"id"`
-	Locale MemberViewLocale `json:"locale"`
-	Name   string           `json:"name"`
-}
-
-// MemberViewLocale defines model for MemberView.Locale.
-type MemberViewLocale string
 
 // MessagePing defines model for MessagePing.
 type MessagePing struct {
@@ -7233,7 +6812,7 @@ type MessageStatusView struct {
 	UpdatedAt       time.Time  `json:"updatedAt"`
 }
 
-// MessageView defines model for MessageView.
+// MessageView Example: {"amountMinor":3,"batchId":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","id":"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15","provider":"hubtel","status":"delivered","to":"+233200000001","updatedAt":"2026-12-14T09:00:07.412Z"}
 type MessageView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7257,6 +6836,20 @@ type MessageView struct {
 // MessageViewStatus defines model for MessageView.Status.
 type MessageViewStatus string
 
+// MintInAppTokenBody Example: {"recipientRef":"cust_8812","ttlSeconds":3600}
+type MintInAppTokenBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/MintInAppTokenBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// RecipientRef The contact whose inbox the token opens; created when new
+	RecipientRef string `json:"recipientRef"`
+
+	// TtlSeconds Lifetime; default 3600
+	TtlSeconds *int64 `json:"ttlSeconds,omitempty"`
+}
+
 // OTPTemplateBody defines model for OTPTemplateBody.
 type OTPTemplateBody struct {
 	// Language Template language code, e.g. en_US
@@ -7278,13 +6871,15 @@ type OnboardResponseBody struct {
 	TemplatesSynced int64  `json:"templatesSynced"`
 }
 
-// OrderWhatsappUnofficialNumbersRequest defines model for Order-whatsapp-unofficial-numbersRequest.
+// OrderWhatsappUnofficialNumbersRequest Example: {"ids":["0193b3d0-5002-7c3a-8f41-2b6d9e0a7c15","0193b3d0-5001-7c3a-8f41-2b6d9e0a7c15"]}
 type OrderWhatsappUnofficialNumbersRequest struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/Order-whatsapp-unofficial-numbersRequest.json
-	Schema *string   `json:"$schema,omitempty"`
-	Ids    *[]string `json:"ids"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Ids The id of every connected number, each exactly once, in the order sends should try them
+	Ids *[]string `json:"ids"`
 }
 
 // OriginResponse defines model for OriginResponse.
@@ -7300,26 +6895,32 @@ type OriginResponse struct {
 	Version  int64   `json:"version"`
 }
 
-// OriginStateBody defines model for OriginStateBody.
+// OriginStateBody Example: {"enabled":false,"expectedVersion":1}
 type OriginStateBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/OriginStateBody.json
-	Schema          *string `json:"$schema,omitempty"`
-	Enabled         bool    `json:"enabled"`
-	ExpectedVersion int64   `json:"expectedVersion"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Enabled true lets new checkouts return to the origin; false refuses them
+	Enabled bool `json:"enabled"`
+
+	// ExpectedVersion The origin's version as you last read it; a stale version is 409
+	ExpectedVersion int64 `json:"expectedVersion"`
 }
 
-// OriginWriteBody defines model for OriginWriteBody.
+// OriginWriteBody Example: {"origin":"https://app.example.test"}
 type OriginWriteBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/OriginWriteBody.json
 	Schema *string `json:"$schema,omitempty"`
-	Origin string  `json:"origin"`
+
+	// Origin An https origin: scheme, host and optional port, with no path, query, fragment or credentials, such as https://shop.example.test. Stored lower-cased.
+	Origin string `json:"origin"`
 }
 
-// OriginsResponse defines model for OriginsResponse.
+// OriginsResponse Example: {"items":[{"enabled":true,"id":"0193b3d0-1008-7c3a-8f41-2b6d9e0a7c15","origin":"https://app.example.test","tenantId":"0193b3d0-0001-7000-8000-00000000a001","version":1}]}
 type OriginsResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7340,7 +6941,7 @@ type OutboundFallbackBody struct {
 // OutboundFallbackBodyOnAmbiguous What an ambiguous submit means
 type OutboundFallbackBodyOnAmbiguous string
 
-// OutboundIDsBodyBody defines model for OutboundIDsBodyBody.
+// OutboundIDsBodyBody Example: {"ids":["0192f6c1-9a2b-7c3d-8e4f-5a6b7c8d9e0f","0192f6c1-9a2b-7c3d-8e4f-5a6b7c8d9e10"]}
 type OutboundIDsBodyBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7499,38 +7100,120 @@ type OutcomesResponseBody struct {
 	Previous OutcomePeriodView `json:"previous"`
 }
 
-// PasskeyView defines model for PasskeyView.
-type PasskeyView struct {
+// PayLinkBody Example: {"amountMinor":150050,"currency":"GHS","description":"Invoice INV-2026-0142","email":"ama.mensah@example.test","reference":"INV-2026-0142"}
+type PayLinkBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/PasskeyView.json
-	Schema         *string    `json:"$schema,omitempty"`
-	BackupEligible bool       `json:"backupEligible"`
-	CreatedAt      time.Time  `json:"createdAt"`
-	Id             string     `json:"id"`
-	LastUsedAt     *time.Time `json:"lastUsedAt,omitempty"`
-	Name           string     `json:"name"`
-	Synced         bool       `json:"synced"`
+	// Example: https://api.sendgong.com/schemas/PayLinkBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AmountMinor In pesewas: 1500 is GHS 15.00. Fixed once created
+	AmountMinor int64 `json:"amountMinor"`
+
+	// Currency GHS, the only currency today; omitted is GHS
+	Currency *PayLinkBodyCurrency `json:"currency,omitempty"`
+
+	// Description Shown to the payer on the link's page
+	Description *string `json:"description,omitempty"`
+
+	// Email The payer's email, for Paystack's receipt. Kept sealed until the checkout exists, then dropped. Required unless this deployment sets a placeholder
+	Email *string `json:"email,omitempty"`
+
+	// ExpiresAt 15 minutes to 30 days ahead; default 7 days. A payment made after it is still recorded, as late
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+
+	// Reference Your reference for this payment (an invoice number, say): [A-Za-z0-9._:/-], unique per account. The same reference and request returns the first link (deduplicated); the reference with another request is 409 paylink_reference_conflict
+	Reference string `json:"reference"`
 }
 
-// PaymentCreateInputBody defines model for PaymentCreateInputBody.
+// PayLinkBodyCurrency GHS, the only currency today; omitted is GHS
+type PayLinkBodyCurrency string
+
+// PayLinkPage Example: {"items":[{"amountMinor":150050,"createdAt":"2026-12-14T09:00:00Z","currency":"GHS","description":"Invoice INV-2026-0142","environment":"live","expiresAt":"2026-12-21T09:00:00Z","id":"0193b2c1-7a20-7c3a-8f41-2b6d9e0a7c15","messageId":"0193b2c1-7a1f-7e02-9a6b-4c8d1f3e5a27","reference":"INV-2026-0142","status":"ready","url":"https://api.sendgong.com/p/4fK9qT2mZx8LbN3c"}],"nextCursor":"MjAyNi0xMi0xNFQwOTowMDowMFp8MDE5M2IyYzEtN2EyMC03YzNhLThmNDEtMmI2ZDllMGE3YzE1"}
+type PayLinkPage struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/PayLinkPage.json
+	Schema     *string        `json:"$schema,omitempty"`
+	Items      *[]PayLinkView `json:"items"`
+	NextCursor *string        `json:"nextCursor,omitempty"`
+}
+
+// PayLinkView Example: {"amountMinor":150050,"channel":"mobile_money","createdAt":"2026-12-14T09:00:00Z","currency":"GHS","environment":"live","expiresAt":"2026-12-21T09:00:00Z","id":"0193b2c1-7a20-7c3a-8f41-2b6d9e0a7c15","paidAmountMinor":150050,"paidAt":"2026-12-14T09:12:41Z","reference":"INV-2026-0142","settledAt":"2026-12-14T09:12:41Z","status":"paid","transactionId":"4099260516","url":"https://api.sendgong.com/p/4fK9qT2mZx8LbN3c"}
+type PayLinkView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/PayLinkView.json
+	Schema      *string `json:"$schema,omitempty"`
+	AmountMinor int64   `json:"amountMinor"`
+
+	// BroadcastId The broadcast that sent that message, if one did
+	BroadcastId *string `json:"broadcastId,omitempty"`
+
+	// Channel mobile_money or card, once paid
+	Channel     *string                `json:"channel,omitempty"`
+	CreatedAt   time.Time              `json:"createdAt"`
+	Currency    string                 `json:"currency"`
+	Description *string                `json:"description,omitempty"`
+	Environment PayLinkViewEnvironment `json:"environment"`
+	ExpiresAt   time.Time              `json:"expiresAt"`
+
+	// Failure Why it failed, or evidence_mismatch when Paystack's record did not match the link (never counted as paid)
+	Failure *string `json:"failure,omitempty"`
+	Id      string  `json:"id"`
+
+	// Late Paid after it expired or was cancelled
+	Late *bool `json:"late,omitempty"`
+
+	// MessageId The message that carried it, if one did
+	MessageId *string `json:"messageId,omitempty"`
+
+	// PaidAmountMinor What Paystack received, fees included where the payer bore them
+	PaidAmountMinor *int64     `json:"paidAmountMinor,omitempty"`
+	PaidAt          *time.Time `json:"paidAt,omitempty"`
+	Reference       string     `json:"reference"`
+	SettledAt       *time.Time `json:"settledAt,omitempty"`
+
+	// Status pending: the checkout is being created; ready: payable; paid: confirmed with Paystack
+	Status PayLinkViewStatus `json:"status"`
+
+	// TransactionId Paystack's transaction id, once paid
+	TransactionId *string `json:"transactionId,omitempty"`
+
+	// Url The short link to send the payer; it opens the Paystack checkout (mobile money or card)
+	Url string `json:"url"`
+}
+
+// PayLinkViewEnvironment defines model for PayLinkView.Environment.
+type PayLinkViewEnvironment string
+
+// PayLinkViewStatus pending: the checkout is being created; ready: payable; paid: confirmed with Paystack
+type PayLinkViewStatus string
+
+// PaymentCreateInputBody Example: {"payerEmail":"billing@example.test","quoteId":"0193b3d0-1001-7c3a-8f41-2b6d9e0a7c15","returnOriginId":"0193b3d0-1008-7c3a-8f41-2b6d9e0a7c15","returnPath":"/billing/return"}
 type PaymentCreateInputBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/PaymentCreateInputBody.json
-	Schema     *string `json:"$schema,omitempty"`
-	PayerEmail string  `json:"payerEmail"`
-	QuoteId    string  `json:"quoteId"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// PayerEmail Bare email address the payment provider sends the receipt to, without a display name or surrounding spaces
+	PayerEmail string `json:"payerEmail"`
+
+	// QuoteId A quote from POST /v1/payment-quotes, used within 15 minutes of its creation
+	QuoteId string `json:"quoteId"`
 
 	// ReturnOriginId Where checkout returns; omitted in the portal, which returns to itself
 	ReturnOriginId *string `json:"returnOriginId,omitempty"`
-	ReturnPath     string  `json:"returnPath"`
+
+	// ReturnPath Absolute path on the return origin the buyer comes back to after checkout, such as /billing/done
+	ReturnPath string `json:"returnPath"`
 
 	// SaveCard Keep the card for auto top-up once paid (portal members with billing:manage, after a passkey check)
 	SaveCard *bool `json:"saveCard,omitempty"`
 }
 
-// PaymentListResponse defines model for PaymentListResponse.
+// PaymentListResponse Example: {"items":[{"channel":"sms","checkoutUrl":"https://checkout.paystack.com/synthetic0142","collection":"success","createdAt":"2026-12-14T09:00:05Z","disputeState":"none","environment":"live","fulfillment":"fulfilled","id":"0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15","initialization":"ready","observationVersion":2,"quote":{"channel":"sms","creditMinor":10000,"currency":"GHS","eligibility":{"channel":"sms"},"expiresAt":"2026-12-14T09:15:00Z","feeMinor":200,"feeVersion":1,"id":"0193b3d0-1001-7c3a-8f41-2b6d9e0a7c15","methods":["card"],"noExpiry":true,"offerId":"0193b3d0-1002-7c3a-8f41-2b6d9e0a7c15","offerVersion":3,"priceMinor":10000,"totalMinor":10200,"unitCount":0},"reference":"nm-0193b3d0-1010-7c3a-8f41-2b6d9e0a7c15","refundState":"none","reviewRequired":false,"tenantId":"0193b3d0-0001-7000-8000-00000000a001"}]}
 type PaymentListResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7560,7 +7243,7 @@ type PaymentOfferResponse struct {
 	Version     int64       `json:"version"`
 }
 
-// PaymentReceiptResponse defines model for PaymentReceiptResponse.
+// PaymentReceiptResponse Example: {"disputes":[],"grant":{"actualFeeMinorDecimal":"199","currency":"GHS","environment":"live","eventId":"0193b3d0-1007-7c3a-8f41-2b6d9e0a7c15","grossMinorDecimal":"10200","operationId":"0193b3d0-1006-7c3a-8f41-2b6d9e0a7c15","providerTransactionId":"4099260517","reference":"nm-0193b3d0-1010-7c3a-8f41-2b6d9e0a7c15","verifiedAt":"2026-12-14T09:01:12Z"},"payment":{"channel":"sms","checkoutUrl":"https://checkout.paystack.com/synthetic0142","collection":"success","createdAt":"2026-12-14T09:00:05Z","disputeState":"none","environment":"live","fulfillment":"fulfilled","id":"0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15","initialization":"ready","observationVersion":2,"quote":{"channel":"sms","creditMinor":10000,"currency":"GHS","eligibility":{"channel":"sms"},"expiresAt":"2026-12-14T09:15:00Z","feeMinor":200,"feeVersion":1,"id":"0193b3d0-1001-7c3a-8f41-2b6d9e0a7c15","methods":["card"],"noExpiry":true,"offerId":"0193b3d0-1002-7c3a-8f41-2b6d9e0a7c15","offerVersion":3,"priceMinor":10000,"totalMinor":10200,"unitCount":0},"reference":"nm-0193b3d0-1010-7c3a-8f41-2b6d9e0a7c15","refundState":"none","reviewRequired":false,"tenantId":"0193b3d0-0001-7000-8000-00000000a001"},"refunds":[]}
 type PaymentReceiptResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7568,11 +7251,13 @@ type PaymentReceiptResponse struct {
 	Schema   *string                   `json:"$schema,omitempty"`
 	Disputes *[]DisputeReceiptResponse `json:"disputes"`
 	Grant    GrantReceiptResponse      `json:"grant"`
-	Payment  PaymentResponse           `json:"payment"`
-	Refunds  *[]RefundReceiptResponse  `json:"refunds"`
+
+	// Payment Example: {"channel":"sms","checkoutUrl":"https://checkout.paystack.com/synthetic0142","collection":"success","createdAt":"2026-12-14T09:00:05Z","disputeState":"none","environment":"live","fulfillment":"fulfilled","id":"0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15","initialization":"ready","observationVersion":2,"quote":{"channel":"sms","creditMinor":10000,"currency":"GHS","eligibility":{"channel":"sms"},"expiresAt":"2026-12-14T09:15:00Z","feeMinor":200,"feeVersion":1,"id":"0193b3d0-1001-7c3a-8f41-2b6d9e0a7c15","methods":["card"],"noExpiry":true,"offerId":"0193b3d0-1002-7c3a-8f41-2b6d9e0a7c15","offerVersion":3,"priceMinor":10000,"totalMinor":10200,"unitCount":0},"reference":"nm-0193b3d0-1010-7c3a-8f41-2b6d9e0a7c15","refundState":"none","reviewRequired":false,"tenantId":"0193b3d0-0001-7000-8000-00000000a001"}
+	Payment PaymentResponse          `json:"payment"`
+	Refunds *[]RefundReceiptResponse `json:"refunds"`
 }
 
-// PaymentResponse defines model for PaymentResponse.
+// PaymentResponse Example: {"channel":"sms","checkoutUrl":"https://checkout.paystack.com/synthetic0142","collection":"success","createdAt":"2026-12-14T09:00:05Z","disputeState":"none","environment":"live","fulfillment":"fulfilled","id":"0193b3d0-1003-7c3a-8f41-2b6d9e0a7c15","initialization":"ready","observationVersion":2,"quote":{"channel":"sms","creditMinor":10000,"currency":"GHS","eligibility":{"channel":"sms"},"expiresAt":"2026-12-14T09:15:00Z","feeMinor":200,"feeVersion":1,"id":"0193b3d0-1001-7c3a-8f41-2b6d9e0a7c15","methods":["card"],"noExpiry":true,"offerId":"0193b3d0-1002-7c3a-8f41-2b6d9e0a7c15","offerVersion":3,"priceMinor":10000,"totalMinor":10200,"unitCount":0},"reference":"nm-0193b3d0-1010-7c3a-8f41-2b6d9e0a7c15","refundState":"none","reviewRequired":false,"tenantId":"0193b3d0-0001-7000-8000-00000000a001"}
 type PaymentResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7603,170 +7288,205 @@ type PersonalisedSmsMessage struct {
 	// Text This recipient's own message body
 	Text string `json:"text"`
 
-	// To Recipient phone number; E.164 or national format for the tenant region. Each number at most once per request.
+	// To Recipient phone number; E.164 or national format for the tenant region. Each number at most once per request. At most 250 characters, the longest input the phone number parser reads.
 	To string `json:"to"`
 }
 
-// PortalCodeRequestRequest defines model for Portal-code-requestRequest.
-type PortalCodeRequestRequest struct {
+// PriceListResponse Example: {"items":[{"channel":"sms","currency":"GHS","prefix":"233","unit":"segment","unitPriceMinor":3},{"channel":"sms","currency":"GHS","prefix":"","unit":"segment","unitPriceMinor":25},{"channel":"email","currency":"GHS","prefix":"","unit":"message","unitPriceMinor":1},{"category":"authentication","channel":"whatsapp","currency":"GHS","prefix":"","unit":"message","unitPriceMinor":5},{"category":"marketing","channel":"whatsapp","currency":"GHS","prefix":"","unit":"message","unitPriceMinor":10},{"category":"utility","channel":"telegram","currency":"GHS","prefix":"","unit":"message","unitPriceMinor":0}]}
+type PriceListResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/Portal-code-requestRequest.json
+	// Example: https://api.sendgong.com/schemas/PriceListResponse.json
 	Schema *string `json:"$schema,omitempty"`
-	Email  string  `json:"email"`
+
+	// Items Every price in force, by channel, category, then prefix with the catch-all last. A destination or category with no price cannot be sent to on that channel.
+	Items *[]PriceResponse `json:"items"`
 }
 
-// PortalCodeVerifyRequest defines model for Portal-code-verifyRequest.
-type PortalCodeVerifyRequest struct {
+// PriceResponse defines model for PriceResponse.
+type PriceResponse struct {
+	// Category The message category the price applies to, on the channels priced by category (whatsapp, whatsapp_unofficial, telegram). Absent for sms and email.
+	Category *PriceResponseCategory `json:"category,omitempty"`
+
+	// Channel The channel this price applies to.
+	Channel PriceResponseChannel `json:"channel"`
+
+	// Currency ISO 4217 currency of unitPriceMinor.
+	Currency string `json:"currency"`
+
+	// Prefix Destination prefix in E.164 digits without the +, such as 233 for Ghana. The longest matching prefix wins; an empty prefix prices every destination without a longer one of its own. Always empty on email, whatsapp_unofficial and telegram.
+	Prefix string `json:"prefix"`
+
+	// Unit What one unit price buys: one SMS part (segment), or one message.
+	Unit PriceResponseUnit `json:"unit"`
+
+	// UnitPriceMinor Price of one unit in minor units of currency (pesewas for GHS). 0 is free.
+	UnitPriceMinor int64 `json:"unitPriceMinor"`
+}
+
+// PriceResponseCategory The message category the price applies to, on the channels priced by category (whatsapp, whatsapp_unofficial, telegram). Absent for sms and email.
+type PriceResponseCategory string
+
+// PriceResponseChannel The channel this price applies to.
+type PriceResponseChannel string
+
+// PriceResponseUnit What one unit price buys: one SMS part (segment), or one message.
+type PriceResponseUnit string
+
+// PushContent defines model for PushContent.
+type PushContent struct {
+	// Badge iOS app icon badge
+	Badge *int64 `json:"badge,omitempty"`
+
+	// Body 1 to 2048 characters
+	Body string `json:"body"`
+
+	// CollapseKey A newer push with the same key replaces an undelivered older one
+	CollapseKey *string `json:"collapseKey,omitempty"`
+
+	// Data At most 20 string pairs, 3000 bytes in all; keys of letters, digits, _ . and -, not from, notification, message_type or starting google, gcm or aps
+	Data *map[string]string `json:"data,omitempty"`
+
+	// ImageUrl Public https image shown with the notification where the platform supports it
+	ImageUrl *string `json:"imageUrl,omitempty"`
+
+	// Sound Play the default sound
+	Sound *bool `json:"sound,omitempty"`
+
+	// Title At most 256 characters
+	Title *string `json:"title,omitempty"`
+
+	// TtlSeconds How long the provider keeps it for an offline device; default the provider's (four weeks)
+	TtlSeconds *int64 `json:"ttlSeconds,omitempty"`
+}
+
+// PushCredentialView Example: {"hint":{"clientEmail":"push@kente-pay.iam.gserviceaccount.com","keyId":"3f1c…","projectId":"kente-pay"},"provider":"fcm","status":"active","updatedAt":"2026-12-14T09:00:00Z","version":2}
+type PushCredentialView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/Portal-code-verifyRequest.json
+	// Example: https://api.sendgong.com/schemas/PushCredentialView.json
+	Schema    *string                    `json:"$schema,omitempty"`
+	Hint      Hint                       `json:"hint"`
+	InvalidAt *time.Time                 `json:"invalidAt,omitempty"`
+	Provider  PushCredentialViewProvider `json:"provider"`
+
+	// Status invalid: the provider refused the key; push skips it until it is replaced
+	Status    PushCredentialViewStatus `json:"status"`
+	UpdatedAt time.Time                `json:"updatedAt"`
+
+	// Version Raised by each replacement
+	Version int64 `json:"version"`
+}
+
+// PushCredentialViewProvider defines model for PushCredentialView.Provider.
+type PushCredentialViewProvider string
+
+// PushCredentialViewStatus invalid: the provider refused the key; push skips it until it is replaced
+type PushCredentialViewStatus string
+
+// PushCredentialsResponseBody Example: {"allowSensitive":false,"credentials":[{"hint":{"bundleId":"com.kentepay.app","environment":"production","keyId":"ABC123DEFG","teamId":"TEAM123456"},"provider":"apns","status":"active","updatedAt":"2026-12-14T09:00:00Z","version":1},{"hint":{"clientEmail":"push@kente-pay.iam.gserviceaccount.com","projectId":"kente-pay"},"invalidAt":"2026-12-14T10:00:00Z","provider":"fcm","status":"invalid","updatedAt":"2026-12-14T09:00:00Z","version":2}],"source":"tenant"}
+type PushCredentialsResponseBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/PushCredentialsResponseBody.json
 	Schema *string `json:"$schema,omitempty"`
-	Code   string  `json:"code"`
-	Email  string  `json:"email"`
+
+	// AllowSensitive Whether sensitive and authentication messages (one-time codes) may go out as push. Off by default: a notification shows on a lock screen
+	AllowSensitive bool                  `json:"allowSensitive"`
+	Credentials    *[]PushCredentialView `json:"credentials"`
+
+	// Platform With source platform: the providers the platform app has keys for
+	Platform *[]string `json:"platform"`
+
+	// Source tenant: your own keys below. platform: the platform's push app, set by an operator for Codeinsyt's own products
+	Source PushCredentialsResponseBodySource `json:"source"`
 }
 
-// PortalEnvSwitchRequest defines model for Portal-env-switchRequest.
-type PortalEnvSwitchRequest struct {
+// PushCredentialsResponseBodySource tenant: your own keys below. platform: the platform's push app, set by an operator for Codeinsyt's own products
+type PushCredentialsResponseBodySource string
+
+// PushDeviceList Example: {"data":[{"createdAt":"2026-12-14T09:00:00Z","id":"0193b2c0-6a10-7b44-9c2d-1e3f5a7b9c01","lastSeenAt":"2026-12-14T09:00:00Z","platform":"ios","provider":"apns","recipientRef":"cust_8812","tokenHint":"…a1b2c3"}]}
+type PushDeviceList struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/Portal-env-switchRequest.json
-	Schema *string                   `json:"$schema,omitempty"`
-	Env    PortalEnvSwitchRequestEnv `json:"env"`
+	// Example: https://api.sendgong.com/schemas/PushDeviceList.json
+	Schema *string           `json:"$schema,omitempty"`
+	Data   *[]PushDeviceView `json:"data"`
 }
 
-// PortalEnvSwitchRequestEnv defines model for PortalEnvSwitchRequest.Env.
-type PortalEnvSwitchRequestEnv string
-
-// PortalInvitationAcceptRequest defines model for Portal-invitation-acceptRequest.
-type PortalInvitationAcceptRequest struct {
+// PushDeviceView Example: {"appId":"com.kentepay.app","createdAt":"2026-12-14T09:00:00Z","id":"0193b2c0-6a10-7b44-9c2d-1e3f5a7b9c01","lastSeenAt":"2026-12-14T09:00:00Z","platform":"android","provider":"fcm","recipientRef":"cust_8812","tokenHint":"…456789"}
+type PushDeviceView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/Portal-invitation-acceptRequest.json
-	Schema *string                              `json:"$schema,omitempty"`
-	Locale *PortalInvitationAcceptRequestLocale `json:"locale,omitempty"`
+	// Example: https://api.sendgong.com/schemas/PushDeviceView.json
+	Schema    *string   `json:"$schema,omitempty"`
+	AppId     *string   `json:"appId,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
+	Id        string    `json:"id"`
 
-	// Name Required when the address has no account yet
-	Name  *string `json:"name,omitempty"`
-	Token string  `json:"token"`
+	// LastSeenAt Last registration. A device unseen for 270 days is forgotten
+	LastSeenAt   time.Time              `json:"lastSeenAt"`
+	Platform     PushDeviceViewPlatform `json:"platform"`
+	Provider     PushDeviceViewProvider `json:"provider"`
+	RecipientRef string                 `json:"recipientRef"`
+
+	// TokenHint The token's last six characters
+	TokenHint string `json:"tokenHint"`
 }
 
-// PortalInvitationAcceptRequestLocale defines model for PortalInvitationAcceptRequest.Locale.
-type PortalInvitationAcceptRequestLocale string
+// PushDeviceViewPlatform defines model for PushDeviceView.Platform.
+type PushDeviceViewPlatform string
 
-// PortalInvitationInspectResponse defines model for Portal-invitation-inspectResponse.
-type PortalInvitationInspectResponse struct {
+// PushDeviceViewProvider defines model for PushDeviceView.Provider.
+type PushDeviceViewProvider string
+
+// PushSettingsBody Example: {"allowSensitive":false}
+type PushSettingsBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/Portal-invitation-inspectResponse.json
-	Schema        *string                             `json:"$schema,omitempty"`
-	Email         string                              `json:"email"`
-	ExpiresAt     time.Time                           `json:"expiresAt"`
-	HasAccount    bool                                `json:"hasAccount"`
-	Role          PortalInvitationInspectResponseRole `json:"role"`
-	WorkspaceName string                              `json:"workspaceName"`
-}
-
-// PortalInvitationInspectResponseRole defines model for PortalInvitationInspectResponse.Role.
-type PortalInvitationInspectResponseRole string
-
-// PortalPasskeysFinishRequest defines model for Portal-passkeys-finishRequest.
-type PortalPasskeysFinishRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Portal-passkeys-finishRequest.json
-	Schema     *string        `json:"$schema,omitempty"`
-	CeremonyId string         `json:"ceremonyId"`
-	Credential map[string]any `json:"credential"`
-	Name       *string        `json:"name,omitempty"`
-}
-
-// PortalProfileUpdateRequest defines model for Portal-profile-updateRequest.
-type PortalProfileUpdateRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Portal-profile-updateRequest.json
-	Schema *string                          `json:"$schema,omitempty"`
-	Locale PortalProfileUpdateRequestLocale `json:"locale"`
-	Name   string                           `json:"name"`
-}
-
-// PortalProfileUpdateRequestLocale defines model for PortalProfileUpdateRequest.Locale.
-type PortalProfileUpdateRequestLocale string
-
-// PortalSignupVerifyRequest defines model for Portal-signup-verifyRequest.
-type PortalSignupVerifyRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Portal-signup-verifyRequest.json
+	// Example: https://api.sendgong.com/schemas/PushSettingsBody.json
 	Schema *string `json:"$schema,omitempty"`
-	Code   string  `json:"code"`
+
+	// AllowSensitive Allow sensitive and authentication messages on push
+	AllowSensitive bool `json:"allowSensitive"`
 }
 
-// PortalStepUpCodeVerifyRequest defines model for Portal-step-up-code-verifyRequest.
-type PortalStepUpCodeVerifyRequest struct {
+// PutAPNsCredentialBody Example: {"bundleId":"com.kentepay.app","environment":"production","keyId":"ABC123DEFG","privateKey":"(the contents of AuthKey_ABC123DEFG.p8)","teamId":"TEAM123456"}
+type PutAPNsCredentialBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/Portal-step-up-code-verifyRequest.json
+	// Example: https://api.sendgong.com/schemas/PutAPNsCredentialBody.json
 	Schema *string `json:"$schema,omitempty"`
-	Code   string  `json:"code"`
+
+	// BundleId The app's bundle id, sent as apns-topic
+	BundleId string `json:"bundleId"`
+
+	// Environment production for App Store and TestFlight builds, sandbox for development builds
+	Environment PutAPNsCredentialBodyEnvironment `json:"environment"`
+
+	// KeyId The 10-character id of the .p8 key, from the Apple developer account
+	KeyId string `json:"keyId"`
+
+	// PrivateKey The .p8 key (PEM). Stored encrypted; never returned
+	PrivateKey string `json:"privateKey"`
+
+	// TeamId The 10-character Apple developer team id
+	TeamId string `json:"teamId"`
 }
 
-// PortalWorkspaceSwitchRequest defines model for Portal-workspace-switchRequest.
-type PortalWorkspaceSwitchRequest struct {
+// PutAPNsCredentialBodyEnvironment production for App Store and TestFlight builds, sandbox for development builds
+type PutAPNsCredentialBodyEnvironment string
+
+// PutFCMCredentialBody Example: {"serviceAccountJson":"{\"type\": \"service_account\", \"project_id\": \"kente-pay\", \"client_email\": \"push@kente-pay.iam.gserviceaccount.com\", \"private_key_id\": \"…\", \"private_key\": \"(your key file's PEM)\"}"}
+type PutFCMCredentialBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/Portal-workspace-switchRequest.json
-	Schema      *string `json:"$schema,omitempty"`
-	WorkspaceId string  `json:"workspaceId"`
+	// Example: https://api.sendgong.com/schemas/PutFCMCredentialBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// ServiceAccountJson The Firebase service account key file, as JSON text. Stored encrypted; only project id, client email and key id are ever shown
+	ServiceAccountJson string `json:"serviceAccountJson"`
 }
-
-// PortalMeResponseBody defines model for PortalMeResponseBody.
-type PortalMeResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/PortalMeResponseBody.json
-	Schema      *string                        `json:"$schema,omitempty"`
-	Env         PortalMeResponseBodyEnv        `json:"env"`
-	Member      MemberView                     `json:"member"`
-	Passkeys    int64                          `json:"passkeys"`
-	Role        PortalMeResponseBodyRole       `json:"role"`
-	Scopes      *[]string                      `json:"scopes"`
-	SignedInBy  PortalMeResponseBodySignedInBy `json:"signedInBy"`
-	StepUpUntil *time.Time                     `json:"stepUpUntil,omitempty"`
-	Workspace   WorkspaceView                  `json:"workspace"`
-	Workspaces  *[]WorkspaceView               `json:"workspaces"`
-}
-
-// PortalMeResponseBodyEnv defines model for PortalMeResponseBody.Env.
-type PortalMeResponseBodyEnv string
-
-// PortalMeResponseBodyRole defines model for PortalMeResponseBody.Role.
-type PortalMeResponseBodyRole string
-
-// PortalMeResponseBodySignedInBy defines model for PortalMeResponseBody.SignedInBy.
-type PortalMeResponseBodySignedInBy string
-
-// PortalSignedInBody defines model for PortalSignedInBody.
-type PortalSignedInBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/PortalSignedInBody.json
-	Schema            *string                `json:"$schema,omitempty"`
-	AbsoluteExpiresAt time.Time              `json:"absoluteExpiresAt"`
-	Env               PortalSignedInBodyEnv  `json:"env"`
-	IdleExpiresAt     time.Time              `json:"idleExpiresAt"`
-	Member            MemberView             `json:"member"`
-	Role              PortalSignedInBodyRole `json:"role"`
-	Token             string                 `json:"token"`
-	WorkspaceId       string                 `json:"workspaceId"`
-}
-
-// PortalSignedInBodyEnv defines model for PortalSignedInBody.Env.
-type PortalSignedInBodyEnv string
-
-// PortalSignedInBodyRole defines model for PortalSignedInBody.Role.
-type PortalSignedInBodyRole string
 
 // PutRecipientInputBody Example: {"locale":"fr-CI","phone":"+233200000005"}
 type PutRecipientInputBody struct {
@@ -7785,23 +7505,33 @@ type PutRecipientInputBody struct {
 	Phone *string `json:"phone,omitempty"`
 }
 
-// QuoteBody defines model for QuoteBody.
+// QuoteBody Example: {"channel":"sms","currency":"GHS","offerId":"0193b3d0-1002-7c3a-8f41-2b6d9e0a7c15","offerVersion":3}
 type QuoteBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/QuoteBody.json
-	Schema            *string           `json:"$schema,omitempty"`
-	Channel           QuoteBodyChannel  `json:"channel"`
-	Currency          QuoteBodyCurrency `json:"currency"`
-	CustomAmountMinor *int64            `json:"customAmountMinor,omitempty"`
-	OfferId           *string           `json:"offerId,omitempty"`
-	OfferVersion      *int64            `json:"offerVersion,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Channel The channel whose balance the top-up funds
+	Channel QuoteBodyChannel `json:"channel"`
+
+	// Currency Currency of the purchase; only GHS is sold
+	Currency QuoteBodyCurrency `json:"currency"`
+
+	// CustomAmountMinor A custom amount in pesewas, within the catalog's minCustomMinor and maxCustomMinor. Give this or offerId with offerVersion, not both.
+	CustomAmountMinor *int64 `json:"customAmountMinor,omitempty"`
+
+	// OfferId An offer from GET /v1/payment-offers for this channel. Give it with offerVersion, or customAmountMinor instead.
+	OfferId *string `json:"offerId,omitempty"`
+
+	// OfferVersion The offer version you were shown; a version no longer active is 404
+	OfferVersion *int64 `json:"offerVersion,omitempty"`
 }
 
-// QuoteBodyChannel defines model for QuoteBody.Channel.
+// QuoteBodyChannel The channel whose balance the top-up funds
 type QuoteBodyChannel string
 
-// QuoteBodyCurrency defines model for QuoteBody.Currency.
+// QuoteBodyCurrency Currency of the purchase; only GHS is sold
 type QuoteBodyCurrency string
 
 // QuoteResponse defines model for QuoteResponse.
@@ -7870,12 +7600,13 @@ type RecipientResponseBody struct {
 
 // RecipientRowBody defines model for RecipientRowBody.
 type RecipientRowBody struct {
+	// Email The person's email address, for the email channel
 	Email *string `json:"email,omitempty"`
 
 	// Phone E.164, or national for the list's region
 	Phone *string `json:"phone,omitempty"`
 
-	// Ref Your id for the person; one is derived from the address when absent
+	// Ref Your id for the person; one is derived from the address when absent. Push and in-app steps reach a person by it, so a row with only a ref is sendable when the chain has push or inapp
 	Ref *string `json:"ref,omitempty"`
 
 	// Vars Values for {{variables}}, by name (a-z, 0-9, _), at most 50
@@ -7891,24 +7622,39 @@ type RefundReceiptResponse struct {
 	State              string `json:"state"`
 }
 
+// RegisterPushDeviceBody Example: {"appId":"com.kentepay.app","platform":"android","provider":"fcm","recipientRef":"cust_8812","token":"fYk2Rq0xSyuthetic-fcm-registration-token-for-docs_0123456789"}
+type RegisterPushDeviceBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/RegisterPushDeviceBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AppId Your app's id or bundle id, for your own bookkeeping
+	AppId *string `json:"appId,omitempty"`
+
+	// Platform The device's operating system; apns takes ios only
+	Platform RegisterPushDeviceBodyPlatform `json:"platform"`
+
+	// Provider fcm: Firebase Cloud Messaging (Android, iOS through Firebase, web push). apns: Apple Push Notification service, iOS only
+	Provider RegisterPushDeviceBodyProvider `json:"provider"`
+
+	// RecipientRef Your id for the contact the device belongs to; created when new
+	RecipientRef string `json:"recipientRef"`
+
+	// Token The registration token the provider gave the app (an FCM token, or the APNs device token as hex). Stored encrypted; never returned
+	Token string `json:"token"`
+}
+
+// RegisterPushDeviceBodyPlatform The device's operating system; apns takes ios only
+type RegisterPushDeviceBodyPlatform string
+
+// RegisterPushDeviceBodyProvider fcm: Firebase Cloud Messaging (Android, iOS through Firebase, web push). apns: Apple Push Notification service, iOS only
+type RegisterPushDeviceBodyProvider string
+
 // ReplyTo defines model for ReplyTo.
 type ReplyTo struct {
 	MessageId         *string `json:"messageId"`
 	ProviderMessageId string  `json:"providerMessageId"`
-}
-
-// RequestSenderIdRequest defines model for Request-sender-idRequest.
-type RequestSenderIdRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Request-sender-idRequest.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// OtpUrl For a sender of one-time codes: the page or app where the codes are used. Some networks carry codes only from a sender registered with it.
-	OtpUrl   *string `json:"otpUrl,omitempty"`
-	Purpose  string  `json:"purpose"`
-	Sample   string  `json:"sample"`
-	SenderId string  `json:"senderId"`
 }
 
 // RequestLogView defines model for RequestLogView.
@@ -7932,7 +7678,7 @@ type RequestLogView struct {
 	Status int64  `json:"status"`
 }
 
-// RequestLogsResponseBody Example: {"items":[{"at":"2026-12-12T09:00:01.204Z","errorCode":"sender_id_not_allowed","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1908","idempotencyKey":"order-1042","keyId":"0193b0a4-0000-7000-8000-000000000001","keyName":"Checkout service","latencyMs":12.4,"method":"POST","operation":"send-outbound-message","route":"/v1/outbound-messages","status":422}],"nextBefore":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1908"}
+// RequestLogsResponseBody Example: {"items":[{"at":"2026-12-12T09:00:01.204Z","errorCode":"sender_id_not_allowed","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1908","idempotencyKey":"order-1042","keyId":"0193b0a4-0000-7000-8000-000000000001","keyName":"Checkout service","latencyMs":12.4,"method":"POST","operation":"send-outbound-message","route":"/v1/outbound-messages","status":422}],"nextBefore":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1908","nextCursor":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1908"}
 type RequestLogsResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -7943,45 +7689,17 @@ type RequestLogsResponseBody struct {
 	// NextAfter On a forward read: the cursor for the next read, even when this one was empty
 	NextAfter *string `json:"nextAfter,omitempty"`
 
-	// NextBefore Set when an older page may exist
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextBefore *string `json:"nextBefore,omitempty"`
-}
 
-// ReviseSenderIdRequestRequest defines model for Revise-sender-id-requestRequest.
-type ReviseSenderIdRequestRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Revise-sender-id-requestRequest.json
-	Schema  *string `json:"$schema,omitempty"`
-	Purpose string  `json:"purpose"`
-	Sample  string  `json:"sample"`
-}
-
-// RoleBody defines model for RoleBody.
-type RoleBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/RoleBody.json
-	Schema *string      `json:"$schema,omitempty"`
-	Role   RoleBodyRole `json:"role"`
-}
-
-// RoleBodyRole defines model for RoleBody.Role.
-type RoleBodyRole string
-
-// RollKeyBody defines model for RollKeyBody.
-type RollKeyBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/RollKeyBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// GraceHours How long the old secret keeps working
-	GraceHours int64 `json:"graceHours"`
+	// NextCursor Pass as ?cursor= for the next, older page; absent on the last page and on a forward read
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
 // SMSContent defines model for SMSContent.
 type SMSContent struct {
+	// SenderId Sender id the SMS goes out under, at most 15 characters: one of your registered sender ids
 	SenderId string        `json:"senderId"`
 	Template *TextTemplate `json:"template,omitempty"`
 
@@ -7989,51 +7707,7 @@ type SMSContent struct {
 	Text *string `json:"text,omitempty"`
 }
 
-// SaveComposeDraftRequest defines model for Save-compose-draftRequest.
-type SaveComposeDraftRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Save-compose-draftRequest.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// Body A JSON object of at most 64 KiB
-	Body    any    `json:"body"`
-	Name    string `json:"name"`
-	Version int64  `json:"version"`
-}
-
-// SaveGoLiveRequest defines model for Save-go-liveRequest.
-type SaveGoLiveRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Save-go-liveRequest.json
-	Schema             *string        `json:"$schema,omitempty"`
-	Address            *string        `json:"address,omitempty"`
-	Country            *string        `json:"country,omitempty"`
-	LegalName          *string        `json:"legalName,omitempty"`
-	MonthlyVolume      *int64         `json:"monthlyVolume,omitempty"`
-	RegistrationNumber *string        `json:"registrationNumber,omitempty"`
-	SampleMessages     *[]string      `json:"sampleMessages"`
-	UseCases           *[]UseCaseBody `json:"useCases"`
-	Version            int64          `json:"version"`
-	Website            *string        `json:"website,omitempty"`
-}
-
-// SavedCardView defines model for SavedCardView.
-type SavedCardView struct {
-	Bank string `json:"bank"`
-
-	// Brand Card scheme, lower case, e.g. visa
-	Brand     string    `json:"brand"`
-	CreatedAt time.Time `json:"createdAt"`
-	ExpMonth  int64     `json:"expMonth"`
-	ExpYear   int64     `json:"expYear"`
-	Expired   bool      `json:"expired"`
-	Id        string    `json:"id"`
-	Last4     string    `json:"last4"`
-}
-
-// SecretResponseBody defines model for SecretResponseBody.
+// SecretResponseBody Example: {"secret":"9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a"}
 type SecretResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8044,15 +7718,25 @@ type SecretResponseBody struct {
 	Secret string `json:"secret"`
 }
 
-// SegmentBody defines model for SegmentBody.
+// SegmentBody Example: {"conditions":[{"field":"tier","op":"eq","value":"gold"},{"op":"has_tag","value":"accra"},{"channel":"whatsapp","op":"reachable"}],"match":"all","name":"Gold members in Accra"}
 type SegmentBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/SegmentBody.json
-	Schema     *string          `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Conditions Combined by match; an empty list matches every contact
 	Conditions *[]ConditionBody `json:"conditions"`
-	Name       string           `json:"name"`
+
+	// Match all (the default): a contact must meet every condition; any: at least one
+	Match *SegmentBodyMatch `json:"match,omitempty"`
+
+	// Name Unique in the workspace, ignoring case (409 segment_invalid if taken); runs of spaces become one
+	Name string `json:"name"`
 }
+
+// SegmentBodyMatch all (the default): a contact must meet every condition; any: at least one
+type SegmentBodyMatch string
 
 // SegmentView defines model for SegmentView.
 type SegmentView struct {
@@ -8063,9 +7747,15 @@ type SegmentView struct {
 	Conditions *[]ConditionBody `json:"conditions"`
 	CreatedAt  time.Time        `json:"createdAt"`
 	Id         string           `json:"id"`
-	Name       string           `json:"name"`
-	UpdatedAt  time.Time        `json:"updatedAt"`
+
+	// Match all: a contact meets every condition; any: at least one
+	Match     SegmentViewMatch `json:"match"`
+	Name      string           `json:"name"`
+	UpdatedAt time.Time        `json:"updatedAt"`
 }
+
+// SegmentViewMatch all: a contact meets every condition; any: at least one
+type SegmentViewMatch string
 
 // SegmentsView defines model for SegmentsView.
 type SegmentsView struct {
@@ -8079,27 +7769,31 @@ type SegmentsView struct {
 // SegmentsViewEncoding defines model for SegmentsView.Encoding.
 type SegmentsViewEncoding string
 
-// SendEmailBody defines model for SendEmailBody.
+// SendEmailBody Example: {"clientRef":"order-1042-shipped-email","from":"notify@example.test","html":"\u003cp\u003eHi Ama, your order \u003cb\u003e1042\u003c/b\u003e is on its way.\u003c/p\u003e","subject":"Your order 1042 has shipped","text":"Hi Ama, your order 1042 is on its way.","to":["ama.mensah@example.test"]}
 type SendEmailBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/SendEmailBody.json
-	Schema    *string `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// ClientRef Idempotency key: the same clientRef and request returns the original batch, a different request is 409 client_ref_conflict. The Idempotency-Key header is used when it is omitted
 	ClientRef *string `json:"clientRef,omitempty"`
 
 	// From Sender address; must be on the tenant allowlist
 	From string `json:"from"`
 
-	// Html Optional HTML alternative
+	// Html Optional HTML alternative. text and html together are at most 512 KiB
 	Html *string `json:"html,omitempty"`
 
 	// Subject Required unless template is set
 	Subject  *string           `json:"subject,omitempty"`
 	Template *EmailTemplateRef `json:"template,omitempty"`
 
-	// Text Plain-text body; required unless template is set
-	Text *string   `json:"text,omitempty"`
-	To   *[]string `json:"to"`
+	// Text Plain-text body; required unless template is set. text and html together are at most 512 KiB
+	Text *string `json:"text,omitempty"`
+
+	// To Recipient email addresses: 1 to 10,000 unique ones
+	To *[]string `json:"to"`
 }
 
 // SendFundingView defines model for SendFundingView.
@@ -8180,10 +7874,12 @@ type SendOutboundBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/SendOutboundBody.json
-	Schema   *string                  `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Category What the message is: authentication (one-time passcodes: always sensitive, never scheduled or batched), utility or marketing. Picks the default channel order when channels is omitted
 	Category SendOutboundBodyCategory `json:"category"`
 
-	// Channels Channels in preference order (whatsapp, whatsapp_unofficial, telegram, sms, email); omitted uses the default for the category, which never includes email. Each later channel is tried when the one before fails, is skipped or times out. email is refused with 422 channel_unavailable where it is not offered (GET /v1/channels lists it when it is).
+	// Channels Channels in preference order (whatsapp, whatsapp_unofficial, telegram, sms, email, push, inapp); omitted uses the default for the category, which never includes email. Each later channel is tried when the one before fails, is skipped or times out. email is refused with 422 channel_unavailable where it is not offered (GET /v1/channels lists it when it is).
 	Channels *[]string `json:"channels"`
 
 	// ClientRef Idempotency key: the same clientRef and request returns the original message; a different request is 409
@@ -8198,8 +7894,11 @@ type SendOutboundBody struct {
 	Metadata *map[string]string `json:"metadata,omitempty"`
 
 	// OptOutLink Put a short opt-out link in every text: where the text contains {{opt_out_url}}, or on a line of its own at the end. Following it lets the recipient stop messages on the channel the message reached them on (recorded as an opt-out with source link). Refused for sensitive messages.
-	OptOutLink *bool                 `json:"optOutLink,omitempty"`
-	Recipient  OutboundRecipientBody `json:"recipient"`
+	OptOutLink *bool `json:"optOutLink,omitempty"`
+
+	// PayLink Example: {"amountMinor":150050,"currency":"GHS","description":"Invoice INV-2026-0142","email":"ama.mensah@example.test","reference":"INV-2026-0142"}
+	PayLink   *PayLinkBody          `json:"payLink,omitempty"`
+	Recipient OutboundRecipientBody `json:"recipient"`
 
 	// SendAt Schedule the send: no attempt starts before this, at most 30 days ahead. A time already past sends at once. The default expiry runs from it. Refused for sensitive and authentication messages. Cancel a scheduled message with POST /v1/outbound-messages/{id}/cancel.
 	SendAt *time.Time `json:"sendAt,omitempty"`
@@ -8211,7 +7910,7 @@ type SendOutboundBody struct {
 	TrackLinks *bool `json:"trackLinks,omitempty"`
 }
 
-// SendOutboundBodyCategory defines model for SendOutboundBody.Category.
+// SendOutboundBodyCategory What the message is: authentication (one-time passcodes: always sensitive, never scheduled or batched), utility or marketing. Picks the default channel order when channels is omitted
 type SendOutboundBodyCategory string
 
 // SendOutboundResponseBody Example: {"clientRef":"order-1042-shipped","deduplicated":false,"messageId":"0192f6c1-9a2b-7c3d-8e4f-5a6b7c8d9e0f","status":"queued"}
@@ -8226,7 +7925,7 @@ type SendOutboundResponseBody struct {
 	Status       string  `json:"status"`
 }
 
-// SendPersonalisedSmsBody defines model for SendPersonalisedSmsBody.
+// SendPersonalisedSmsBody Example: {"clientRef":"statements-2026-12","from":"BlueSprint","messages":[{"ref":"acct-1042","text":"Hi Ama, your December balance is GHS 120.50.","to":"+233200000001"},{"ref":"acct-2210","text":"Hi Kofi, your December balance is GHS 48.00.","to":"+233200000002"}]}
 type SendPersonalisedSmsBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8243,7 +7942,7 @@ type SendPersonalisedSmsBody struct {
 	Messages *[]PersonalisedSmsMessage `json:"messages"`
 }
 
-// SendQuoteBody defines model for SendQuoteBody.
+// SendQuoteBody Example: {"addresses":["+233200000001","+233200000002"],"category":"utility","channel":"sms","smsText":"Your order 1042 has shipped."}
 type SendQuoteBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8251,18 +7950,28 @@ type SendQuoteBody struct {
 	Schema *string `json:"$schema,omitempty"`
 
 	// Addresses E.164 numbers, email addresses or chat ids
-	Addresses *[]string              `json:"addresses"`
-	Category  *SendQuoteBodyCategory `json:"category,omitempty"`
-	Channel   SendQuoteBodyChannel   `json:"channel"`
-	EmailText *string                `json:"emailText,omitempty"`
-	SmsText   *string                `json:"smsText,omitempty"`
-	Subject   *string                `json:"subject,omitempty"`
+	Addresses *[]string `json:"addresses"`
+
+	// Category The category the send would have; it is priced as that category
+	Category *SendQuoteBodyCategory `json:"category,omitempty"`
+
+	// Channel The channel to price the send on
+	Channel SendQuoteBodyChannel `json:"channel"`
+
+	// EmailText Email: the plain-text body the send would have
+	EmailText *string `json:"emailText,omitempty"`
+
+	// SmsText SMS: the text, required for sms; its segments set the units billed
+	SmsText *string `json:"smsText,omitempty"`
+
+	// Subject Email: the subject the send would have
+	Subject *string `json:"subject,omitempty"`
 }
 
-// SendQuoteBodyCategory defines model for SendQuoteBody.Category.
+// SendQuoteBodyCategory The category the send would have; it is priced as that category
 type SendQuoteBodyCategory string
 
-// SendQuoteBodyChannel defines model for SendQuoteBody.Channel.
+// SendQuoteBodyChannel The channel to price the send on
 type SendQuoteBodyChannel string
 
 // SendQuoteResponseBody defines model for SendQuoteResponseBody.
@@ -8290,7 +7999,7 @@ type SendQuoteResponseBody struct {
 	Unsynthetic *[]string `json:"unsynthetic"`
 }
 
-// SendSmsBody defines model for SendSmsBody.
+// SendSmsBody Example: {"clientRef":"order-1042-shipped-sms","from":"BlueSprint","text":"Your order 1042 has shipped. Track it at https://shop.example.test/t/1042","to":["+233200000001","+233200000002"]}
 type SendSmsBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8302,6 +8011,8 @@ type SendSmsBody struct {
 
 	// From Sender ID (must be on the tenant allowlist)
 	From string `json:"from"`
+
+	// Text Message body sent to every recipient, at most 1530 characters. Billed per SMS part; one character outside GSM-7 sends the whole text as UCS-2, which fits fewer characters in each part.
 	Text string `json:"text"`
 
 	// To Recipient phone numbers; E.164 or national format for the tenant region
@@ -8331,12 +8042,14 @@ type SendSmsResponseBody struct {
 	UnitsPerRecipient int64 `json:"unitsPerRecipient"`
 }
 
-// SendWhatsAppBody defines model for SendWhatsAppBody.
+// SendWhatsAppBody Example: {"clientRef":"order-1042-shipped-wa","from":"+233200000009","template":{"language":"en_US","name":"order_shipped","params":["Ama","1042"]},"to":["+233200000001"]}
 type SendWhatsAppBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/SendWhatsAppBody.json
-	Schema    *string `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// ClientRef Idempotency key: the same clientRef and request returns the original batch, a different request is 409 client_ref_conflict. The Idempotency-Key header is used when it is omitted
 	ClientRef *string `json:"clientRef,omitempty"`
 
 	// From The tenant's WhatsApp business number in E.164; must be on the allowlist
@@ -8344,205 +8057,47 @@ type SendWhatsAppBody struct {
 	Template *TemplateBody `json:"template,omitempty"`
 
 	// Text Free text; only deliverable inside the 24h customer service window
-	Text *string   `json:"text,omitempty"`
-	To   *[]string `json:"to"`
+	Text *string `json:"text,omitempty"`
+
+	// To Recipient numbers in E.164 or your default region's format: 1 to 10,000 unique ones
+	To *[]string `json:"to"`
 }
 
-// SenderNetworksView defines model for SenderNetworksView.
-type SenderNetworksView struct {
-	Approved int64 `json:"approved"`
-
-	// DocumentsRequired Approved, but the networks want the business's whitelisting documents; our team will be in touch
-	DocumentsRequired bool  `json:"documentsRequired"`
-	Pending           int64 `json:"pending"`
-	Total             int64 `json:"total"`
-}
-
-// SenderRegistrationView defines model for SenderRegistrationView.
-type SenderRegistrationView struct {
-	CheckedAt         *time.Time                   `json:"checkedAt,omitempty"`
-	DocumentsRequired *bool                        `json:"documentsRequired,omitempty"`
-	NextCheckAt       *time.Time                   `json:"nextCheckAt,omitempty"`
-	Note              *string                      `json:"note,omitempty"`
-	Provider          string                       `json:"provider"`
-	Status            SenderRegistrationViewStatus `json:"status"`
-	SubmittedAt       *time.Time                   `json:"submittedAt,omitempty"`
-}
-
-// SenderRegistrationViewStatus defines model for SenderRegistrationView.Status.
-type SenderRegistrationViewStatus string
-
-// SenderRequestView defines model for SenderRequestView.
-type SenderRequestView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SenderRequestView.json
-	Schema    *string    `json:"$schema,omitempty"`
-	CreatedAt time.Time  `json:"createdAt"`
-	DecidedAt *time.Time `json:"decidedAt,omitempty"`
-	Id        string     `json:"id"`
-
-	// NeedsAttention Reviewers only: every submission failed on our side; approve by hand or reject
-	NeedsAttention *bool               `json:"needsAttention,omitempty"`
-	Networks       *SenderNetworksView `json:"networks,omitempty"`
-	OtpUrl         *string             `json:"otpUrl,omitempty"`
-	Purpose        string              `json:"purpose"`
-
-	// Registration Reviewers only: the carrier registration record
-	Registration *string `json:"registration,omitempty"`
-
-	// Registrations Reviewers only: each provider's review
-	Registrations *[]SenderRegistrationView `json:"registrations"`
-	ReviewNote    *string                   `json:"reviewNote,omitempty"`
-	Sample        string                    `json:"sample"`
-	SenderId      string                    `json:"senderId"`
-
-	// State registering: accepted and with the mobile networks; live once one approves
-	State SenderRequestViewState `json:"state"`
-
-	// TenantId Reviewers only
-	TenantId *string `json:"tenantId,omitempty"`
-
-	// TenantName Reviewers only
-	TenantName *string   `json:"tenantName,omitempty"`
-	UpdatedAt  time.Time `json:"updatedAt"`
-}
-
-// SenderRequestViewState registering: accepted and with the mobile networks; live once one approves
-type SenderRequestViewState string
-
-// SetAutoTopUpRequest defines model for Set-auto-top-upRequest.
-type SetAutoTopUpRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Set-auto-top-upRequest.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// AmountMinor Credit to buy each time, within the channel's purchase limits
-	AmountMinor int64  `json:"amountMinor"`
-	CardId      string `json:"cardId"`
-	Enabled     bool   `json:"enabled"`
-
-	// ThresholdMinor Top up when the available balance falls below this
-	ThresholdMinor int64 `json:"thresholdMinor"`
-
-	// Version The version read; 0 for a channel not yet configured
-	Version int64 `json:"version"`
-}
-
-// SetSpendCapRequest defines model for Set-spend-capRequest.
-type SetSpendCapRequest struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/Set-spend-capRequest.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// DailyCapMinor null clears the cap
-	DailyCapMinor *int64 `json:"dailyCapMinor"`
-}
-
-// SetWhatsappUnofficialSettingsRequest defines model for Set-whatsapp-unofficial-settingsRequest.
+// SetWhatsappUnofficialSettingsRequest Example: {"repliedOnly":true}
 type SetWhatsappUnofficialSettingsRequest struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/Set-whatsapp-unofficial-settingsRequest.json
-	Schema      *string `json:"$schema,omitempty"`
-	RepliedOnly bool    `json:"repliedOnly"`
-}
-
-// SigningSecretBody defines model for SigningSecretBody.
-type SigningSecretBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SigningSecretBody.json
-	Schema        *string `json:"$schema,omitempty"`
-	SigningSecret string  `json:"signingSecret"`
-}
-
-// SignupBody defines model for SignupBody.
-type SignupBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SignupBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// Country ISO 3166-1 alpha-2, e.g. GH
-	Country string `json:"country"`
-	Email   string `json:"email"`
-
-	// HumanToken The Turnstile answer, when the deployment asks for one
-	HumanToken    *string          `json:"humanToken,omitempty"`
-	Locale        SignupBodyLocale `json:"locale"`
-	Name          string           `json:"name"`
-	WorkspaceName string           `json:"workspaceName"`
+	// RepliedOnly Only message people who wrote to the number first
+	RepliedOnly bool `json:"repliedOnly"`
 }
 
-// SignupBodyLocale defines model for SignupBody.Locale.
-type SignupBodyLocale string
-
-// SignupCompletedResponseBody defines model for SignupCompletedResponseBody.
-type SignupCompletedResponseBody struct {
+// SignupLaunchResponseBody Example: {"appId":"1081607391177847","available":true,"configId":"1744251763468676","graphVersion":"v23.0"}
+type SignupLaunchResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/SignupCompletedResponseBody.json
-	Schema            *string                         `json:"$schema,omitempty"`
-	AbsoluteExpiresAt time.Time                       `json:"absoluteExpiresAt"`
-	Env               SignupCompletedResponseBodyEnv  `json:"env"`
-	IdleExpiresAt     time.Time                       `json:"idleExpiresAt"`
-	Member            MemberView                      `json:"member"`
-	Role              SignupCompletedResponseBodyRole `json:"role"`
-
-	// TestKey A test API key. Shown once.
-	TestKey       string `json:"testKey"`
-	Token         string `json:"token"`
-	WorkspaceId   string `json:"workspaceId"`
-	WorkspaceName string `json:"workspaceName"`
-}
-
-// SignupCompletedResponseBodyEnv defines model for SignupCompletedResponseBody.Env.
-type SignupCompletedResponseBodyEnv string
-
-// SignupCompletedResponseBodyRole defines model for SignupCompletedResponseBody.Role.
-type SignupCompletedResponseBodyRole string
-
-// SignupStartedResponseBody defines model for SignupStartedResponseBody.
-type SignupStartedResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SignupStartedResponseBody.json
+	// Example: https://api.sendgong.com/schemas/SignupLaunchResponseBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// SignupId Send it back with the emailed code
-	SignupId string `json:"signupId"`
-}
-
-// SpendCapView defines model for SpendCapView.
-type SpendCapView struct {
-	// Schema A URL to the JSON Schema for this object.
+	// AppId Meta app id to initialise the Facebook JavaScript SDK with
 	//
-	// Example: https://api.sendgong.com/schemas/SpendCapView.json
-	Schema *string `json:"$schema,omitempty"`
+	// Example: 1081607391177847
+	AppId *string `json:"appId,omitempty"`
 
-	// CeilingMinor Sendgong's ceiling on that cap; null when unset
-	CeilingMinor *int64 `json:"ceilingMinor"`
-	Currency     string `json:"currency"`
+	// Available Whether this deployment can run Embedded Signup end to end; the other fields are present only when it can
+	Available bool `json:"available"`
 
-	// DailyCapMinor The owners' cap per UTC day, in minor units; null when unset
-	DailyCapMinor *int64 `json:"dailyCapMinor"`
+	// ConfigId Facebook Login for Business configuration id to pass to FB.login as config_id
+	//
+	// Example: 1744251763468676
+	ConfigId *string `json:"configId,omitempty"`
 
-	// Enforced false while the workspace is in test or paused: no real money moves
-	Enforced bool `json:"enforced"`
-
-	// LimitMinor What may be spent today: the smallest of the cap, the ceiling and the new-workspace limit; null when unlimited
-	LimitMinor *int64    `json:"limitMinor"`
-	ResetsAt   time.Time `json:"resetsAt"`
-
-	// SpentMinor Held today, UTC
-	SpentMinor     int64 `json:"spentMinor"`
-	VelocityExempt bool  `json:"velocityExempt"`
-
-	// VelocityUntil When the new-workspace limit ends
-	VelocityUntil *time.Time `json:"velocityUntil,omitempty"`
+	// GraphVersion Graph API version to initialise the SDK with
+	//
+	// Example: v23.0
+	GraphVersion *string `json:"graphVersion,omitempty"`
 }
 
 // StartBatchJobInputBody Example: {"clientRef":"campaign-7","items":[{"category":"utility","channels":["sms"],"clientRef":"campaign-7-row-1","content":{"sms":{"text":"Ama, service starts at 9 on Sunday."}},"recipient":{"phone":"+233200000004","ref":"cust_01J9Z8K2M4"}},{"category":"utility","channels":["sms"],"clientRef":"campaign-7-row-2","content":{"sms":{"text":"Kofi, service starts at 9 on Sunday."}},"recipient":{"phone":"+233200000005","ref":"cust_01J9Z8K2M5"}}]}
@@ -8564,7 +8119,9 @@ type StartBroadcastBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/StartBroadcastBody.json
-	Schema   *string                    `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Category As for one send; a broadcast never carries authentication codes
 	Category StartBroadcastBodyCategory `json:"category"`
 
 	// Channels As for one send
@@ -8575,11 +8132,16 @@ type StartBroadcastBody struct {
 	Content   Content `json:"content"`
 
 	// ExpiresAfterSeconds Each message expires this long after it starts; omit for the default
-	ExpiresAfterSeconds *int64                 `json:"expiresAfterSeconds,omitempty"`
-	Fallback            *OutboundFallbackBody  `json:"fallback,omitempty"`
-	Metadata            *map[string]string     `json:"metadata,omitempty"`
-	OptOutLink          *bool                  `json:"optOutLink,omitempty"`
-	Schedule            *BroadcastScheduleBody `json:"schedule,omitempty"`
+	ExpiresAfterSeconds *int64                `json:"expiresAfterSeconds,omitempty"`
+	Fallback            *OutboundFallbackBody `json:"fallback,omitempty"`
+
+	// Metadata Set on every message of the broadcast and echoed on its webhooks: at most 32 keys and 1 KiB, dropped for sensitive messages
+	Metadata *map[string]string `json:"metadata,omitempty"`
+
+	// OptOutLink As for one send: a short opt-out link in every text, where it says {{opt_out_url}} or at the end. A text that uses {{opt_out_url}} needs it (problem opt_out_link_off)
+	OptOutLink *bool                  `json:"optOutLink,omitempty"`
+	PayLink    *BroadcastPayLinkBody  `json:"payLink,omitempty"`
+	Schedule   *BroadcastScheduleBody `json:"schedule,omitempty"`
 
 	// Sensitive As for one send: starts now, unspread
 	Sensitive *bool `json:"sensitive,omitempty"`
@@ -8587,20 +8149,86 @@ type StartBroadcastBody struct {
 	// SkipMissing Skip list rows missing a variable's value instead of refusing to start
 	SkipMissing *bool               `json:"skipMissing,omitempty"`
 	Source      BroadcastSourceBody `json:"source"`
-	TrackLinks  *bool               `json:"trackLinks,omitempty"`
+
+	// TrackLinks As for one send: each http(s) URL in the text becomes a short link that counts clicks
+	TrackLinks *bool `json:"trackLinks,omitempty"`
 }
 
-// StartBroadcastBodyCategory defines model for StartBroadcastBody.Category.
+// StartBroadcastBodyCategory As for one send; a broadcast never carries authentication codes
 type StartBroadcastBodyCategory string
 
-// StepUpResponseBody defines model for StepUpResponseBody.
-type StepUpResponseBody struct {
+// StartVerificationBody Example: {"appName":"Kente Pay","channels":["whatsapp","sms"],"codeLength":6,"locale":"en","to":"+233200000001","ttlSeconds":600}
+type StartVerificationBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/StepUpResponseBody.json
-	Schema      *string   `json:"$schema,omitempty"`
-	StepUpUntil time.Time `json:"stepUpUntil"`
+	// Example: https://api.sendgong.com/schemas/StartVerificationBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AppName Product name written into the text ("Your Kente verification code is …"): letters, digits, spaces and . - ' & only. Default: the settings' app name
+	AppName *string `json:"appName,omitempty"`
+
+	// Channels The chain the code is tried on, in order; the outbound router falls back along it on the priority lane. Omitted: the verification settings' chain, less any channel the account cannot send a code on. A channel named here that cannot carry a code is refused (verification_channel_unavailable), never dropped
+	Channels *[]StartVerificationBodyChannels `json:"channels"`
+
+	// CodeLength Digits in the code; default 6
+	CodeLength *int64 `json:"codeLength,omitempty"`
+
+	// Locale Language of the SMS and Telegram text; default en. WhatsApp uses the template's language
+	Locale *StartVerificationBodyLocale `json:"locale,omitempty"`
+
+	// RecipientRef One of your recipients to send to, as it is: a verification never changes a recipient's contact data. It must exist, hold no other number than to on SMS or WhatsApp, and be reachable on a channel of the chain; its addresses are read when each attempt is sent. Telegram reaches only a recipient that linked a chat. Omitted: the number's own passcode recipient
+	RecipientRef *string `json:"recipientRef,omitempty"`
+
+	// To Destination in E.164 or the account's default region format
+	To string `json:"to"`
+
+	// TtlSeconds How long the code is valid; default 600
+	TtlSeconds *int64 `json:"ttlSeconds,omitempty"`
 }
+
+// StartVerificationBodyChannels defines model for StartVerificationBody.Channels.
+type StartVerificationBodyChannels string
+
+// StartVerificationBodyLocale Language of the SMS and Telegram text; default en. WhatsApp uses the template's language
+type StartVerificationBodyLocale string
+
+// StartVerificationResponseBody Example: {"attempts":0,"attemptsLeft":5,"channels":["whatsapp","sms"],"country":"GH","createdAt":"2026-12-14T09:00:00Z","deduplicated":false,"expiresAt":"2026-12-14T09:10:00Z","id":"0193b2c0-5d1e-7c3a-8f41-2b6d9e0a7c15","locale":"en","messageId":"0193b2c0-5d1f-7e02-9a6b-4c8d1f3e5a27","status":"pending","to":"+233•••••••01"}
+type StartVerificationResponseBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/StartVerificationResponseBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Attempts Wrong codes tried
+	Attempts     int64 `json:"attempts"`
+	AttemptsLeft int64 `json:"attemptsLeft"`
+
+	// Channels The chain the code goes on
+	Channels *[]string `json:"channels"`
+
+	// Country ISO 3166-1 alpha-2 country of the number
+	Country   string    `json:"country"`
+	CreatedAt time.Time `json:"createdAt"`
+
+	// Deduplicated True when an Idempotency-Key returned an earlier start
+	Deduplicated bool      `json:"deduplicated"`
+	ExpiresAt    time.Time `json:"expiresAt"`
+	Id           string    `json:"id"`
+	Locale       string    `json:"locale"`
+
+	// MessageId The outbound message carrying the code (GET /v1/outbound-messages/{id})
+	MessageId string `json:"messageId"`
+
+	// SettledAt When it stopped being pending
+	SettledAt *time.Time                          `json:"settledAt,omitempty"`
+	Status    StartVerificationResponseBodyStatus `json:"status"`
+
+	// To The number, masked
+	To string `json:"to"`
+}
+
+// StartVerificationResponseBodyStatus defines model for StartVerificationResponseBody.Status.
+type StartVerificationResponseBodyStatus string
 
 // SummaryView defines model for SummaryView.
 type SummaryView struct {
@@ -8610,125 +8238,7 @@ type SummaryView struct {
 	Total     int64 `json:"total"`
 }
 
-// SupabaseEmailSettings defines model for SupabaseEmailSettings.
-type SupabaseEmailSettings struct {
-	// From The sender address; must be on your allowlist
-	From string `json:"from"`
-
-	// Language The built-in wording's language, and your templates'; en by default
-	Language *SupabaseEmailSettingsLanguage `json:"language,omitempty"`
-
-	// Templates Your stored email templates by Supabase email_action_type (signup, magiclink, recovery, ...); an action without one uses the built-in wording. Templates may use {{code}}, {{link}}, {{email}}, {{action}}, {{old_email}} and {{old_phone}}.
-	Templates *map[string]string `json:"templates,omitempty"`
-}
-
-// SupabaseEmailSettingsLanguage The built-in wording's language, and your templates'; en by default
-type SupabaseEmailSettingsLanguage string
-
-// SupabaseHookBody Example: {"email":{"from":"auth@kente.example.com","language":"fr","templates":{"magiclink":"kente-magic-link"}},"name":"Kente app (production)","projectUrl":"https://abcdefghijklmnop.supabase.co","secret":"v1,whsec_c3ludGhldGljLWRvY3MtZXhhbXBsZS1zZWNyZXQ=","sms":{"language":"en","senderId":"KenteApp","whatsapp":{"language":"en_US","template":"kente_login_code"}}}
-type SupabaseHookBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SupabaseHookBody.json
-	Schema *string                `json:"$schema,omitempty"`
-	Email  *SupabaseEmailSettings `json:"email,omitempty"`
-
-	// Name Your name for the project
-	Name string `json:"name"`
-
-	// ProjectUrl The project's URL, such as https://abcdefgh.supabase.co; links in emails point at its /auth/v1/verify
-	ProjectUrl string `json:"projectUrl"`
-
-	// Secret The hook secret Supabase shows (v1,whsec_...). Required to register; on an update, a new one replaces it and the old one keeps working for an hour
-	Secret *string              `json:"secret,omitempty"`
-	Sms    *SupabaseSMSSettings `json:"sms,omitempty"`
-}
-
-// SupabaseHookView Example: {"createdAt":"2026-12-12T09:00:00Z","email":{"from":"auth@kente.example.com","language":"fr","templates":{"magiclink":"kente-magic-link"}},"id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1910","lastCalledAt":"2026-12-12T09:05:00Z","name":"Kente app (production)","projectUrl":"https://abcdefghijklmnop.supabase.co","secretHint":"ZQ==","sendEmailUrl":"https://api.example.com/v1/integrations/supabase/0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1910/send-email","sendSmsUrl":"https://api.example.com/v1/integrations/supabase/0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1910/send-sms","sms":{"language":"en","senderId":"KenteApp","whatsapp":{"language":"en_US","template":"kente_login_code"}},"updatedAt":"2026-12-12T09:00:00Z"}
-type SupabaseHookView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SupabaseHookView.json
-	Schema    *string                `json:"$schema,omitempty"`
-	CreatedAt time.Time              `json:"createdAt"`
-	Email     *SupabaseEmailSettings `json:"email,omitempty"`
-	Id        string                 `json:"id"`
-
-	// LastCalledAt When Supabase last called with a valid signature (to within a minute)
-	LastCalledAt *time.Time `json:"lastCalledAt,omitempty"`
-	Name         string     `json:"name"`
-	ProjectUrl   string     `json:"projectUrl"`
-
-	// SecretHint The secret's last four characters
-	SecretHint string `json:"secretHint"`
-
-	// SendEmailUrl Paste into Supabase: Authentication, Hooks, Send Email hook, HTTPS
-	SendEmailUrl string `json:"sendEmailUrl"`
-
-	// SendSmsUrl Paste into Supabase: Authentication, Hooks, Send SMS hook, HTTPS
-	SendSmsUrl string               `json:"sendSmsUrl"`
-	Sms        *SupabaseSMSSettings `json:"sms,omitempty"`
-	UpdatedAt  time.Time            `json:"updatedAt"`
-}
-
-// SupabaseHooksResponseBody Example: {"items":[{"createdAt":"2026-12-12T09:00:00Z","id":"0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1910","name":"Kente app (staging)","projectUrl":"https://abcdefghijklmnop.supabase.co","secretHint":"ZQ==","sendEmailUrl":"https://api.example.com/v1/integrations/supabase/0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1910/send-email","sendSmsUrl":"https://api.example.com/v1/integrations/supabase/0193b0a4-7c1e-7a3b-9f2e-5d4c3b2a1910/send-sms","sms":{"language":"en","senderId":"KenteApp"},"updatedAt":"2026-12-12T09:00:00Z"}]}
-type SupabaseHooksResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SupabaseHooksResponseBody.json
-	Schema *string             `json:"$schema,omitempty"`
-	Items  *[]SupabaseHookView `json:"items"`
-}
-
-// SupabaseSMSSettings defines model for SupabaseSMSSettings.
-type SupabaseSMSSettings struct {
-	// Language The built-in wording's language; en by default
-	Language *SupabaseSMSSettingsLanguage `json:"language,omitempty"`
-
-	// Message Your wording, with {code}; otherwise the built-in one in language
-	Message *string `json:"message,omitempty"`
-
-	// SenderId The SMS sender id; must be on your allowlist
-	SenderId string            `json:"senderId"`
-	Whatsapp *SupabaseWhatsApp `json:"whatsapp,omitempty"`
-}
-
-// SupabaseSMSSettingsLanguage The built-in wording's language; en by default
-type SupabaseSMSSettingsLanguage string
-
-// SupabaseWhatsApp defines model for SupabaseWhatsApp.
-type SupabaseWhatsApp struct {
-	// Language Its language, such as en_US
-	Language string `json:"language"`
-
-	// Template An approved WhatsApp authentication template
-	Template string `json:"template"`
-}
-
-// SupportGrantView defines model for SupportGrantView.
-type SupportGrantView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/SupportGrantView.json
-	Schema *string `json:"$schema,omitempty"`
-	Active bool    `json:"active"`
-
-	// AdminId Staff views only
-	AdminId   *string    `json:"adminId,omitempty"`
-	ExpiresAt time.Time  `json:"expiresAt"`
-	Id        string     `json:"id"`
-	OpenedAt  time.Time  `json:"openedAt"`
-	Reason    string     `json:"reason"`
-	RevokedAt *time.Time `json:"revokedAt,omitempty"`
-
-	// RevokedBy Who ended it early
-	RevokedBy *SupportGrantViewRevokedBy `json:"revokedBy,omitempty"`
-}
-
-// SupportGrantViewRevokedBy Who ended it early
-type SupportGrantViewRevokedBy string
-
-// SyncWhatsappTemplatesResponse defines model for Sync-whatsapp-templatesResponse.
+// SyncWhatsappTemplatesResponse Example: {"synced":8}
 type SyncWhatsappTemplatesResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8736,16 +8246,6 @@ type SyncWhatsappTemplatesResponse struct {
 	Schema *string `json:"$schema,omitempty"`
 	Synced int64   `json:"synced"`
 }
-
-// TeamMemberView defines model for TeamMemberView.
-type TeamMemberView struct {
-	JoinedAt time.Time          `json:"joinedAt"`
-	Member   MemberView         `json:"member"`
-	Role     TeamMemberViewRole `json:"role"`
-}
-
-// TeamMemberViewRole defines model for TeamMemberView.Role.
-type TeamMemberViewRole string
 
 // TelegramBotSummary defines model for TelegramBotSummary.
 type TelegramBotSummary struct {
@@ -8758,6 +8258,7 @@ type TelegramBotSummaryStatus string
 
 // TelegramContent defines model for TelegramContent.
 type TelegramContent struct {
+	// ParseMode How Telegram parses text: none (the default), MarkdownV2 or HTML
 	ParseMode *string       `json:"parseMode,omitempty"`
 	Template  *TextTemplate `json:"template,omitempty"`
 
@@ -8799,9 +8300,12 @@ type TelegramLinkTokenResponseBody struct {
 
 // Template defines model for Template.
 type Template struct {
-	Language string         `json:"language"`
-	Name     string         `json:"name"`
-	Params   TemplateParams `json:"params"`
+	// Language The template's language code at Meta, e.g. en or en_US
+	Language string `json:"language"`
+
+	// Name The template's name at Meta
+	Name   string         `json:"name"`
+	Params TemplateParams `json:"params"`
 }
 
 // TemplateBody defines model for TemplateBody.
@@ -8812,30 +8316,39 @@ type TemplateBody struct {
 	// Name Approved template name in the tenant's WhatsApp Business Account
 	Name string `json:"name"`
 
-	// Params Body parameters in order ({{1}}, {{2}}, ...)
+	// Params Body parameters in order ({{1}}, {{2}}, ...), one per placeholder of the template; each single-line and at most 1024 characters
 	Params *[]string `json:"params"`
 }
 
 // TemplateButtonBody defines model for TemplateButtonBody.
 type TemplateButtonBody struct {
 	// Phone phone_number buttons: E.164
-	Phone *string                `json:"phone,omitempty"`
-	Text  string                 `json:"text"`
-	Type  TemplateButtonBodyType `json:"type"`
+	Phone *string `json:"phone,omitempty"`
+
+	// Text The button's label, without variables
+	Text string `json:"text"`
+
+	// Type quick_reply sends the label back as a reply; url opens url; phone_number calls phone
+	Type TemplateButtonBodyType `json:"type"`
 
 	// Url url buttons: a static https address
 	Url *string `json:"url,omitempty"`
 }
 
-// TemplateButtonBodyType defines model for TemplateButtonBody.Type.
+// TemplateButtonBodyType quick_reply sends the label back as a reply; url opens url; phone_number calls phone
 type TemplateButtonBodyType string
 
 // TemplateParams defines model for TemplateParams.
 type TemplateParams struct {
-	Body    *[]string          `json:"body"`
-	Buttons *[]ButtonParam     `json:"buttons"`
-	Header  *HeaderParam       `json:"header,omitempty"`
-	Named   *map[string]string `json:"named,omitempty"`
+	// Body Positional body values for {{1}}, {{2}}, ...: each 1 to 1024 bytes. Use body or named, not both
+	Body *[]string `json:"body"`
+
+	// Buttons One value per dynamic button of the template
+	Buttons *[]ButtonParam `json:"buttons"`
+	Header  *HeaderParam   `json:"header,omitempty"`
+
+	// Named Named body values for templates using parameter_format NAMED: each 1 to 1024 bytes. Use body or named, not both
+	Named *map[string]string `json:"named,omitempty"`
 }
 
 // TemplateView defines model for TemplateView.
@@ -8921,7 +8434,7 @@ type TestCreditGrant struct {
 	GrantedMinor int64  `json:"grantedMinor"`
 }
 
-// TestDeliveryResponseBody defines model for TestDeliveryResponseBody.
+// TestDeliveryResponseBody Example: {"deliveryId":"0193b3d0-4010-7c3a-8f41-2b6d9e0a7c15"}
 type TestDeliveryResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8932,25 +8445,31 @@ type TestDeliveryResponseBody struct {
 
 // TextTemplate defines model for TextTemplate.
 type TextTemplate struct {
-	// Language Defaults to en
-	Language *string            `json:"language,omitempty"`
-	Name     string             `json:"name"`
-	Params   *map[string]string `json:"params,omitempty"`
+	// Language Language code of the template version; defaults to en
+	Language *string `json:"language,omitempty"`
+
+	// Name The stored template's name
+	Name string `json:"name"`
+
+	// Params Values of the template's {{name}} variables, by name: at most 100, each value at most 1024 bytes. A variable left out is read from the contact profile, then its {{name|fallback}}
+	Params *map[string]string `json:"params,omitempty"`
 }
 
-// TextTemplateBody defines model for TextTemplateBody.
+// TextTemplateBody Example: {"language":"en","text":"Hi {{first_name|there}}, order {{order_id}} has shipped."}
 type TextTemplateBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/TextTemplateBody.json
-	Schema   *string `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Language A language code such as en, fr or en_GB; with the name, it identifies the template
 	Language *string `json:"language,omitempty"`
 
 	// Text Plain text with {{name}} or {{name|fallback}} variables; SMS at most 1600 characters
 	Text string `json:"text"`
 }
 
-// UnofficialNoticeResponseBody defines model for UnofficialNoticeResponseBody.
+// UnofficialNoticeResponseBody Example: {"accepted":false,"locale":"en","text":"WhatsApp Unofficial sends messages from your own WhatsApp number through a linked device, the same way WhatsApp Web does. It is not WhatsApp's official Business API, and WhatsApp does not allow automated messaging this way.\n\nBy connecting, you accept that:\n- WhatsApp can restrict or permanently ban your number at any time, without warning. You may lose the number on WhatsApp, including its chats.\n- Sending to people who have not saved your number, or sending many messages quickly, makes a ban more likely. sendgong limits how fast a new number sends, but cannot prevent a ban.\n- Delivery is best effort. The connection can drop, and messages can be delayed or lost. Use a fallback channel such as SMS for messages that must arrive.\n- You are responsible for having your recipients' consent to be messaged.\n\nUse a number you can afford to lose. For guaranteed delivery and no ban risk, use the official WhatsApp channel.","version":"2026-11-24.1"}
 type UnofficialNoticeResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8958,15 +8477,17 @@ type UnofficialNoticeResponseBody struct {
 	Schema *string `json:"$schema,omitempty"`
 
 	// Accepted Your latest acceptance covers this notice
-	Accepted bool   `json:"accepted"`
-	Locale   string `json:"locale"`
-	Text     string `json:"text"`
+	Accepted bool `json:"accepted"`
+
+	// Locale The locale of text: the one asked for, its language, or en when the notice has no translation for it
+	Locale string `json:"locale"`
+	Text   string `json:"text"`
 
 	// Version Send this version back to accept the notice
 	Version string `json:"version"`
 }
 
-// UnofficialNumberView defines model for UnofficialNumberView.
+// UnofficialNumberView Example: {"createdAt":"2026-12-02T11:00:00Z","firstConnectedAt":"2026-12-02T11:05:00Z","id":"0193b3d0-5001-7c3a-8f41-2b6d9e0a7c15","phone":"+233200000004","position":1,"provisioned":true,"pushName":"BlueSprint Support","status":"connected"}
 type UnofficialNumberView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -8992,7 +8513,7 @@ type UnofficialNumberView struct {
 // UnofficialNumberViewStatus defines model for UnofficialNumberView.Status.
 type UnofficialNumberViewStatus string
 
-// UnofficialNumbersResponseBody defines model for UnofficialNumbersResponseBody.
+// UnofficialNumbersResponseBody Example: {"items":[{"createdAt":"2026-12-02T11:00:00Z","firstConnectedAt":"2026-12-02T11:05:00Z","id":"0193b3d0-5001-7c3a-8f41-2b6d9e0a7c15","phone":"+233200000004","position":1,"provisioned":true,"pushName":"BlueSprint Support","status":"connected"},{"createdAt":"2026-12-14T09:00:00Z","id":"0193b3d0-5002-7c3a-8f41-2b6d9e0a7c15","pairing":{"pairingCode":"K7QX-3MPA"},"position":2,"provisioned":true,"status":"pending_pairing"}]}
 type UnofficialNumbersResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -9010,7 +8531,7 @@ type UnofficialPairingView struct {
 	QrCode *string `json:"qrCode,omitempty"`
 }
 
-// UnofficialSettingsResponseBody defines model for UnofficialSettingsResponseBody.
+// UnofficialSettingsResponseBody Example: {"available":true,"maxNumbers":3,"repliedOnly":false}
 type UnofficialSettingsResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -9026,6 +8547,23 @@ type UnofficialSettingsResponseBody struct {
 	// RepliedOnly Only message people who wrote to the number first
 	RepliedOnly bool `json:"repliedOnly"`
 }
+
+// UnregisterPushDeviceBody Example: {"provider":"fcm","token":"fYk2Rq0xSyuthetic-fcm-registration-token-for-docs_0123456789"}
+type UnregisterPushDeviceBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/UnregisterPushDeviceBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Provider The provider the token was registered with
+	Provider UnregisterPushDeviceBodyProvider `json:"provider"`
+
+	// Token The registration token to forget, exactly as registered
+	Token string `json:"token"`
+}
+
+// UnregisterPushDeviceBodyProvider The provider the token was registered with
+type UnregisterPushDeviceBodyProvider string
 
 // UsageBalanceResponse defines model for UsageBalanceResponse.
 type UsageBalanceResponse struct {
@@ -9050,7 +8588,7 @@ type UsageDayView struct {
 	Messages int64 `json:"messages"`
 }
 
-// UsageResponseBody defines model for UsageResponseBody.
+// UsageResponseBody Example: {"asOf":"2026-12-14T09:10:00Z","from":"2026-12-01","items":[{"channel":"sms","costMinor":1260,"currency":"GHS","day":"2026-12-13","delivered":409,"failed":6,"messages":420},{"channel":"whatsapp","costMinor":2340,"currency":"GHS","day":"2026-12-13","delivered":176,"failed":2,"messages":180}],"to":"2026-12-14"}
 type UsageResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -9064,23 +8602,40 @@ type UsageResponseBody struct {
 	To    string          `json:"to"`
 }
 
-// UseCaseBody defines model for UseCaseBody.
-type UseCaseBody struct {
-	Channel     UseCaseBodyChannel `json:"channel"`
-	Description string             `json:"description"`
-}
-
-// UseCaseBodyChannel defines model for UseCaseBody.Channel.
-type UseCaseBodyChannel string
-
-// UserCodeBody Example: {"userCode":"BCDF-GHJK"}
-type UserCodeBody struct {
+// VerificationView Example: {"attempts":0,"attemptsLeft":5,"channels":["whatsapp","sms"],"country":"GH","createdAt":"2026-12-14T09:00:00Z","expiresAt":"2026-12-14T09:10:00Z","id":"0193b2c0-5d1e-7c3a-8f41-2b6d9e0a7c15","locale":"en","messageId":"0193b2c0-5d1f-7e02-9a6b-4c8d1f3e5a27","status":"pending","to":"+233•••••••01"}
+type VerificationView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Example: https://api.sendgong.com/schemas/UserCodeBody.json
-	Schema   *string `json:"$schema,omitempty"`
-	UserCode string  `json:"userCode"`
+	// Example: https://api.sendgong.com/schemas/VerificationView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Attempts Wrong codes tried
+	Attempts     int64 `json:"attempts"`
+	AttemptsLeft int64 `json:"attemptsLeft"`
+
+	// Channels The chain the code goes on
+	Channels *[]string `json:"channels"`
+
+	// Country ISO 3166-1 alpha-2 country of the number
+	Country   string    `json:"country"`
+	CreatedAt time.Time `json:"createdAt"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	Id        string    `json:"id"`
+	Locale    string    `json:"locale"`
+
+	// MessageId The outbound message carrying the code (GET /v1/outbound-messages/{id})
+	MessageId string `json:"messageId"`
+
+	// SettledAt When it stopped being pending
+	SettledAt *time.Time             `json:"settledAt,omitempty"`
+	Status    VerificationViewStatus `json:"status"`
+
+	// To The number, masked
+	To string `json:"to"`
 }
+
+// VerificationViewStatus defines model for VerificationView.Status.
+type VerificationViewStatus string
 
 // VerifyOTPBody Example: {"code":"482913","otpId":"0192f6c1-c3d4-7e5f-8a60-7b8c9d0e1f2a"}
 type VerifyOTPBody struct {
@@ -9088,7 +8643,9 @@ type VerifyOTPBody struct {
 	//
 	// Example: https://api.sendgong.com/schemas/VerifyOTPBody.json
 	Schema *string `json:"$schema,omitempty"`
-	Code   string  `json:"code"`
+
+	// Code The passcode the user entered
+	Code string `json:"code"`
 
 	// OtpId Id from the send response; either this or to is required
 	OtpId *string `json:"otpId,omitempty"`
@@ -9112,25 +8669,67 @@ type VerifyOTPResponseBody struct {
 	Verified bool   `json:"verified"`
 }
 
-// WebhookBody defines model for WebhookBody.
+// VerifySettingsBody Example: {"allowedCountries":["GH","NG"],"appName":"Kente Pay","channels":["whatsapp","sms","telegram"],"maxPerHour":1000,"smsSenderId":"KentePay","whatsappTemplate":{"language":"en","name":"login_code"}}
+type VerifySettingsBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/VerifySettingsBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AllowedCountries ISO 3166-1 alpha-2 countries codes may go to; default: the account's home country only
+	AllowedCountries *[]string `json:"allowedCountries"`
+
+	// AppName Product name written into the text when a verification gives none: letters, digits, spaces and . - ' & only
+	AppName *string `json:"appName,omitempty"`
+
+	// Channels The default chain; default whatsapp, sms, telegram
+	Channels *[]VerifySettingsBodyChannels `json:"channels"`
+
+	// MaxPerHour Verifications the account may start in each fixed hourly window; default 1000
+	MaxPerHour *int64 `json:"maxPerHour,omitempty"`
+
+	// SmsSenderId Sender id for SMS codes, on your allowlist; empty: the first valid one
+	SmsSenderId      *string                 `json:"smsSenderId,omitempty"`
+	WhatsappTemplate *VerifySettingsTemplate `json:"whatsappTemplate,omitempty"`
+}
+
+// VerifySettingsBodyChannels defines model for VerifySettingsBody.Channels.
+type VerifySettingsBodyChannels string
+
+// VerifySettingsTemplate defines model for VerifySettingsTemplate.
+type VerifySettingsTemplate struct {
+	// Language The template's language code as approved by Meta, such as en or en_US
+	Language string `json:"language"`
+
+	// Name An approved, synced WhatsApp authentication template
+	Name string `json:"name"`
+}
+
+// WebhookBody Example: {"enabled":true,"eventTypes":["message.status"],"url":"https://hooks.example.test/sendgong"}
 type WebhookBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/WebhookBody.json
-	Schema     *string   `json:"$schema,omitempty"`
-	Enabled    bool      `json:"enabled"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Enabled Whether events are delivered to the URL; false pauses deliveries without removing the subscription
+	Enabled bool `json:"enabled"`
+
+	// EventTypes Events to deliver, each at most once (see the webhook event catalogue; payment.refund.* and payment.dispute.* subscribe to a whole group). Omit to keep the current list (message.status only on a new subscription); an empty list delivers nothing.
 	EventTypes *[]string `json:"eventTypes,omitempty"`
 
-	// Url Public https URL; private and loopback hosts are rejected
+	// Url Absolute http or https URL (https strongly advised: the body is signed, not encrypted); private and loopback hosts are refused
 	Url string `json:"url"`
 }
 
-// WebhookEndpointCreate defines model for WebhookEndpointCreate.
+// WebhookEndpointCreate Example: {"description":"Order service","eventTypes":["message.delivered","message.failed","inbound.received"],"url":"https://hooks.example.test/sendgong"}
 type WebhookEndpointCreate struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/WebhookEndpointCreate.json
-	Schema      *string `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Description Your label for the endpoint: one line, at most 100 characters
 	Description *string `json:"description,omitempty"`
 
 	// Enabled Default true
@@ -9138,7 +8737,9 @@ type WebhookEndpointCreate struct {
 
 	// EventTypes Omit for message.status only
 	EventTypes *[]string `json:"eventTypes,omitempty"`
-	Url        string    `json:"url"`
+
+	// Url Absolute http or https URL the events are POSTed to. Loopback, private, link-local and metadata addresses, localhost and .internal hosts are refused (422).
+	Url string `json:"url"`
 }
 
 // WebhookEndpointHealthView defines model for WebhookEndpointHealthView.
@@ -9153,19 +8754,27 @@ type WebhookEndpointHealthView struct {
 	Waiting         int64      `json:"waiting"`
 }
 
-// WebhookEndpointPatch defines model for WebhookEndpointPatch.
+// WebhookEndpointPatch Example: {"description":"Order service (paused for maintenance)","enabled":false}
 type WebhookEndpointPatch struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/WebhookEndpointPatch.json
-	Schema      *string   `json:"$schema,omitempty"`
-	Description *string   `json:"description,omitempty"`
-	Enabled     *bool     `json:"enabled,omitempty"`
-	EventTypes  *[]string `json:"eventTypes,omitempty"`
-	Url         *string   `json:"url,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// Description New label: one line, at most 100 characters. Omit to keep the current one.
+	Description *string `json:"description,omitempty"`
+
+	// Enabled false pauses deliveries to the endpoint, true resumes them. Omit to keep the current switch.
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// EventTypes Replaces the whole event list, each event at most once; an empty list delivers nothing. Omit to keep the current list.
+	EventTypes *[]string `json:"eventTypes,omitempty"`
+
+	// Url New absolute http or https URL, with the same public-host rule as on create. Omit to keep the current one.
+	Url *string `json:"url,omitempty"`
 }
 
-// WebhookEndpointView defines model for WebhookEndpointView.
+// WebhookEndpointView Example: {"createdAt":"2026-12-01T10:00:00Z","description":"Order service","enabled":true,"eventTypes":["message.delivered","message.failed","inbound.received"],"id":"0193b3d0-4001-7c3a-8f41-2b6d9e0a7c15","url":"https://hooks.example.test/sendgong"}
 type WebhookEndpointView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -9201,7 +8810,7 @@ type WebhookEventView struct {
 	Version   int64   `json:"version"`
 }
 
-// WebhookEventsResponseBody defines model for WebhookEventsResponseBody.
+// WebhookEventsResponseBody Example: {"items":[{"id":"0193b3d0-4003-7c3a-8f41-2b6d9e0a7c15","occurredAt":"2026-12-14T09:00:07.412Z","payload":{"batchId":"0193b3d0-2001-7c3a-8f41-2b6d9e0a7c15","channel":"sms","messageId":"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15","recipient":"+233200000001","smsId":"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15","status":"delivered","timestamp":"2026-12-14T09:00:07Z"},"sequence":3,"subjectId":"0193b3d0-2002-7c3a-8f41-2b6d9e0a7c15","type":"message.status","version":1}],"nextAfter":"0193b3d0-4003-7c3a-8f41-2b6d9e0a7c15","nextCursor":"0193b3d0-4003-7c3a-8f41-2b6d9e0a7c15"}
 type WebhookEventsResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -9209,11 +8818,15 @@ type WebhookEventsResponseBody struct {
 	Schema *string             `json:"$schema,omitempty"`
 	Items  *[]WebhookEventView `json:"items"`
 
-	// NextAfter Pass as ?after= to fetch the next page
+	// NextAfter Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextAfter *string `json:"nextAfter,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
-// WebhookResponseBody defines model for WebhookResponseBody.
+// WebhookResponseBody Example: {"configured":true,"enabled":true,"eventTypes":["message.status"],"hasSecret":true,"url":"https://hooks.example.test/sendgong"}
 type WebhookResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -9229,7 +8842,9 @@ type WebhookResponseBody struct {
 // WhatsAppContent defines model for WhatsAppContent.
 type WhatsAppContent struct {
 	Template *Template `json:"template,omitempty"`
-	Text     *string   `json:"text,omitempty"`
+
+	// Text Free text of at most 4096 characters; sent only inside the 24-hour service window
+	Text *string `json:"text,omitempty"`
 }
 
 // WhatsAppSenderView defines model for WhatsAppSenderView.
@@ -9248,24 +8863,24 @@ type WhatsAppSenderViewQualityRating string
 // WhatsAppSenderViewStatus defines model for WhatsAppSenderView.Status.
 type WhatsAppSenderViewStatus string
 
-// WhatsAppSignupBody defines model for WhatsAppSignupBody.
+// WhatsAppSignupBody Example: {"code":"AQBexampleExchangeCode0142","phoneNumberId":"1000000041","wabaId":"1000000000000021"}
 type WhatsAppSignupBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.sendgong.com/schemas/WhatsAppSignupBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// Code Exchange code returned by Meta Embedded Signup
+	// Code Exchange code returned by Meta Embedded Signup, at most 4096 characters
 	Code string `json:"code"`
 
-	// PhoneNumberId Phone number id from the signup session
+	// PhoneNumberId Phone number id from the signup session, at most 64 characters
 	PhoneNumberId string `json:"phoneNumberId"`
 
-	// WabaId WhatsApp Business Account id from the signup session
+	// WabaId WhatsApp Business Account id from the signup session, at most 64 characters
 	WabaId string `json:"wabaId"`
 }
 
-// WhatsAppTemplateBody defines model for WhatsAppTemplateBody.
+// WhatsAppTemplateBody Example: {"body":"Hi {{name}}, your order {{order_id}} has shipped.","buttons":[{"text":"Track order","type":"url","url":"https://shop.example.test/track"}],"category":"utility","examples":{"name":"Ama","order_id":"1042"},"footer":"BlueSprint Logistics","language":"en","name":"order_shipped"}
 type WhatsAppTemplateBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -9273,23 +8888,31 @@ type WhatsAppTemplateBody struct {
 	Schema *string `json:"$schema,omitempty"`
 
 	// Body {{name}} variables, not at the very start or end
-	Body     string                       `json:"body"`
-	Buttons  *[]TemplateButtonBody        `json:"buttons"`
+	Body string `json:"body"`
+
+	// Buttons Up to 10 buttons: at most 2 url and 1 phone_number, with the quick replies kept together before or after the others
+	Buttons *[]TemplateButtonBody `json:"buttons"`
+
+	// Category The category you ask Meta for; Meta may re-categorise it on review
 	Category WhatsAppTemplateBodyCategory `json:"category"`
 
 	// Examples An example value for every variable; Meta's reviewers read them
 	Examples *map[string]string `json:"examples,omitempty"`
-	Footer   *string            `json:"footer,omitempty"`
+
+	// Footer Optional footer text, without variables
+	Footer *string `json:"footer,omitempty"`
 
 	// Header Optional text header, at most one {{name}} variable
 	Header *string `json:"header,omitempty"`
 
 	// Language Meta's code, such as en, en_US or fr
 	Language string `json:"language"`
-	Name     string `json:"name"`
+
+	// Name Lowercase letters, digits and underscores; with the language, it identifies the template
+	Name string `json:"name"`
 }
 
-// WhatsAppTemplateBodyCategory defines model for WhatsAppTemplateBody.Category.
+// WhatsAppTemplateBodyCategory The category you ask Meta for; Meta may re-categorise it on review
 type WhatsAppTemplateBodyCategory string
 
 // WhatsAppUnofficialContent defines model for WhatsAppUnofficialContent.
@@ -9303,72 +8926,35 @@ type WhatsAppUnofficialContent struct {
 	Text *string `json:"text,omitempty"`
 }
 
-// WorkspaceKeyBody defines model for WorkspaceKeyBody.
-type WorkspaceKeyBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/WorkspaceKeyBody.json
-	Schema *string `json:"$schema,omitempty"`
+// BadRequest defines model for BadRequest.
+type BadRequest = ErrorModel
 
-	// ExpiresAt Optional; within two years
-	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
-	Name      string     `json:"name"`
-	Scopes    *[]string  `json:"scopes"`
-}
+// Conflict defines model for Conflict.
+type Conflict = ErrorModel
 
-// WorkspaceKeyView defines model for WorkspaceKeyView.
-type WorkspaceKeyView struct {
-	// ApiVersion The dated API version the key is pinned to: requests without a Sendgong-Version header run on it
-	ApiVersion string `json:"apiVersion"`
-	CreatedAt  string `json:"createdAt"`
+// ContentTooLarge defines model for ContentTooLarge.
+type ContentTooLarge = ErrorModel
 
-	// Env test keys act on the workspace's test mode; live keys send for real
-	Env       WorkspaceKeyViewEnv `json:"env"`
-	ExpiresAt *string             `json:"expiresAt,omitempty"`
-	Id        string              `json:"id"`
+// Forbidden defines model for Forbidden.
+type Forbidden = ErrorModel
 
-	// LastUsedAt When the key last made a request, within the request log's 30-day retention; absent when it has not since
-	LastUsedAt *string `json:"lastUsedAt,omitempty"`
-	Lookup     string  `json:"lookup"`
-	Name       string  `json:"name"`
+// InternalServerError defines model for InternalServerError.
+type InternalServerError = ErrorModel
 
-	// Prefix The key's public part, e.g. sg_live_AbC123, to recognise it by
-	Prefix    string    `json:"prefix"`
-	RevokedAt *string   `json:"revokedAt,omitempty"`
-	Scopes    *[]string `json:"scopes"`
-}
+// NotFound defines model for NotFound.
+type NotFound = ErrorModel
 
-// WorkspaceKeyViewEnv test keys act on the workspace's test mode; live keys send for real
-type WorkspaceKeyViewEnv string
+// ServiceUnavailable defines model for ServiceUnavailable.
+type ServiceUnavailable = ErrorModel
 
-// WorkspaceKeysResponseBody defines model for WorkspaceKeysResponseBody.
-type WorkspaceKeysResponseBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.sendgong.com/schemas/WorkspaceKeysResponseBody.json
-	Schema *string                      `json:"$schema,omitempty"`
-	Env    WorkspaceKeysResponseBodyEnv `json:"env"`
+// TooManyRequests defines model for TooManyRequests.
+type TooManyRequests = ErrorModel
 
-	// Grantable Scopes your role may put on a key
-	Grantable *[]string           `json:"grantable"`
-	Items     *[]WorkspaceKeyView `json:"items"`
-}
+// Unauthorized defines model for Unauthorized.
+type Unauthorized = ErrorModel
 
-// WorkspaceKeysResponseBodyEnv defines model for WorkspaceKeysResponseBody.Env.
-type WorkspaceKeysResponseBodyEnv string
-
-// WorkspaceView defines model for WorkspaceView.
-type WorkspaceView struct {
-	Id   string            `json:"id"`
-	Name string            `json:"name"`
-	Role WorkspaceViewRole `json:"role"`
-
-	// Sandbox Only test traffic until the workspace goes live
-	Sandbox bool `json:"sandbox"`
-}
-
-// WorkspaceViewRole defines model for WorkspaceView.Role.
-type WorkspaceViewRole string
+// UnprocessableEntity defines model for UnprocessableEntity.
+type UnprocessableEntity = ErrorModel
 
 // GetAccountParams defines parameters for GetAccount.
 type GetAccountParams struct {
@@ -9406,9 +8992,15 @@ type ChannelJournalParamsSendgongVersion string
 
 // ListLedgerParams defines parameters for ListLedger.
 type ListLedgerParams struct {
-	// Before Cursor: createdAt of the last item on the previous page (RFC 3339)
+	// Cursor The previous page's nextCursor; omit for the first page. Opaque: pass it back as it came.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Before Deprecated: pass nextCursor as cursor. The same value under its old name.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Before *time.Time `form:"before,omitempty" json:"before,omitempty"`
-	Limit  *int64     `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Limit Items per page
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *ListLedgerParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
@@ -9433,61 +9025,38 @@ type ChannelLotsParamsChannel string
 // ChannelLotsParamsSendgongVersion defines parameters for ChannelLots.
 type ChannelLotsParamsSendgongVersion string
 
+// AccountPricesParams defines parameters for AccountPrices.
+type AccountPricesParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *AccountPricesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// AccountPricesParamsSendgongVersion defines parameters for AccountPrices.
+type AccountPricesParamsSendgongVersion string
+
 // ResetTestCreditParams defines parameters for ResetTestCredit.
 type ResetTestCreditParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *ResetTestCreditParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // ResetTestCreditParamsSendgongVersion defines parameters for ResetTestCredit.
 type ResetTestCreditParamsSendgongVersion string
 
-// ListAuditLogParams defines parameters for ListAuditLog.
-type ListAuditLogParams struct {
-	Group  *ListAuditLogParamsGroup `form:"group,omitempty" json:"group,omitempty"`
-	Actor  *ListAuditLogParamsActor `form:"actor,omitempty" json:"actor,omitempty"`
-	Cursor *string                  `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *int64                   `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *ListAuditLogParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// ListAuditLogParamsGroup defines parameters for ListAuditLog.
-type ListAuditLogParamsGroup string
-
-// ListAuditLogParamsActor defines parameters for ListAuditLog.
-type ListAuditLogParamsActor string
-
-// ListAuditLogParamsSendgongVersion defines parameters for ListAuditLog.
-type ListAuditLogParamsSendgongVersion string
-
-// GetAutoTopUpParams defines parameters for GetAutoTopUp.
-type GetAutoTopUpParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *GetAutoTopUpParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// GetAutoTopUpParamsSendgongVersion defines parameters for GetAutoTopUp.
-type GetAutoTopUpParamsSendgongVersion string
-
-// SetAutoTopUpParams defines parameters for SetAutoTopUp.
-type SetAutoTopUpParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *SetAutoTopUpParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// SetAutoTopUpParamsSendgongVersion defines parameters for SetAutoTopUp.
-type SetAutoTopUpParamsSendgongVersion string
-
-// SetAutoTopUpParamsChannel defines parameters for SetAutoTopUp.
-type SetAutoTopUpParamsChannel string
-
 // ListBatchesParams defines parameters for ListBatches.
 type ListBatchesParams struct {
-	// Before Cursor: createdAt of the last item on the previous page (RFC 3339)
+	// Cursor The previous page's nextCursor; omit for the first page. Opaque: pass it back as it came.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Before Deprecated: pass nextCursor as cursor. The same value under its old name.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Before *time.Time `form:"before,omitempty" json:"before,omitempty"`
-	Limit  *int64     `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Limit Items per page
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *ListBatchesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
@@ -9518,6 +9087,9 @@ type ListBroadcastsParamsSendgongVersion string
 type StartBroadcastParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *StartBroadcastParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // StartBroadcastParamsSendgongVersion defines parameters for StartBroadcast.
@@ -9527,6 +9099,9 @@ type StartBroadcastParamsSendgongVersion string
 type PreviewBroadcastParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *PreviewBroadcastParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // PreviewBroadcastParamsSendgongVersion defines parameters for PreviewBroadcast.
@@ -9536,6 +9111,9 @@ type PreviewBroadcastParamsSendgongVersion string
 type PreviewBroadcastIssuesParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *PreviewBroadcastIssuesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // PreviewBroadcastIssuesParamsSendgongVersion defines parameters for PreviewBroadcastIssues.
@@ -9554,6 +9132,9 @@ type GetBroadcastParamsSendgongVersion string
 type CancelBroadcastParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CancelBroadcastParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CancelBroadcastParamsSendgongVersion defines parameters for CancelBroadcast.
@@ -9563,7 +9144,11 @@ type CancelBroadcastParamsSendgongVersion string
 type ListBroadcastRecipientsParams struct {
 	Status *ListBroadcastRecipientsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
-	// After The last row of the previous page
+	// Cursor The previous page's nextCursor; omit for the first page
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// After Deprecated: pass nextCursor as cursor
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	After *int64 `form:"after,omitempty" json:"after,omitempty"`
 	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
 
@@ -9581,6 +9166,9 @@ type ListBroadcastRecipientsParamsSendgongVersion string
 type ResumeBroadcastParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *ResumeBroadcastParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // ResumeBroadcastParamsSendgongVersion defines parameters for ResumeBroadcast.
@@ -9616,69 +9204,6 @@ type ListChannelsParams struct {
 // ListChannelsParamsSendgongVersion defines parameters for ListChannels.
 type ListChannelsParamsSendgongVersion string
 
-// CliDeviceCodeParams defines parameters for CliDeviceCode.
-type CliDeviceCodeParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *CliDeviceCodeParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// CliDeviceCodeParamsSendgongVersion defines parameters for CliDeviceCode.
-type CliDeviceCodeParamsSendgongVersion string
-
-// CliDeviceTokenParams defines parameters for CliDeviceToken.
-type CliDeviceTokenParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *CliDeviceTokenParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// CliDeviceTokenParamsSendgongVersion defines parameters for CliDeviceToken.
-type CliDeviceTokenParamsSendgongVersion string
-
-// CliSignOutParams defines parameters for CliSignOut.
-type CliSignOutParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *CliSignOutParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// CliSignOutParamsSendgongVersion defines parameters for CliSignOut.
-type CliSignOutParamsSendgongVersion string
-
-// ListComposeDraftsParams defines parameters for ListComposeDrafts.
-type ListComposeDraftsParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *ListComposeDraftsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// ListComposeDraftsParamsSendgongVersion defines parameters for ListComposeDrafts.
-type ListComposeDraftsParamsSendgongVersion string
-
-// CreateComposeDraftParams defines parameters for CreateComposeDraft.
-type CreateComposeDraftParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *CreateComposeDraftParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// CreateComposeDraftParamsSendgongVersion defines parameters for CreateComposeDraft.
-type CreateComposeDraftParamsSendgongVersion string
-
-// DeleteComposeDraftParams defines parameters for DeleteComposeDraft.
-type DeleteComposeDraftParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *DeleteComposeDraftParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// DeleteComposeDraftParamsSendgongVersion defines parameters for DeleteComposeDraft.
-type DeleteComposeDraftParamsSendgongVersion string
-
-// SaveComposeDraftParams defines parameters for SaveComposeDraft.
-type SaveComposeDraftParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *SaveComposeDraftParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// SaveComposeDraftParamsSendgongVersion defines parameters for SaveComposeDraft.
-type SaveComposeDraftParamsSendgongVersion string
-
 // ListContactFieldsParams defines parameters for ListContactFields.
 type ListContactFieldsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
@@ -9706,6 +9231,69 @@ type PutContactFieldParams struct {
 // PutContactFieldParamsSendgongVersion defines parameters for PutContactField.
 type PutContactFieldParamsSendgongVersion string
 
+// ListContactGroupsParams defines parameters for ListContactGroups.
+type ListContactGroupsParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListContactGroupsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListContactGroupsParamsSendgongVersion defines parameters for ListContactGroups.
+type ListContactGroupsParamsSendgongVersion string
+
+// CreateContactGroupParams defines parameters for CreateContactGroup.
+type CreateContactGroupParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *CreateContactGroupParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CreateContactGroupParamsSendgongVersion defines parameters for CreateContactGroup.
+type CreateContactGroupParamsSendgongVersion string
+
+// DeleteContactGroupParams defines parameters for DeleteContactGroup.
+type DeleteContactGroupParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *DeleteContactGroupParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// DeleteContactGroupParamsSendgongVersion defines parameters for DeleteContactGroup.
+type DeleteContactGroupParamsSendgongVersion string
+
+// PutContactGroupParams defines parameters for PutContactGroup.
+type PutContactGroupParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *PutContactGroupParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// PutContactGroupParamsSendgongVersion defines parameters for PutContactGroup.
+type PutContactGroupParamsSendgongVersion string
+
+// AddContactGroupMembersParams defines parameters for AddContactGroupMembers.
+type AddContactGroupMembersParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *AddContactGroupMembersParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// AddContactGroupMembersParamsSendgongVersion defines parameters for AddContactGroupMembers.
+type AddContactGroupMembersParamsSendgongVersion string
+
+// RemoveContactGroupMembersParams defines parameters for RemoveContactGroupMembers.
+type RemoveContactGroupMembersParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *RemoveContactGroupMembersParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// RemoveContactGroupMembersParamsSendgongVersion defines parameters for RemoveContactGroupMembers.
+type RemoveContactGroupMembersParamsSendgongVersion string
+
 // ListContactImportsParams defines parameters for ListContactImports.
 type ListContactImportsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
@@ -9719,6 +9307,9 @@ type ListContactImportsParamsSendgongVersion string
 type CreateContactImportParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CreateContactImportParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateContactImportParamsSendgongVersion defines parameters for CreateContactImport.
@@ -9746,6 +9337,9 @@ type ListContactSegmentsParamsSendgongVersion string
 type CreateContactSegmentParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CreateContactSegmentParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateContactSegmentParamsSendgongVersion defines parameters for CreateContactSegment.
@@ -9779,7 +9373,7 @@ type ListContactsParams struct {
 	// Search Matches the name or ref
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
-	// Cursor next from the previous page
+	// Cursor The previous page's nextCursor; omit for the first page
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 	Limit  *int64  `form:"limit,omitempty" json:"limit,omitempty"`
 
@@ -9794,6 +9388,9 @@ type ListContactsParamsSendgongVersion string
 type CountContactsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CountContactsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CountContactsParamsSendgongVersion defines parameters for CountContacts.
@@ -9828,6 +9425,158 @@ type PutContactParams struct {
 
 // PutContactParamsSendgongVersion defines parameters for PutContact.
 type PutContactParamsSendgongVersion string
+
+// ListContactInappItemsParams defines parameters for ListContactInappItems.
+type ListContactInappItemsParams struct {
+	// Limit Items per page, 1 to 50
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The previous page's nextCursor; omit for the first page
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListContactInappItemsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListContactInappItemsParamsSendgongVersion defines parameters for ListContactInappItems.
+type ListContactInappItemsParamsSendgongVersion string
+
+// ListConversationsParams defines parameters for ListConversations.
+type ListConversationsParams struct {
+	// Status open when absent
+	Status  *ListConversationsParamsStatus  `form:"status,omitempty" json:"status,omitempty"`
+	Channel *ListConversationsParamsChannel `form:"channel,omitempty" json:"channel,omitempty"`
+
+	// Assignee none, me (a signed-in member) or a member id
+	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
+
+	// Unread Only conversations with unread messages
+	Unread *bool   `form:"unread,omitempty" json:"unread,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *int64  `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListConversationsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListConversationsParamsStatus defines parameters for ListConversations.
+type ListConversationsParamsStatus string
+
+// ListConversationsParamsChannel defines parameters for ListConversations.
+type ListConversationsParamsChannel string
+
+// ListConversationsParamsSendgongVersion defines parameters for ListConversations.
+type ListConversationsParamsSendgongVersion string
+
+// ListConversationAssigneesParams defines parameters for ListConversationAssignees.
+type ListConversationAssigneesParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListConversationAssigneesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListConversationAssigneesParamsSendgongVersion defines parameters for ListConversationAssignees.
+type ListConversationAssigneesParamsSendgongVersion string
+
+// StreamConversationsParams defines parameters for StreamConversations.
+type StreamConversationsParams struct {
+	LastEventID *string `json:"Last-Event-ID,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *StreamConversationsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// StreamConversationsParamsSendgongVersion defines parameters for StreamConversations.
+type StreamConversationsParamsSendgongVersion string
+
+// GetInboxSummaryParams defines parameters for GetInboxSummary.
+type GetInboxSummaryParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetInboxSummaryParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetInboxSummaryParamsSendgongVersion defines parameters for GetInboxSummary.
+type GetInboxSummaryParamsSendgongVersion string
+
+// GetConversationParams defines parameters for GetConversation.
+type GetConversationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetConversationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetConversationParamsSendgongVersion defines parameters for GetConversation.
+type GetConversationParamsSendgongVersion string
+
+// AssignConversationParams defines parameters for AssignConversation.
+type AssignConversationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *AssignConversationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// AssignConversationParamsSendgongVersion defines parameters for AssignConversation.
+type AssignConversationParamsSendgongVersion string
+
+// CloseConversationParams defines parameters for CloseConversation.
+type CloseConversationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *CloseConversationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CloseConversationParamsSendgongVersion defines parameters for CloseConversation.
+type CloseConversationParamsSendgongVersion string
+
+// ListConversationMessagesParams defines parameters for ListConversationMessages.
+type ListConversationMessagesParams struct {
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *int64  `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListConversationMessagesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListConversationMessagesParamsSendgongVersion defines parameters for ListConversationMessages.
+type ListConversationMessagesParamsSendgongVersion string
+
+// ReplyToConversationParams defines parameters for ReplyToConversation.
+type ReplyToConversationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ReplyToConversationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// ReplyToConversationParamsSendgongVersion defines parameters for ReplyToConversation.
+type ReplyToConversationParamsSendgongVersion string
+
+// MarkConversationReadParams defines parameters for MarkConversationRead.
+type MarkConversationReadParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *MarkConversationReadParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// MarkConversationReadParamsSendgongVersion defines parameters for MarkConversationRead.
+type MarkConversationReadParamsSendgongVersion string
+
+// ReopenConversationParams defines parameters for ReopenConversation.
+type ReopenConversationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ReopenConversationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// ReopenConversationParamsSendgongVersion defines parameters for ReopenConversation.
+type ReopenConversationParamsSendgongVersion string
 
 // SendEmailParams defines parameters for SendEmail.
 type SendEmailParams struct {
@@ -9873,50 +9622,86 @@ type PutFallbackDefaultParamsSendgongVersion string
 // PutFallbackDefaultParamsCategory defines parameters for PutFallbackDefault.
 type PutFallbackDefaultParamsCategory string
 
-// GetGoLiveParams defines parameters for GetGoLive.
-type GetGoLiveParams struct {
+// GetInappFeedParams defines parameters for GetInappFeed.
+type GetInappFeedParams struct {
+	// Limit Default 20
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The previous page's nextCursor; omit for the first page
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Unread Unread items only
+	Unread *bool `form:"unread,omitempty" json:"unread,omitempty"`
+
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *GetGoLiveParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *GetInappFeedParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// GetGoLiveParamsSendgongVersion defines parameters for GetGoLive.
-type GetGoLiveParamsSendgongVersion string
+// GetInappFeedParamsSendgongVersion defines parameters for GetInappFeed.
+type GetInappFeedParamsSendgongVersion string
 
-// SaveGoLiveParams defines parameters for SaveGoLive.
-type SaveGoLiveParams struct {
+// MarkInappReadAllParams defines parameters for MarkInappReadAll.
+type MarkInappReadAllParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *SaveGoLiveParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *MarkInappReadAllParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
-// SaveGoLiveParamsSendgongVersion defines parameters for SaveGoLive.
-type SaveGoLiveParamsSendgongVersion string
+// MarkInappReadAllParamsSendgongVersion defines parameters for MarkInappReadAll.
+type MarkInappReadAllParamsSendgongVersion string
 
-// DeleteGoLiveDocumentParams defines parameters for DeleteGoLiveDocument.
-type DeleteGoLiveDocumentParams struct {
+// StreamInappFeedParams defines parameters for StreamInappFeed.
+type StreamInappFeedParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *DeleteGoLiveDocumentParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *StreamInappFeedParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// DeleteGoLiveDocumentParamsSendgongVersion defines parameters for DeleteGoLiveDocument.
-type DeleteGoLiveDocumentParamsSendgongVersion string
+// StreamInappFeedParamsSendgongVersion defines parameters for StreamInappFeed.
+type StreamInappFeedParamsSendgongVersion string
 
-// SubmitGoLiveParams defines parameters for SubmitGoLive.
-type SubmitGoLiveParams struct {
+// GetInappUnreadCountParams defines parameters for GetInappUnreadCount.
+type GetInappUnreadCountParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *SubmitGoLiveParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *GetInappUnreadCountParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// SubmitGoLiveParamsSendgongVersion defines parameters for SubmitGoLive.
-type SubmitGoLiveParamsSendgongVersion string
+// GetInappUnreadCountParamsSendgongVersion defines parameters for GetInappUnreadCount.
+type GetInappUnreadCountParamsSendgongVersion string
 
-// DownloadGoLiveDocumentParams defines parameters for DownloadGoLiveDocument.
-type DownloadGoLiveDocumentParams struct {
+// MarkInappReadParams defines parameters for MarkInappRead.
+type MarkInappReadParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *DownloadGoLiveDocumentParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *MarkInappReadParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
-// DownloadGoLiveDocumentParamsSendgongVersion defines parameters for DownloadGoLiveDocument.
-type DownloadGoLiveDocumentParamsSendgongVersion string
+// MarkInappReadParamsSendgongVersion defines parameters for MarkInappRead.
+type MarkInappReadParamsSendgongVersion string
+
+// MarkInappUnreadParams defines parameters for MarkInappUnread.
+type MarkInappUnreadParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *MarkInappUnreadParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// MarkInappUnreadParamsSendgongVersion defines parameters for MarkInappUnread.
+type MarkInappUnreadParamsSendgongVersion string
+
+// MintInappTokenParams defines parameters for MintInappToken.
+type MintInappTokenParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *MintInappTokenParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// MintInappTokenParamsSendgongVersion defines parameters for MintInappToken.
+type MintInappTokenParamsSendgongVersion string
 
 // GetInboundMessageParams defines parameters for GetInboundMessage.
 type GetInboundMessageParams struct {
@@ -9936,94 +9721,28 @@ type GetInboundMediaParams struct {
 // GetInboundMediaParamsSendgongVersion defines parameters for GetInboundMedia.
 type GetInboundMediaParamsSendgongVersion string
 
-// TeamInvitationsParams defines parameters for TeamInvitations.
-type TeamInvitationsParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *TeamInvitationsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// TeamInvitationsParamsSendgongVersion defines parameters for TeamInvitations.
-type TeamInvitationsParamsSendgongVersion string
-
-// TeamInviteParams defines parameters for TeamInvite.
-type TeamInviteParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *TeamInviteParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// TeamInviteParamsSendgongVersion defines parameters for TeamInvite.
-type TeamInviteParamsSendgongVersion string
-
-// TeamInvitationRevokeParams defines parameters for TeamInvitationRevoke.
-type TeamInvitationRevokeParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *TeamInvitationRevokeParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// TeamInvitationRevokeParamsSendgongVersion defines parameters for TeamInvitationRevoke.
-type TeamInvitationRevokeParamsSendgongVersion string
-
-// TeamInvitationResendParams defines parameters for TeamInvitationResend.
-type TeamInvitationResendParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *TeamInvitationResendParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// TeamInvitationResendParamsSendgongVersion defines parameters for TeamInvitationResend.
-type TeamInvitationResendParamsSendgongVersion string
-
-// ListInvoicesParams defines parameters for ListInvoices.
-type ListInvoicesParams struct {
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *int64  `form:"limit,omitempty" json:"limit,omitempty"`
+// UploadMediaParams defines parameters for UploadMedia.
+type UploadMediaParams struct {
+	// Filename The file's name, shown to the recipient where the channel shows one: a plain name (no path, no leading dot) of at most 240 characters; any other is ignored.
+	Filename *string `form:"filename,omitempty" json:"filename,omitempty"`
 
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *ListInvoicesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *UploadMediaParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// ListInvoicesParamsSendgongVersion defines parameters for ListInvoices.
-type ListInvoicesParamsSendgongVersion string
-
-// GetInvoicePdfParams defines parameters for GetInvoicePdf.
-type GetInvoicePdfParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *GetInvoicePdfParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// GetInvoicePdfParamsSendgongVersion defines parameters for GetInvoicePdf.
-type GetInvoicePdfParamsSendgongVersion string
-
-// TeamMembersParams defines parameters for TeamMembers.
-type TeamMembersParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *TeamMembersParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// TeamMembersParamsSendgongVersion defines parameters for TeamMembers.
-type TeamMembersParamsSendgongVersion string
-
-// TeamMemberRemoveParams defines parameters for TeamMemberRemove.
-type TeamMemberRemoveParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *TeamMemberRemoveParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// TeamMemberRemoveParamsSendgongVersion defines parameters for TeamMemberRemove.
-type TeamMemberRemoveParamsSendgongVersion string
-
-// TeamMemberRoleParams defines parameters for TeamMemberRole.
-type TeamMemberRoleParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *TeamMemberRoleParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// TeamMemberRoleParamsSendgongVersion defines parameters for TeamMemberRole.
-type TeamMemberRoleParamsSendgongVersion string
+// UploadMediaParamsSendgongVersion defines parameters for UploadMedia.
+type UploadMediaParamsSendgongVersion string
 
 // ListMessagesParams defines parameters for ListMessages.
 type ListMessagesParams struct {
-	// Before Cursor: createdAt of the last item on the previous page (RFC 3339)
-	Before *time.Time                `form:"before,omitempty" json:"before,omitempty"`
+	// Cursor The previous page's nextCursor; omit for the first page. Opaque: pass it back as it came.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Before Deprecated: pass nextCursor as cursor. The same value under its old name.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Before *time.Time `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Items per page
 	Limit  *int64                    `form:"limit,omitempty" json:"limit,omitempty"`
 	Status *ListMessagesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
@@ -10050,6 +9769,9 @@ type GetMessageParamsSendgongVersion string
 type SendOtpParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *SendOtpParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // SendOtpParamsSendgongVersion defines parameters for SendOtp.
@@ -10059,6 +9781,9 @@ type SendOtpParamsSendgongVersion string
 type VerifyOtpParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *VerifyOtpParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // VerifyOtpParamsSendgongVersion defines parameters for VerifyOtp.
@@ -10068,6 +9793,9 @@ type VerifyOtpParamsSendgongVersion string
 type CreateOutboundBatchJobParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CreateOutboundBatchJobParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateOutboundBatchJobParamsSendgongVersion defines parameters for CreateOutboundBatchJob.
@@ -10106,7 +9834,11 @@ type ListOutboundMessagesParams struct {
 	// Broadcast Only the messages of this broadcast
 	Broadcast *string `form:"broadcast,omitempty" json:"broadcast,omitempty"`
 
-	// After The last id of the previous page
+	// Cursor The previous page's nextCursor; omit for the first page
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// After Deprecated: pass nextCursor as cursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	After *string `form:"after,omitempty" json:"after,omitempty"`
 	Limit *int64  `form:"limit,omitempty" json:"limit,omitempty"`
 
@@ -10133,6 +9865,9 @@ type ListOutboundMessagesParamsSendgongVersion string
 type SendOutboundMessageParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *SendOutboundMessageParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // SendOutboundMessageParamsSendgongVersion defines parameters for SendOutboundMessage.
@@ -10142,6 +9877,9 @@ type SendOutboundMessageParamsSendgongVersion string
 type SendOutboundBatchParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *SendOutboundBatchParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // SendOutboundBatchParamsSendgongVersion defines parameters for SendOutboundBatch.
@@ -10151,6 +9889,9 @@ type SendOutboundBatchParamsSendgongVersion string
 type CancelOutboundMessagesParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CancelOutboundMessagesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CancelOutboundMessagesParamsSendgongVersion defines parameters for CancelOutboundMessages.
@@ -10160,6 +9901,9 @@ type CancelOutboundMessagesParamsSendgongVersion string
 type QuoteSendParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *QuoteSendParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // QuoteSendParamsSendgongVersion defines parameters for QuoteSend.
@@ -10169,6 +9913,9 @@ type QuoteSendParamsSendgongVersion string
 type OutboundMessageStatusesParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *OutboundMessageStatusesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // OutboundMessageStatusesParamsSendgongVersion defines parameters for OutboundMessageStatuses.
@@ -10187,6 +9934,9 @@ type GetOutboundMessageParamsSendgongVersion string
 type CancelOutboundMessageParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CancelOutboundMessageParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CancelOutboundMessageParamsSendgongVersion defines parameters for CancelOutboundMessage.
@@ -10202,6 +9952,66 @@ type StreamOutboundMessageParams struct {
 
 // StreamOutboundMessageParamsSendgongVersion defines parameters for StreamOutboundMessage.
 type StreamOutboundMessageParamsSendgongVersion string
+
+// ListPayLinksParams defines parameters for ListPayLinks.
+type ListPayLinksParams struct {
+	// Status Only links in this status
+	Status *ListPayLinksParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// MessageId Only the link a message carried
+	MessageId *string `form:"messageId,omitempty" json:"messageId,omitempty"`
+
+	// BroadcastId Only the links a broadcast's messages carried
+	BroadcastId *string `form:"broadcastId,omitempty" json:"broadcastId,omitempty"`
+
+	// Cursor nextCursor of the previous page
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit 1 to 200; default 50
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListPayLinksParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListPayLinksParamsStatus defines parameters for ListPayLinks.
+type ListPayLinksParamsStatus string
+
+// ListPayLinksParamsSendgongVersion defines parameters for ListPayLinks.
+type ListPayLinksParamsSendgongVersion string
+
+// CreatePayLinkParams defines parameters for CreatePayLink.
+type CreatePayLinkParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *CreatePayLinkParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CreatePayLinkParamsSendgongVersion defines parameters for CreatePayLink.
+type CreatePayLinkParamsSendgongVersion string
+
+// GetPayLinkParams defines parameters for GetPayLink.
+type GetPayLinkParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetPayLinkParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetPayLinkParamsSendgongVersion defines parameters for GetPayLink.
+type GetPayLinkParamsSendgongVersion string
+
+// CancelPayLinkParams defines parameters for CancelPayLink.
+type CancelPayLinkParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *CancelPayLinkParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CancelPayLinkParamsSendgongVersion defines parameters for CancelPayLink.
+type CancelPayLinkParamsSendgongVersion string
 
 // FinancialEventListParams defines parameters for FinancialEventList.
 type FinancialEventListParams struct {
@@ -10219,6 +10029,9 @@ type FinancialEventListParamsSendgongVersion string
 type FinancialEventReplayParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *FinancialEventReplayParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // FinancialEventReplayParamsSendgongVersion defines parameters for FinancialEventReplay.
@@ -10242,6 +10055,9 @@ type PaymentCatalogParamsSendgongVersion string
 type PaymentQuoteParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *PaymentQuoteParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // PaymentQuoteParamsSendgongVersion defines parameters for PaymentQuote.
@@ -10260,6 +10076,9 @@ type PaymentOriginListParamsSendgongVersion string
 type PaymentOriginRegisterParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *PaymentOriginRegisterParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // PaymentOriginRegisterParamsSendgongVersion defines parameters for PaymentOriginRegister.
@@ -10326,368 +10145,114 @@ type PaymentReceiptParamsSendgongVersion string
 type PaymentReconcileParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *PaymentReconcileParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // PaymentReconcileParamsSendgongVersion defines parameters for PaymentReconcile.
 type PaymentReconcileParamsSendgongVersion string
 
-// PortalCodeRequestParams defines parameters for PortalCodeRequest.
-type PortalCodeRequestParams struct {
+// GetPushCredentialsParams defines parameters for GetPushCredentials.
+type GetPushCredentialsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalCodeRequestParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *GetPushCredentialsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// PortalCodeRequestParamsSendgongVersion defines parameters for PortalCodeRequest.
-type PortalCodeRequestParamsSendgongVersion string
+// GetPushCredentialsParamsSendgongVersion defines parameters for GetPushCredentials.
+type GetPushCredentialsParamsSendgongVersion string
 
-// PortalCodeVerifyParams defines parameters for PortalCodeVerify.
-type PortalCodeVerifyParams struct {
+// PutPushApnsCredentialsParams defines parameters for PutPushApnsCredentials.
+type PutPushApnsCredentialsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalCodeVerifyParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *PutPushApnsCredentialsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// PortalCodeVerifyParamsSendgongVersion defines parameters for PortalCodeVerify.
-type PortalCodeVerifyParamsSendgongVersion string
+// PutPushApnsCredentialsParamsSendgongVersion defines parameters for PutPushApnsCredentials.
+type PutPushApnsCredentialsParamsSendgongVersion string
 
-// PortalSignInBeginParams defines parameters for PortalSignInBegin.
-type PortalSignInBeginParams struct {
+// PutPushFcmCredentialsParams defines parameters for PutPushFcmCredentials.
+type PutPushFcmCredentialsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSignInBeginParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *PutPushFcmCredentialsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// PortalSignInBeginParamsSendgongVersion defines parameters for PortalSignInBegin.
-type PortalSignInBeginParamsSendgongVersion string
+// PutPushFcmCredentialsParamsSendgongVersion defines parameters for PutPushFcmCredentials.
+type PutPushFcmCredentialsParamsSendgongVersion string
 
-// PortalSignInFinishParams defines parameters for PortalSignInFinish.
-type PortalSignInFinishParams struct {
+// DeletePushCredentialsParams defines parameters for DeletePushCredentials.
+type DeletePushCredentialsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSignInFinishParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *DeletePushCredentialsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// PortalSignInFinishParamsSendgongVersion defines parameters for PortalSignInFinish.
-type PortalSignInFinishParamsSendgongVersion string
+// DeletePushCredentialsParamsSendgongVersion defines parameters for DeletePushCredentials.
+type DeletePushCredentialsParamsSendgongVersion string
 
-// PortalCliDecideParams defines parameters for PortalCliDecide.
-type PortalCliDecideParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalCliDecideParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
+// DeletePushCredentialsParamsProvider defines parameters for DeletePushCredentials.
+type DeletePushCredentialsParamsProvider string
 
-// PortalCliDecideParamsSendgongVersion defines parameters for PortalCliDecide.
-type PortalCliDecideParamsSendgongVersion string
-
-// PortalCliInspectParams defines parameters for PortalCliInspect.
-type PortalCliInspectParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalCliInspectParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalCliInspectParamsSendgongVersion defines parameters for PortalCliInspect.
-type PortalCliInspectParamsSendgongVersion string
-
-// PortalEmailAccountsParams defines parameters for PortalEmailAccounts.
-type PortalEmailAccountsParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalEmailAccountsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalEmailAccountsParamsSendgongVersion defines parameters for PortalEmailAccounts.
-type PortalEmailAccountsParamsSendgongVersion string
-
-// PortalEmailAccountConnectParams defines parameters for PortalEmailAccountConnect.
-type PortalEmailAccountConnectParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalEmailAccountConnectParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalEmailAccountConnectParamsSendgongVersion defines parameters for PortalEmailAccountConnect.
-type PortalEmailAccountConnectParamsSendgongVersion string
-
-// PortalEmailAccountDisconnectParams defines parameters for PortalEmailAccountDisconnect.
-type PortalEmailAccountDisconnectParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalEmailAccountDisconnectParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalEmailAccountDisconnectParamsSendgongVersion defines parameters for PortalEmailAccountDisconnect.
-type PortalEmailAccountDisconnectParamsSendgongVersion string
-
-// PortalEmailAccountDisconnectParamsProvider defines parameters for PortalEmailAccountDisconnect.
-type PortalEmailAccountDisconnectParamsProvider string
-
-// PortalEmailAccountUpdateParams defines parameters for PortalEmailAccountUpdate.
-type PortalEmailAccountUpdateParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalEmailAccountUpdateParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalEmailAccountUpdateParamsSendgongVersion defines parameters for PortalEmailAccountUpdate.
-type PortalEmailAccountUpdateParamsSendgongVersion string
-
-// PortalEmailAccountUpdateParamsProvider defines parameters for PortalEmailAccountUpdate.
-type PortalEmailAccountUpdateParamsProvider string
-
-// PortalEmailAccountSigningSecretParams defines parameters for PortalEmailAccountSigningSecret.
-type PortalEmailAccountSigningSecretParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalEmailAccountSigningSecretParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalEmailAccountSigningSecretParamsSendgongVersion defines parameters for PortalEmailAccountSigningSecret.
-type PortalEmailAccountSigningSecretParamsSendgongVersion string
-
-// PortalEmailAccountSigningSecretParamsProvider defines parameters for PortalEmailAccountSigningSecret.
-type PortalEmailAccountSigningSecretParamsProvider string
-
-// PortalSupabaseHooksParams defines parameters for PortalSupabaseHooks.
-type PortalSupabaseHooksParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSupabaseHooksParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSupabaseHooksParamsSendgongVersion defines parameters for PortalSupabaseHooks.
-type PortalSupabaseHooksParamsSendgongVersion string
-
-// PortalSupabaseHookCreateParams defines parameters for PortalSupabaseHookCreate.
-type PortalSupabaseHookCreateParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSupabaseHookCreateParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSupabaseHookCreateParamsSendgongVersion defines parameters for PortalSupabaseHookCreate.
-type PortalSupabaseHookCreateParamsSendgongVersion string
-
-// PortalSupabaseHookDeleteParams defines parameters for PortalSupabaseHookDelete.
-type PortalSupabaseHookDeleteParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSupabaseHookDeleteParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSupabaseHookDeleteParamsSendgongVersion defines parameters for PortalSupabaseHookDelete.
-type PortalSupabaseHookDeleteParamsSendgongVersion string
-
-// PortalSupabaseHookUpdateParams defines parameters for PortalSupabaseHookUpdate.
-type PortalSupabaseHookUpdateParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSupabaseHookUpdateParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSupabaseHookUpdateParamsSendgongVersion defines parameters for PortalSupabaseHookUpdate.
-type PortalSupabaseHookUpdateParamsSendgongVersion string
-
-// PortalInvitationAcceptParams defines parameters for PortalInvitationAccept.
-type PortalInvitationAcceptParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalInvitationAcceptParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalInvitationAcceptParamsSendgongVersion defines parameters for PortalInvitationAccept.
-type PortalInvitationAcceptParamsSendgongVersion string
-
-// PortalInvitationInspectParams defines parameters for PortalInvitationInspect.
-type PortalInvitationInspectParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalInvitationInspectParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalInvitationInspectParamsSendgongVersion defines parameters for PortalInvitationInspect.
-type PortalInvitationInspectParamsSendgongVersion string
-
-// PortalKeysParams defines parameters for PortalKeys.
-type PortalKeysParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalKeysParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalKeysParamsSendgongVersion defines parameters for PortalKeys.
-type PortalKeysParamsSendgongVersion string
-
-// PortalKeyCreateParams defines parameters for PortalKeyCreate.
-type PortalKeyCreateParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalKeyCreateParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalKeyCreateParamsSendgongVersion defines parameters for PortalKeyCreate.
-type PortalKeyCreateParamsSendgongVersion string
-
-// PortalKeyRevokeParams defines parameters for PortalKeyRevoke.
-type PortalKeyRevokeParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalKeyRevokeParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalKeyRevokeParamsSendgongVersion defines parameters for PortalKeyRevoke.
-type PortalKeyRevokeParamsSendgongVersion string
-
-// PortalKeyRollParams defines parameters for PortalKeyRoll.
-type PortalKeyRollParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalKeyRollParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalKeyRollParamsSendgongVersion defines parameters for PortalKeyRoll.
-type PortalKeyRollParamsSendgongVersion string
-
-// PortalMeParams defines parameters for PortalMe.
-type PortalMeParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalMeParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalMeParamsSendgongVersion defines parameters for PortalMe.
-type PortalMeParamsSendgongVersion string
-
-// PortalProfileUpdateParams defines parameters for PortalProfileUpdate.
-type PortalProfileUpdateParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalProfileUpdateParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalProfileUpdateParamsSendgongVersion defines parameters for PortalProfileUpdate.
-type PortalProfileUpdateParamsSendgongVersion string
-
-// PortalPasskeysParams defines parameters for PortalPasskeys.
-type PortalPasskeysParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalPasskeysParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalPasskeysParamsSendgongVersion defines parameters for PortalPasskeys.
-type PortalPasskeysParamsSendgongVersion string
-
-// PortalPasskeysBeginParams defines parameters for PortalPasskeysBegin.
-type PortalPasskeysBeginParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalPasskeysBeginParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalPasskeysBeginParamsSendgongVersion defines parameters for PortalPasskeysBegin.
-type PortalPasskeysBeginParamsSendgongVersion string
-
-// PortalPasskeysFinishParams defines parameters for PortalPasskeysFinish.
-type PortalPasskeysFinishParams struct {
-	UserAgent *string `json:"User-Agent,omitempty"`
+// ListPushDevicesParams defines parameters for ListPushDevices.
+type ListPushDevicesParams struct {
+	// RecipientRef Your id for the contact whose devices to list
+	RecipientRef string `form:"recipientRef" json:"recipientRef"`
 
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalPasskeysFinishParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *ListPushDevicesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// PortalPasskeysFinishParamsSendgongVersion defines parameters for PortalPasskeysFinish.
-type PortalPasskeysFinishParamsSendgongVersion string
+// ListPushDevicesParamsSendgongVersion defines parameters for ListPushDevices.
+type ListPushDevicesParamsSendgongVersion string
 
-// PortalPasskeyRemoveParams defines parameters for PortalPasskeyRemove.
-type PortalPasskeyRemoveParams struct {
+// RegisterPushDeviceParams defines parameters for RegisterPushDevice.
+type RegisterPushDeviceParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalPasskeyRemoveParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *RegisterPushDeviceParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
-// PortalPasskeyRemoveParamsSendgongVersion defines parameters for PortalPasskeyRemove.
-type PortalPasskeyRemoveParamsSendgongVersion string
+// RegisterPushDeviceParamsSendgongVersion defines parameters for RegisterPushDevice.
+type RegisterPushDeviceParamsSendgongVersion string
 
-// PortalEnvSwitchParams defines parameters for PortalEnvSwitch.
-type PortalEnvSwitchParams struct {
+// UnregisterPushTokenParams defines parameters for UnregisterPushToken.
+type UnregisterPushTokenParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalEnvSwitchParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *UnregisterPushTokenParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
-// PortalEnvSwitchParamsSendgongVersion defines parameters for PortalEnvSwitch.
-type PortalEnvSwitchParamsSendgongVersion string
+// UnregisterPushTokenParamsSendgongVersion defines parameters for UnregisterPushToken.
+type UnregisterPushTokenParamsSendgongVersion string
 
-// PortalWorkspaceSwitchParams defines parameters for PortalWorkspaceSwitch.
-type PortalWorkspaceSwitchParams struct {
+// DeletePushDeviceParams defines parameters for DeletePushDevice.
+type DeletePushDeviceParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalWorkspaceSwitchParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *DeletePushDeviceParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// PortalWorkspaceSwitchParamsSendgongVersion defines parameters for PortalWorkspaceSwitch.
-type PortalWorkspaceSwitchParamsSendgongVersion string
+// DeletePushDeviceParamsSendgongVersion defines parameters for DeletePushDevice.
+type DeletePushDeviceParamsSendgongVersion string
 
-// PortalSessionsParams defines parameters for PortalSessions.
-type PortalSessionsParams struct {
+// PutPushSettingsParams defines parameters for PutPushSettings.
+type PutPushSettingsParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSessionsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+	SendgongVersion *PutPushSettingsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
 }
 
-// PortalSessionsParamsSendgongVersion defines parameters for PortalSessions.
-type PortalSessionsParamsSendgongVersion string
-
-// PortalSessionRevokeParams defines parameters for PortalSessionRevoke.
-type PortalSessionRevokeParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSessionRevokeParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSessionRevokeParamsSendgongVersion defines parameters for PortalSessionRevoke.
-type PortalSessionRevokeParamsSendgongVersion string
-
-// PortalSignOutParams defines parameters for PortalSignOut.
-type PortalSignOutParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSignOutParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSignOutParamsSendgongVersion defines parameters for PortalSignOut.
-type PortalSignOutParamsSendgongVersion string
-
-// PortalSignupParams defines parameters for PortalSignup.
-type PortalSignupParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSignupParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSignupParamsSendgongVersion defines parameters for PortalSignup.
-type PortalSignupParamsSendgongVersion string
-
-// PortalSignupVerifyParams defines parameters for PortalSignupVerify.
-type PortalSignupVerifyParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalSignupVerifyParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalSignupVerifyParamsSendgongVersion defines parameters for PortalSignupVerify.
-type PortalSignupVerifyParamsSendgongVersion string
-
-// PortalStepUpBeginParams defines parameters for PortalStepUpBegin.
-type PortalStepUpBeginParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalStepUpBeginParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalStepUpBeginParamsSendgongVersion defines parameters for PortalStepUpBegin.
-type PortalStepUpBeginParamsSendgongVersion string
-
-// PortalStepUpCodeParams defines parameters for PortalStepUpCode.
-type PortalStepUpCodeParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalStepUpCodeParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalStepUpCodeParamsSendgongVersion defines parameters for PortalStepUpCode.
-type PortalStepUpCodeParamsSendgongVersion string
-
-// PortalStepUpCodeVerifyParams defines parameters for PortalStepUpCodeVerify.
-type PortalStepUpCodeVerifyParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalStepUpCodeVerifyParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalStepUpCodeVerifyParamsSendgongVersion defines parameters for PortalStepUpCodeVerify.
-type PortalStepUpCodeVerifyParamsSendgongVersion string
-
-// PortalStepUpFinishParams defines parameters for PortalStepUpFinish.
-type PortalStepUpFinishParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *PortalStepUpFinishParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// PortalStepUpFinishParamsSendgongVersion defines parameters for PortalStepUpFinish.
-type PortalStepUpFinishParamsSendgongVersion string
+// PutPushSettingsParamsSendgongVersion defines parameters for PutPushSettings.
+type PutPushSettingsParamsSendgongVersion string
 
 // CreateRecipientListParams defines parameters for CreateRecipientList.
 type CreateRecipientListParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CreateRecipientListParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateRecipientListParamsSendgongVersion defines parameters for CreateRecipientList.
@@ -10697,6 +10262,9 @@ type CreateRecipientListParamsSendgongVersion string
 type AppendRecipientListParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *AppendRecipientListParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // AppendRecipientListParamsSendgongVersion defines parameters for AppendRecipientList.
@@ -10722,7 +10290,11 @@ type PutRecipientParamsSendgongVersion string
 
 // ListRequestLogsParams defines parameters for ListRequestLogs.
 type ListRequestLogsParams struct {
-	// Before Page back: entries older than this id
+	// Cursor Page back: the previous page's nextCursor; omit for the newest page
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Before Deprecated: pass nextCursor as cursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Before *string `form:"before,omitempty" json:"before,omitempty"`
 
 	// After Read forward: entries newer than this id, oldest first (for a tail)
@@ -10746,51 +10318,6 @@ type ListRequestLogsParamsStatus string
 
 // ListRequestLogsParamsSendgongVersion defines parameters for ListRequestLogs.
 type ListRequestLogsParamsSendgongVersion string
-
-// RemoveSavedCardParams defines parameters for RemoveSavedCard.
-type RemoveSavedCardParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *RemoveSavedCardParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// RemoveSavedCardParamsSendgongVersion defines parameters for RemoveSavedCard.
-type RemoveSavedCardParamsSendgongVersion string
-
-// ListSenderIdRequestsParams defines parameters for ListSenderIdRequests.
-type ListSenderIdRequestsParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *ListSenderIdRequestsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// ListSenderIdRequestsParamsSendgongVersion defines parameters for ListSenderIdRequests.
-type ListSenderIdRequestsParamsSendgongVersion string
-
-// RequestSenderIdParams defines parameters for RequestSenderId.
-type RequestSenderIdParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *RequestSenderIdParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// RequestSenderIdParamsSendgongVersion defines parameters for RequestSenderId.
-type RequestSenderIdParamsSendgongVersion string
-
-// ReviseSenderIdRequestParams defines parameters for ReviseSenderIdRequest.
-type ReviseSenderIdRequestParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *ReviseSenderIdRequestParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// ReviseSenderIdRequestParamsSendgongVersion defines parameters for ReviseSenderIdRequest.
-type ReviseSenderIdRequestParamsSendgongVersion string
-
-// WithdrawSenderIdRequestParams defines parameters for WithdrawSenderIdRequest.
-type WithdrawSenderIdRequestParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *WithdrawSenderIdRequestParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// WithdrawSenderIdRequestParamsSendgongVersion defines parameters for WithdrawSenderIdRequest.
-type WithdrawSenderIdRequestParamsSendgongVersion string
 
 // SendSmsParams defines parameters for SendSms.
 type SendSmsParams struct {
@@ -10816,46 +10343,13 @@ type SendPersonalisedSmsParams struct {
 // SendPersonalisedSmsParamsSendgongVersion defines parameters for SendPersonalisedSms.
 type SendPersonalisedSmsParamsSendgongVersion string
 
-// GetSpendCapParams defines parameters for GetSpendCap.
-type GetSpendCapParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *GetSpendCapParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// GetSpendCapParamsSendgongVersion defines parameters for GetSpendCap.
-type GetSpendCapParamsSendgongVersion string
-
-// SetSpendCapParams defines parameters for SetSpendCap.
-type SetSpendCapParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *SetSpendCapParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// SetSpendCapParamsSendgongVersion defines parameters for SetSpendCap.
-type SetSpendCapParamsSendgongVersion string
-
-// ListSupportAccessParams defines parameters for ListSupportAccess.
-type ListSupportAccessParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *ListSupportAccessParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// ListSupportAccessParamsSendgongVersion defines parameters for ListSupportAccess.
-type ListSupportAccessParamsSendgongVersion string
-
-// RevokeSupportAccessParams defines parameters for RevokeSupportAccess.
-type RevokeSupportAccessParams struct {
-	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	SendgongVersion *RevokeSupportAccessParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
-}
-
-// RevokeSupportAccessParamsSendgongVersion defines parameters for RevokeSupportAccess.
-type RevokeSupportAccessParamsSendgongVersion string
-
 // CreateTelegramLinkTokenParams defines parameters for CreateTelegramLinkToken.
 type CreateTelegramLinkTokenParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CreateTelegramLinkTokenParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateTelegramLinkTokenParamsSendgongVersion defines parameters for CreateTelegramLinkToken.
@@ -10970,6 +10464,9 @@ type ListWhatsappTemplatesParamsSendgongVersion string
 type CreateWhatsappTemplateParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *CreateWhatsappTemplateParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateWhatsappTemplateParamsSendgongVersion defines parameters for CreateWhatsappTemplate.
@@ -10979,6 +10476,9 @@ type CreateWhatsappTemplateParamsSendgongVersion string
 type SyncWhatsappTemplatesParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *SyncWhatsappTemplatesParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // SyncWhatsappTemplatesParamsSendgongVersion defines parameters for SyncWhatsappTemplates.
@@ -11063,6 +10563,69 @@ type GetUsageOutcomesParams struct {
 // GetUsageOutcomesParamsSendgongVersion defines parameters for GetUsageOutcomes.
 type GetUsageOutcomesParamsSendgongVersion string
 
+// StartVerificationParams defines parameters for StartVerification.
+type StartVerificationParams struct {
+	// IdempotencyKey Makes a retry safe: the same key and request return the original verification (200, deduplicated) and send nothing; the key with another request is 409 idempotency_key_conflict
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *StartVerificationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// StartVerificationParamsSendgongVersion defines parameters for StartVerification.
+type StartVerificationParamsSendgongVersion string
+
+// GetVerificationParams defines parameters for GetVerification.
+type GetVerificationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetVerificationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetVerificationParamsSendgongVersion defines parameters for GetVerification.
+type GetVerificationParamsSendgongVersion string
+
+// CancelVerificationParams defines parameters for CancelVerification.
+type CancelVerificationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *CancelVerificationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CancelVerificationParamsSendgongVersion defines parameters for CancelVerification.
+type CancelVerificationParamsSendgongVersion string
+
+// CheckVerificationParams defines parameters for CheckVerification.
+type CheckVerificationParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *CheckVerificationParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CheckVerificationParamsSendgongVersion defines parameters for CheckVerification.
+type CheckVerificationParamsSendgongVersion string
+
+// GetVerifySettingsParams defines parameters for GetVerifySettings.
+type GetVerifySettingsParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetVerifySettingsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetVerifySettingsParamsSendgongVersion defines parameters for GetVerifySettings.
+type GetVerifySettingsParamsSendgongVersion string
+
+// UpdateVerifySettingsParams defines parameters for UpdateVerifySettings.
+type UpdateVerifySettingsParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *UpdateVerifySettingsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// UpdateVerifySettingsParamsSendgongVersion defines parameters for UpdateVerifySettings.
+type UpdateVerifySettingsParamsSendgongVersion string
+
 // GetWebhookParams defines parameters for GetWebhook.
 type GetWebhookParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
@@ -11139,6 +10702,9 @@ type RotateWebhookEndpointSecretParamsSendgongVersion string
 type TestWebhookEndpointParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *TestWebhookEndpointParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // TestWebhookEndpointParamsSendgongVersion defines parameters for TestWebhookEndpoint.
@@ -11146,7 +10712,11 @@ type TestWebhookEndpointParamsSendgongVersion string
 
 // ListWebhookEventsParams defines parameters for ListWebhookEvents.
 type ListWebhookEventsParams struct {
-	// After Cursor: the id of the last event already processed (X-Webhook-Id or nextAfter). Omit to start seven days back.
+	// Cursor The previous page's nextCursor, or the X-Webhook-Id of the last event you processed. Omit to start seven days back.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// After Deprecated: pass it as cursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	After *string `form:"after,omitempty" json:"after,omitempty"`
 	Limit *int64  `form:"limit,omitempty" json:"limit,omitempty"`
 
@@ -11159,10 +10729,16 @@ type ListWebhookEventsParamsSendgongVersion string
 
 // ListWebhookDeliveriesParams defines parameters for ListWebhookDeliveries.
 type ListWebhookDeliveriesParams struct {
-	// Before Cursor: createdAt of the last item on the previous page (RFC 3339)
-	Before *time.Time                        `form:"before,omitempty" json:"before,omitempty"`
-	Limit  *int64                            `form:"limit,omitempty" json:"limit,omitempty"`
-	State  *ListWebhookDeliveriesParamsState `form:"state,omitempty" json:"state,omitempty"`
+	// Cursor The previous page's nextCursor; omit for the first page. Opaque: pass it back as it came.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Before Deprecated: pass nextCursor as cursor. The same value under its old name.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Before *time.Time `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Items per page
+	Limit *int64                            `form:"limit,omitempty" json:"limit,omitempty"`
+	State *ListWebhookDeliveriesParamsState `form:"state,omitempty" json:"state,omitempty"`
 
 	// EndpointId Only this endpoint's deliveries
 	EndpointId *string `form:"endpointId,omitempty" json:"endpointId,omitempty"`
@@ -11181,6 +10757,9 @@ type ListWebhookDeliveriesParamsSendgongVersion string
 type ReplayWebhookDeliveryParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *ReplayWebhookDeliveryParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // ReplayWebhookDeliveryParamsSendgongVersion defines parameters for ReplayWebhookDelivery.
@@ -11219,6 +10798,9 @@ type ListWhatsappUnofficialNumbersParamsSendgongVersion string
 type ConnectWhatsappUnofficialNumberParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *ConnectWhatsappUnofficialNumberParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // ConnectWhatsappUnofficialNumberParamsSendgongVersion defines parameters for ConnectWhatsappUnofficialNumber.
@@ -11257,6 +10839,9 @@ type GetWhatsappUnofficialNumberParamsSendgongVersion string
 type RestartWhatsappUnofficialNumberParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *RestartWhatsappUnofficialNumberParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // RestartWhatsappUnofficialNumberParamsSendgongVersion defines parameters for RestartWhatsappUnofficialNumber.
@@ -11266,6 +10851,9 @@ type RestartWhatsappUnofficialNumberParamsSendgongVersion string
 type AcceptWhatsappUnofficialRiskParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *AcceptWhatsappUnofficialRiskParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // AcceptWhatsappUnofficialRiskParamsSendgongVersion defines parameters for AcceptWhatsappUnofficialRisk.
@@ -11301,17 +10889,26 @@ type SetWhatsappUnofficialSettingsParams struct {
 // SetWhatsappUnofficialSettingsParamsSendgongVersion defines parameters for SetWhatsappUnofficialSettings.
 type SetWhatsappUnofficialSettingsParamsSendgongVersion string
 
+// GetWhatsappSignupParams defines parameters for GetWhatsappSignup.
+type GetWhatsappSignupParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetWhatsappSignupParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetWhatsappSignupParamsSendgongVersion defines parameters for GetWhatsappSignup.
+type GetWhatsappSignupParamsSendgongVersion string
+
 // OnboardWhatsappParams defines parameters for OnboardWhatsapp.
 type OnboardWhatsappParams struct {
 	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
 	SendgongVersion *OnboardWhatsappParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // OnboardWhatsappParamsSendgongVersion defines parameters for OnboardWhatsapp.
 type OnboardWhatsappParamsSendgongVersion string
-
-// SetAutoTopUpJSONRequestBody defines body for SetAutoTopUp for application/json ContentType.
-type SetAutoTopUpJSONRequestBody = SetAutoTopUpRequest
 
 // StartBroadcastJSONRequestBody defines body for StartBroadcast for application/json ContentType.
 type StartBroadcastJSONRequestBody = StartBroadcastBody
@@ -11325,20 +10922,20 @@ type PreviewBroadcastIssuesJSONRequestBody = BroadcastSpecBody
 // PutChannelSettingJSONRequestBody defines body for PutChannelSetting for application/json ContentType.
 type PutChannelSettingJSONRequestBody = ChannelSettingBody
 
-// CliDeviceCodeJSONRequestBody defines body for CliDeviceCode for application/json ContentType.
-type CliDeviceCodeJSONRequestBody = DeviceCodeBody
-
-// CliDeviceTokenJSONRequestBody defines body for CliDeviceToken for application/json ContentType.
-type CliDeviceTokenJSONRequestBody = DeviceTokenBody
-
-// CreateComposeDraftJSONRequestBody defines body for CreateComposeDraft for application/json ContentType.
-type CreateComposeDraftJSONRequestBody = DraftBody
-
-// SaveComposeDraftJSONRequestBody defines body for SaveComposeDraft for application/json ContentType.
-type SaveComposeDraftJSONRequestBody = SaveComposeDraftRequest
-
 // PutContactFieldJSONRequestBody defines body for PutContactField for application/json ContentType.
 type PutContactFieldJSONRequestBody = ContactFieldBody
+
+// CreateContactGroupJSONRequestBody defines body for CreateContactGroup for application/json ContentType.
+type CreateContactGroupJSONRequestBody = ContactGroupBody
+
+// PutContactGroupJSONRequestBody defines body for PutContactGroup for application/json ContentType.
+type PutContactGroupJSONRequestBody = ContactGroupBody
+
+// AddContactGroupMembersJSONRequestBody defines body for AddContactGroupMembers for application/json ContentType.
+type AddContactGroupMembersJSONRequestBody = GroupMembersBody
+
+// RemoveContactGroupMembersJSONRequestBody defines body for RemoveContactGroupMembers for application/json ContentType.
+type RemoveContactGroupMembersJSONRequestBody = GroupMembersBody
 
 // CreateContactImportJSONRequestBody defines body for CreateContactImport for application/json ContentType.
 type CreateContactImportJSONRequestBody = ImportBody
@@ -11355,20 +10952,20 @@ type CountContactsJSONRequestBody = AudienceBody
 // PutContactJSONRequestBody defines body for PutContact for application/json ContentType.
 type PutContactJSONRequestBody = ContactBody
 
+// AssignConversationJSONRequestBody defines body for AssignConversation for application/json ContentType.
+type AssignConversationJSONRequestBody = ConversationAssignBody
+
+// ReplyToConversationJSONRequestBody defines body for ReplyToConversation for application/json ContentType.
+type ReplyToConversationJSONRequestBody = ConversationReplyBody
+
 // SendEmailJSONRequestBody defines body for SendEmail for application/json ContentType.
 type SendEmailJSONRequestBody = SendEmailBody
 
 // PutFallbackDefaultJSONRequestBody defines body for PutFallbackDefault for application/json ContentType.
 type PutFallbackDefaultJSONRequestBody = FallbackDefaultBody
 
-// SaveGoLiveJSONRequestBody defines body for SaveGoLive for application/json ContentType.
-type SaveGoLiveJSONRequestBody = SaveGoLiveRequest
-
-// TeamInviteJSONRequestBody defines body for TeamInvite for application/json ContentType.
-type TeamInviteJSONRequestBody = InviteBody
-
-// TeamMemberRoleJSONRequestBody defines body for TeamMemberRole for application/json ContentType.
-type TeamMemberRoleJSONRequestBody = RoleBody
+// MintInappTokenJSONRequestBody defines body for MintInappToken for application/json ContentType.
+type MintInappTokenJSONRequestBody = MintInAppTokenBody
 
 // SendOtpJSONRequestBody defines body for SendOtp for application/json ContentType.
 type SendOtpJSONRequestBody = SendOTPBody
@@ -11394,6 +10991,9 @@ type QuoteSendJSONRequestBody = SendQuoteBody
 // OutboundMessageStatusesJSONRequestBody defines body for OutboundMessageStatuses for application/json ContentType.
 type OutboundMessageStatusesJSONRequestBody = OutboundIDsBodyBody
 
+// CreatePayLinkJSONRequestBody defines body for CreatePayLink for application/json ContentType.
+type CreatePayLinkJSONRequestBody = PayLinkBody
+
 // PaymentQuoteJSONRequestBody defines body for PaymentQuote for application/json ContentType.
 type PaymentQuoteJSONRequestBody = QuoteBody
 
@@ -11406,71 +11006,20 @@ type PaymentOriginEnableJSONRequestBody = OriginStateBody
 // PaymentCreateJSONRequestBody defines body for PaymentCreate for application/json ContentType.
 type PaymentCreateJSONRequestBody = PaymentCreateInputBody
 
-// PortalCodeRequestJSONRequestBody defines body for PortalCodeRequest for application/json ContentType.
-type PortalCodeRequestJSONRequestBody = PortalCodeRequestRequest
+// PutPushApnsCredentialsJSONRequestBody defines body for PutPushApnsCredentials for application/json ContentType.
+type PutPushApnsCredentialsJSONRequestBody = PutAPNsCredentialBody
 
-// PortalCodeVerifyJSONRequestBody defines body for PortalCodeVerify for application/json ContentType.
-type PortalCodeVerifyJSONRequestBody = PortalCodeVerifyRequest
+// PutPushFcmCredentialsJSONRequestBody defines body for PutPushFcmCredentials for application/json ContentType.
+type PutPushFcmCredentialsJSONRequestBody = PutFCMCredentialBody
 
-// PortalSignInFinishJSONRequestBody defines body for PortalSignInFinish for application/json ContentType.
-type PortalSignInFinishJSONRequestBody = CeremonyAnswer
+// RegisterPushDeviceJSONRequestBody defines body for RegisterPushDevice for application/json ContentType.
+type RegisterPushDeviceJSONRequestBody = RegisterPushDeviceBody
 
-// PortalCliDecideJSONRequestBody defines body for PortalCliDecide for application/json ContentType.
-type PortalCliDecideJSONRequestBody = DeviceDecisionBody
+// UnregisterPushTokenJSONRequestBody defines body for UnregisterPushToken for application/json ContentType.
+type UnregisterPushTokenJSONRequestBody = UnregisterPushDeviceBody
 
-// PortalCliInspectJSONRequestBody defines body for PortalCliInspect for application/json ContentType.
-type PortalCliInspectJSONRequestBody = UserCodeBody
-
-// PortalEmailAccountConnectJSONRequestBody defines body for PortalEmailAccountConnect for application/json ContentType.
-type PortalEmailAccountConnectJSONRequestBody = ConnectEmailAccountBody
-
-// PortalEmailAccountUpdateJSONRequestBody defines body for PortalEmailAccountUpdate for application/json ContentType.
-type PortalEmailAccountUpdateJSONRequestBody = EmailAccountSettingsBody
-
-// PortalEmailAccountSigningSecretJSONRequestBody defines body for PortalEmailAccountSigningSecret for application/json ContentType.
-type PortalEmailAccountSigningSecretJSONRequestBody = SigningSecretBody
-
-// PortalSupabaseHookCreateJSONRequestBody defines body for PortalSupabaseHookCreate for application/json ContentType.
-type PortalSupabaseHookCreateJSONRequestBody = SupabaseHookBody
-
-// PortalSupabaseHookUpdateJSONRequestBody defines body for PortalSupabaseHookUpdate for application/json ContentType.
-type PortalSupabaseHookUpdateJSONRequestBody = SupabaseHookBody
-
-// PortalInvitationAcceptJSONRequestBody defines body for PortalInvitationAccept for application/json ContentType.
-type PortalInvitationAcceptJSONRequestBody = PortalInvitationAcceptRequest
-
-// PortalInvitationInspectJSONRequestBody defines body for PortalInvitationInspect for application/json ContentType.
-type PortalInvitationInspectJSONRequestBody = InvitationTokenBody
-
-// PortalKeyCreateJSONRequestBody defines body for PortalKeyCreate for application/json ContentType.
-type PortalKeyCreateJSONRequestBody = WorkspaceKeyBody
-
-// PortalKeyRollJSONRequestBody defines body for PortalKeyRoll for application/json ContentType.
-type PortalKeyRollJSONRequestBody = RollKeyBody
-
-// PortalProfileUpdateJSONRequestBody defines body for PortalProfileUpdate for application/json ContentType.
-type PortalProfileUpdateJSONRequestBody = PortalProfileUpdateRequest
-
-// PortalPasskeysFinishJSONRequestBody defines body for PortalPasskeysFinish for application/json ContentType.
-type PortalPasskeysFinishJSONRequestBody = PortalPasskeysFinishRequest
-
-// PortalEnvSwitchJSONRequestBody defines body for PortalEnvSwitch for application/json ContentType.
-type PortalEnvSwitchJSONRequestBody = PortalEnvSwitchRequest
-
-// PortalWorkspaceSwitchJSONRequestBody defines body for PortalWorkspaceSwitch for application/json ContentType.
-type PortalWorkspaceSwitchJSONRequestBody = PortalWorkspaceSwitchRequest
-
-// PortalSignupJSONRequestBody defines body for PortalSignup for application/json ContentType.
-type PortalSignupJSONRequestBody = SignupBody
-
-// PortalSignupVerifyJSONRequestBody defines body for PortalSignupVerify for application/json ContentType.
-type PortalSignupVerifyJSONRequestBody = PortalSignupVerifyRequest
-
-// PortalStepUpCodeVerifyJSONRequestBody defines body for PortalStepUpCodeVerify for application/json ContentType.
-type PortalStepUpCodeVerifyJSONRequestBody = PortalStepUpCodeVerifyRequest
-
-// PortalStepUpFinishJSONRequestBody defines body for PortalStepUpFinish for application/json ContentType.
-type PortalStepUpFinishJSONRequestBody = CeremonyAnswer
+// PutPushSettingsJSONRequestBody defines body for PutPushSettings for application/json ContentType.
+type PutPushSettingsJSONRequestBody = PushSettingsBody
 
 // CreateRecipientListJSONRequestBody defines body for CreateRecipientList for application/json ContentType.
 type CreateRecipientListJSONRequestBody = CreateRecipientListBody
@@ -11481,20 +11030,11 @@ type AppendRecipientListJSONRequestBody = AppendRecipientListBody
 // PutRecipientJSONRequestBody defines body for PutRecipient for application/json ContentType.
 type PutRecipientJSONRequestBody = PutRecipientInputBody
 
-// RequestSenderIdJSONRequestBody defines body for RequestSenderId for application/json ContentType.
-type RequestSenderIdJSONRequestBody = RequestSenderIdRequest
-
-// ReviseSenderIdRequestJSONRequestBody defines body for ReviseSenderIdRequest for application/json ContentType.
-type ReviseSenderIdRequestJSONRequestBody = ReviseSenderIdRequestRequest
-
 // SendSmsJSONRequestBody defines body for SendSms for application/json ContentType.
 type SendSmsJSONRequestBody = SendSmsBody
 
 // SendPersonalisedSmsJSONRequestBody defines body for SendPersonalisedSms for application/json ContentType.
 type SendPersonalisedSmsJSONRequestBody = SendPersonalisedSmsBody
-
-// SetSpendCapJSONRequestBody defines body for SetSpendCap for application/json ContentType.
-type SetSpendCapJSONRequestBody = SetSpendCapRequest
 
 // CreateTelegramLinkTokenJSONRequestBody defines body for CreateTelegramLinkToken for application/json ContentType.
 type CreateTelegramLinkTokenJSONRequestBody = TelegramLinkTokenBody
@@ -11514,7 +11054,18 @@ type CreateWhatsappTemplateJSONRequestBody = WhatsAppTemplateBody
 // UpsertWhatsappUnofficialTemplateJSONRequestBody defines body for UpsertWhatsappUnofficialTemplate for application/json ContentType.
 type UpsertWhatsappUnofficialTemplateJSONRequestBody = TextTemplateBody
 
+// StartVerificationJSONRequestBody defines body for StartVerification for application/json ContentType.
+type StartVerificationJSONRequestBody = StartVerificationBody
+
+// CheckVerificationJSONRequestBody defines body for CheckVerification for application/json ContentType.
+type CheckVerificationJSONRequestBody = CheckVerificationBody
+
+// UpdateVerifySettingsJSONRequestBody defines body for UpdateVerifySettings for application/json ContentType.
+type UpdateVerifySettingsJSONRequestBody = VerifySettingsBody
+
 // UpsertWebhookJSONRequestBody defines body for UpsertWebhook for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type UpsertWebhookJSONRequestBody = WebhookBody
 
 // CreateWebhookEndpointJSONRequestBody defines body for CreateWebhookEndpoint for application/json ContentType.

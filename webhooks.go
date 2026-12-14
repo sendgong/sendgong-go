@@ -45,7 +45,7 @@ type VerifiedWebhook struct {
 	// IDSigned says ID comes from the signed body.
 	IDSigned bool
 	// WebhookID is X-Webhook-Id, the event log's cursor
-	// (GET /v1/webhook-events?after=). Not signed: never dedupe on it alone.
+	// (GET /v1/webhook-events?cursor=). Not signed: never dedupe on it alone.
 	WebhookID string
 	// Attempt is X-Webhook-Attempt: 1 on the first try.
 	Attempt int

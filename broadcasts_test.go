@@ -146,7 +146,7 @@ func TestCancelIsRetriedAndResumeIsNot(t *testing.T) {
 func TestIterateRecipientsFollowsTheRowCursor(t *testing.T) {
 	c, seen := recorder(t, func(n int, _ *http.Request) (int, string) {
 		if n == 0 {
-			return 200, `{"items":[{"row":1,"status":"accepted"},{"row":2,"status":"accepted"}],"nextAfter":2}`
+			return 200, `{"items":[{"row":1,"status":"accepted"},{"row":2,"status":"accepted"}],"nextCursor":"2"}`
 		}
 		return 200, `{"items":[{"row":3,"status":"accepted"}]}`
 	})
@@ -159,7 +159,7 @@ func TestIterateRecipientsFollowsTheRowCursor(t *testing.T) {
 		rows = append(rows, r.Row)
 	}
 	got := seen()
-	if fmt.Sprint(rows) != "[1 2 3]" || got[0].Query != "status=accepted" || got[1].Query != "after=2&status=accepted" {
+	if fmt.Sprint(rows) != "[1 2 3]" || got[0].Query != "status=accepted" || got[1].Query != "cursor=2&status=accepted" {
 		t.Fatalf("rows %v, queries %q %q", rows, got[0].Query, got[1].Query)
 	}
 }

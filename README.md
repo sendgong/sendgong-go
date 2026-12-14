@@ -41,6 +41,22 @@ sent, err := client.Messages.Send(ctx, sendgong.SendOutboundBody{
   and the timestamp tolerance, then returns the event with its id to dedupe
   on, taken from the signed body (`IDSigned`; the legacy `message.status`
   body has none) and `X-Webhook-Id` as `WebhookID`, the event-log cursor.
+- **Push**: `client.PushDevices.Register/List/Delete/Unregister` (push:manage)
+  for device tokens, `client.PushCredentials.Get/SetFCM/SetAPNs/Delete`
+  (channels:manage) for your own FCM and APNs keys;
+  `client.PushCredentials.SetSettings(ctx, PushSettingsBody{AllowSensitive: true})`
+  lets sensitive and authentication messages go out as push (off by default:
+  a notification shows on a lock screen; until then such a send with push
+  content is `422 validation_failed`); send with `"push"` in
+  `Channels` and `Content.Push`. Gated per account: `422
+  channel_unavailable` until enabled.
+- **In-app inbox**: `client.InApp.MintToken(ctx, MintInAppTokenBody{RecipientRef: "cust_1"})`
+  mints a short-lived subscriber token (sgit_…) for the signed-in contact;
+  `NewSubscriber(token)` reads that contact's inbox with it (`Feed`,
+  `UnreadCount`, `MarkRead`, `MarkUnread`, `MarkAllRead`) and never sends
+  an API key. On `ErrAuthentication`, mint a fresh token. Webhook events:
+  `EventPushDeviceInvalidated`, `EventPushCredentialsInvalid`,
+  `EventInAppMessageRead`, with their `*Data` types.
 - **Any operation**: `client.Do(ctx, method, path, query, body, &out)` with
   `Path("/v1/x/{id}", id)` for safe path parameters.
 - **Security**: https only (http for localhost, or `WithInsecureHTTP`), and

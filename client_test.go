@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -239,7 +240,7 @@ func TestIterateStopsFetchingWhenTheLoopBreaks(t *testing.T) {
 	var pages atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		pages.Add(1)
-		_, _ = w.Write([]byte(`{"items":[{"id":"m1"},{"id":"m2"}],"nextAfter":"m2"}`))
+		_, _ = w.Write([]byte(`{"items":[{"id":"m1"},{"id":"m2"}],"nextCursor":"m2"}`))
 	}))
 	defer srv.Close()
 	c, _ := New(testKey, WithBaseURL(srv.URL))
@@ -251,6 +252,49 @@ func TestIterateStopsFetchingWhenTheLoopBreaks(t *testing.T) {
 	}
 	if pages.Load() != 1 {
 		t.Fatalf("%d pages fetched", pages.Load())
+	}
+}
+
+func TestMessagesIterateSendsCursorAndFollowsNextCursor(t *testing.T) {
+	c, seen := recorder(t, func(n int, _ *http.Request) (int, string) {
+		if n == 0 {
+			return 200, `{"items":[{"id":"m1"}],"nextCursor":"cur-2"}`
+		}
+		return 200, `{"items":[{"id":"m2"}]}`
+	})
+	status := ListOutboundMessagesParamsStatus("delivered")
+	var ids []string
+	for m, err := range c.Messages.Iterate(context.Background(), &ListOutboundMessagesParams{Status: &status}) {
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, m.Id)
+	}
+	got := seen()
+	if fmt.Sprint(ids) != "[m1 m2]" || len(got) != 2 || got[0].Query != "status=delivered" || got[1].Query != "cursor=cur-2&status=delivered" {
+		t.Fatalf("ids %v, requests %+v", ids, got)
+	}
+}
+
+func TestWebhookEventsReadsNextCursor(t *testing.T) {
+	c, seen := recorder(t, func(int, *http.Request) (int, string) {
+		return 200, `{"items":[{"id":"e2","type":"t","payload":{}}],"nextCursor":"e2"}`
+	})
+	cursor := "e1"
+	page, err := c.Webhook.Events(context.Background(), &ListWebhookEventsParams{Cursor: &cursor})
+	if err != nil || page.NextCursor == nil || *page.NextCursor != "e2" || page.NextAfter != nil || seen()[0].Query != "cursor=e1" {
+		t.Fatalf("%+v %v", page, err)
+	}
+}
+
+func TestRequestLogsPagesBackWithCursor(t *testing.T) {
+	c, seen := recorder(t, func(int, *http.Request) (int, string) {
+		return 200, `{"items":[],"nextCursor":"c0"}`
+	})
+	cursor := "c1"
+	page, err := c.RequestLogs.List(context.Background(), &ListRequestLogsParams{Cursor: &cursor})
+	if err != nil || page.NextCursor == nil || *page.NextCursor != "c0" || seen()[0].Query != "cursor=c1" {
+		t.Fatalf("%+v %v", page, err)
 	}
 }
 
