@@ -181,6 +181,19 @@ func (b *Broadcasts) change(ctx context.Context, method, template, id string, id
 	return &out, b.c.do(ctx, method, p, nil, nil, &out, idempotent, opts)
 }
 
+// Stats counts the broadcast's accepted messages by where each is now
+// (queued, sending, delivered, failed, expired, cancelled), how many of the
+// delivered were read, and what people did with its links. The figures move
+// while messages are still sending. Needs messages:send or messages:read.
+func (b *Broadcasts) Stats(ctx context.Context, id string, opts ...CallOption) (*BroadcastStatsView, error) {
+	p, err := Path("/v1/broadcasts/{id}/stats", id)
+	if err != nil {
+		return nil, err
+	}
+	var out BroadcastStatsView
+	return &out, b.c.do(ctx, http.MethodGet, p, nil, nil, &out, false, opts)
+}
+
 // Recipients reads one page of what became of each recipient; pass
 // NextCursor back as Cursor for the next.
 func (b *Broadcasts) Recipients(ctx context.Context, id string, params *ListBroadcastRecipientsParams, opts ...CallOption) (*BroadcastRecipientsView, error) {
@@ -253,6 +266,32 @@ func (v *Verifications) Cancel(ctx context.Context, id string, opts ...CallOptio
 	}
 	var out VerificationView
 	return &out, v.c.do(ctx, http.MethodPost, p, nil, nil, &out, true, opts)
+}
+
+// List reads one page of verifications, newest first, each as it stands now
+// (a pending one past its expiry reads as expired; never the code or the
+// full number); pass NextCursor back as Cursor for the next. Needs
+// verify:manage.
+func (v *Verifications) List(ctx context.Context, params *ListVerificationsParams, opts ...CallOption) (*ListResponseVerificationViewBody, error) {
+	var out ListResponseVerificationViewBody
+	return &out, v.c.do(ctx, http.MethodGet, "/v1/verifications", params, nil, &out, false, opts)
+}
+
+// Iterate yields every verification, newest first, fetching a page only
+// when the one before it is used up; breaking out of the loop stops fetching.
+func (v *Verifications) Iterate(ctx context.Context, params *ListVerificationsParams, opts ...CallOption) iter.Seq2[VerificationView, error] {
+	return paginate(func(cursor *string) ([]VerificationView, *string, error) {
+		p := ListVerificationsParams{}
+		if params != nil {
+			p = *params
+		}
+		p.Cursor = cursor
+		page, err := v.List(ctx, &p, opts...)
+		if err != nil {
+			return nil, nil, err
+		}
+		return deref(page.Items), page.NextCursor, nil
+	})
 }
 
 // Settings reads the account's verification settings.

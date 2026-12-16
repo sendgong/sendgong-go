@@ -20,7 +20,7 @@ import (
 const DefaultBaseURL = "https://api.sendgong.com"
 
 // Version is this SDK's version, sent in X-Sendgong-Client.
-const Version = "0.6.0"
+const Version = "0.7.0"
 
 const maxResponseBytes = 8 << 20
 
@@ -162,6 +162,8 @@ type Client struct {
 	PushCredentials  *PushCredentials
 	InApp            *InApp
 	ContactGroups    *ContactGroups
+	Suppressions     *Suppressions
+	Reports          *Reports
 }
 
 // New builds a client for one API key (sg_test_… or sg_live_…). An in-app
@@ -208,6 +210,8 @@ func newClient(bearer string, opts []Option) (*Client, error) {
 	c.PayLinks = &PayLinks{c}
 	c.PushDevices, c.PushCredentials, c.InApp = &PushDevices{c}, &PushCredentials{c}, &InApp{c}
 	c.ContactGroups = &ContactGroups{c}
+	c.Suppressions = &Suppressions{c}
+	c.Reports = &Reports{c}
 	return c, nil
 }
 
@@ -339,36 +343,9 @@ func (c *Client) try(ctx context.Context, method string, u *url.URL, path string
 		tctx, cancel = context.WithTimeout(ctx, timeout)
 	}
 	defer cancel()
-	var rd io.Reader
-	if payload != nil {
-		rd = bytes.NewReader(payload)
-	}
-	req, err := http.NewRequestWithContext(tctx, method, u.String(), rd)
+	req, err := c.newRequest(tctx, method, u, payload, call, "application/json")
 	if err != nil {
-		return response{}, &ConfigurationError{"building the request: " + err.Error()}
-	}
-	for k, v := range c.cfg.headers {
-		req.Header[k] = append([]string(nil), v...)
-	}
-	req.Header.Set("Accept", "application/json, application/problem+json")
-	req.Header.Set("Authorization", "Bearer "+c.key)
-	req.Header.Set("X-Sendgong-Client", "sdk-go/"+Version)
-	ua := "sendgong-go/" + Version
-	if c.cfg.userAgent != "" {
-		ua = c.cfg.userAgent + " " + ua
-	}
-	req.Header.Set("User-Agent", ua)
-	if c.cfg.apiVersion != "" {
-		req.Header.Set("Sendgong-Version", c.cfg.apiVersion)
-	}
-	if payload != nil {
-		req.Header.Set("Content-Type", "application/json")
-	}
-	if call.idempotencyKey != "" {
-		req.Header.Set("Idempotency-Key", call.idempotencyKey)
-	}
-	for k, v := range call.headers {
-		req.Header[k] = append([]string(nil), v...)
+		return response{}, err
 	}
 	started := time.Now()
 	res, err := c.http.Do(req)
@@ -389,6 +366,50 @@ func (c *Client) try(ctx context.Context, method string, u *url.URL, path string
 		c.report(RequestEvent{Method: method, Path: path, Attempt: attempt, Status: res.StatusCode, Duration: time.Since(started), RequestID: requestID})
 		return response{status: res.StatusCode, body: raw}, nil
 	}
+	apiErr := problemError(res, raw)
+	c.report(RequestEvent{Method: method, Path: path, Attempt: attempt, Status: res.StatusCode, Duration: time.Since(started), RequestID: requestID, Err: apiErr})
+	return response{}, apiErr
+}
+
+// newRequest builds one try: the client's headers, the key, the version and
+// the call's own headers. accept is the media type a success comes back as.
+func (c *Client) newRequest(ctx context.Context, method string, u *url.URL, payload []byte, call callSettings, accept string) (*http.Request, error) {
+	var rd io.Reader
+	if payload != nil {
+		rd = bytes.NewReader(payload)
+	}
+	req, err := http.NewRequestWithContext(ctx, method, u.String(), rd)
+	if err != nil {
+		return nil, &ConfigurationError{"building the request: " + err.Error()}
+	}
+	for k, v := range c.cfg.headers {
+		req.Header[k] = append([]string(nil), v...)
+	}
+	req.Header.Set("Accept", accept+", application/problem+json")
+	req.Header.Set("Authorization", "Bearer "+c.key)
+	req.Header.Set("X-Sendgong-Client", "sdk-go/"+Version)
+	ua := "sendgong-go/" + Version
+	if c.cfg.userAgent != "" {
+		ua = c.cfg.userAgent + " " + ua
+	}
+	req.Header.Set("User-Agent", ua)
+	if c.cfg.apiVersion != "" {
+		req.Header.Set("Sendgong-Version", c.cfg.apiVersion)
+	}
+	if payload != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	if call.idempotencyKey != "" {
+		req.Header.Set("Idempotency-Key", call.idempotencyKey)
+	}
+	for k, v := range call.headers {
+		req.Header[k] = append([]string(nil), v...)
+	}
+	return req, nil
+}
+
+// problemError reads a failed answer's problem document as an *APIError.
+func problemError(res *http.Response, raw []byte) *APIError {
 	var p struct {
 		Title  string       `json:"title"`
 		Detail string       `json:"detail"`
@@ -397,9 +418,7 @@ func (c *Client) try(ctx context.Context, method string, u *url.URL, path string
 	}
 	_ = json.Unmarshal(raw, &p)
 	ra, has := parseRetryAfter(res.Header.Get("Retry-After"), time.Now())
-	apiErr := &APIError{StatusCode: res.StatusCode, Kind: kindOf(res.StatusCode, p.Code), Code: p.Code, Title: p.Title, Detail: p.Detail, Errors: p.Errors, RequestID: requestID, RetryAfter: ra, HasRetryAfter: has}
-	c.report(RequestEvent{Method: method, Path: path, Attempt: attempt, Status: res.StatusCode, Duration: time.Since(started), RequestID: requestID, Err: apiErr})
-	return response{}, apiErr
+	return &APIError{StatusCode: res.StatusCode, Kind: kindOf(res.StatusCode, p.Code), Code: p.Code, Title: p.Title, Detail: p.Detail, Errors: p.Errors, RequestID: res.Header.Get("X-Request-Id"), RetryAfter: ra, HasRetryAfter: has}
 }
 
 func (c *Client) report(e RequestEvent) {

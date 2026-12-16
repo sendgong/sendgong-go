@@ -2,6 +2,7 @@ package sendgong
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"testing"
 )
@@ -70,5 +71,38 @@ func TestVerificationCancelIsRetriedAndSettingsArePut(t *testing.T) {
 	}
 	if _, err := s.Verifications.Get(context.Background(), ".."); err == nil {
 		t.Fatal("a path id with a dot segment is refused before any request")
+	}
+}
+
+func TestVerificationsIterateFollowsNextCursor(t *testing.T) {
+	c, seen := recorder(t, func(n int, _ *http.Request) (int, string) {
+		if n == 0 {
+			return 200, `{"items":[` + verificationJSON + `}],"nextCursor":"1797238800000000000.0192f6c1"}`
+		}
+		return 200, `{"items":[` + verificationJSON + `,"settledAt":"2026-12-14T09:01:12Z"}]}`
+	})
+	limit := int64(1)
+	var ids []string
+	for v, err := range c.Verifications.Iterate(context.Background(), &ListVerificationsParams{Limit: &limit}) {
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, v.Id)
+	}
+	got := seen()
+	if len(ids) != 2 || ids[0] != verificationID || got[0].Method != http.MethodGet || got[0].Path != "/v1/verifications" {
+		t.Fatalf("ids %v, requests %+v", ids, got)
+	}
+	if got[0].Query != "limit=1" || got[1].Query != "cursor=1797238800000000000.0192f6c1&limit=1" {
+		t.Fatalf("queries %q %q", got[0].Query, got[1].Query)
+	}
+}
+
+func TestVerificationsListWithoutTheScopeIsPermissionDenied(t *testing.T) {
+	c, seen := recorder(t, func(int, *http.Request) (int, string) {
+		return 403, `{"status":403,"title":"Forbidden","code":"forbidden","detail":"needs verify:manage"}`
+	})
+	if _, err := c.Verifications.List(context.Background(), nil); !errors.Is(err, ErrPermissionDenied) || len(seen()) != 1 {
+		t.Fatalf("want ErrPermissionDenied once, got %v after %d requests", err, len(seen()))
 	}
 }

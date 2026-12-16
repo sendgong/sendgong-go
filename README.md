@@ -36,7 +36,16 @@ sent, err := client.Messages.Send(ctx, sendgong.SendOutboundBody{
   request id, Retry-After), `*ConnectionError`, `*DecodeError`,
   `*ConfigurationError`.
 - **Pagination**: `for m, err := range client.Messages.Iterate(ctx, params)`
-  (`iter.Seq2`), fetching lazily.
+  (`iter.Seq2`), fetching lazily; also `Verifications.Iterate` and
+  `Suppressions.Iterate`.
+- **Block list**: `client.Suppressions.Add(ctx, SuppressionsBodyChannelSms,
+  addresses)` blocks up to 1,000 addresses on a channel (`Remove` lifts
+  them; `List` / `Iterate` read them, masked without messages:content).
+  The result counts `Changed` and `Unchanged` and names each `Refused`
+  address by its index. Listing needs contacts:read, changes contacts:manage.
+- **Broadcast stats**: `client.Broadcasts.Stats(ctx, id)` counts a
+  broadcast's messages by where each is now, how many were read, and its
+  link clicks and opt-outs.
 - **Webhooks**: `VerifyWebhook(rawBody, r.Header, secret)` checks the HMAC
   and the timestamp tolerance, then returns the event with its id to dedupe
   on, taken from the signed body (`IDSigned`; the legacy `message.status`

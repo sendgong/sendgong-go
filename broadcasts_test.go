@@ -163,3 +163,28 @@ func TestIterateRecipientsFollowsTheRowCursor(t *testing.T) {
 		t.Fatalf("rows %v, queries %q %q", rows, got[0].Query, got[1].Query)
 	}
 }
+
+func TestStatsReadsTheBroadcastsFigures(t *testing.T) {
+	c, seen := recorder(t, func(n int, _ *http.Request) (int, string) {
+		if n == 0 {
+			return 503, `{"status":503}`
+		}
+		return 200, `{"messages":1200,"queued":0,"sending":14,"delivered":1131,"read":802,"failed":41,"expired":14,"cancelled":0,"links":{"tracked":1200,"clicked":318,"clicks":407},"optedOut":6}`
+	})
+	s, err := c.Broadcasts.Stats(context.Background(), "b1")
+	if err != nil || s.Messages != 1200 || s.Delivered != 1131 || s.Read != 802 || s.Links.Clicked != 318 || s.OptedOut != 6 {
+		t.Fatalf("got %+v %v", s, err)
+	}
+	if got := seen(); len(got) != 2 || got[1].Method != http.MethodGet || got[1].Path != "/v1/broadcasts/b1/stats" {
+		t.Fatalf("requests %+v", got)
+	}
+	nf, _ := recorder(t, func(int, *http.Request) (int, string) {
+		return 404, `{"status":404,"title":"Not Found","code":"not_found"}`
+	})
+	if _, err := nf.Broadcasts.Stats(context.Background(), "b2"); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("an unknown broadcast: want ErrNotFound, got %v", err)
+	}
+	if _, err := nf.Broadcasts.Stats(context.Background(), ".."); err == nil {
+		t.Fatal("a path id with a dot segment is refused before any request")
+	}
+}

@@ -718,6 +718,111 @@ func (e CreatePayLinkResponseBodyStatus) Valid() bool {
 	}
 }
 
+// Defines values for CreateReportBodyCategory.
+const (
+	CreateReportBodyCategoryAuthentication CreateReportBodyCategory = "authentication"
+	CreateReportBodyCategoryMarketing      CreateReportBodyCategory = "marketing"
+	CreateReportBodyCategoryUtility        CreateReportBodyCategory = "utility"
+)
+
+// Valid indicates whether the value is a known member of the CreateReportBodyCategory enum.
+func (e CreateReportBodyCategory) Valid() bool {
+	switch e {
+	case CreateReportBodyCategoryAuthentication:
+		return true
+	case CreateReportBodyCategoryMarketing:
+		return true
+	case CreateReportBodyCategoryUtility:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateReportBodyChannel.
+const (
+	CreateReportBodyChannelEmail              CreateReportBodyChannel = "email"
+	CreateReportBodyChannelInapp              CreateReportBodyChannel = "inapp"
+	CreateReportBodyChannelPush               CreateReportBodyChannel = "push"
+	CreateReportBodyChannelSms                CreateReportBodyChannel = "sms"
+	CreateReportBodyChannelTelegram           CreateReportBodyChannel = "telegram"
+	CreateReportBodyChannelWhatsapp           CreateReportBodyChannel = "whatsapp"
+	CreateReportBodyChannelWhatsappUnofficial CreateReportBodyChannel = "whatsapp_unofficial"
+)
+
+// Valid indicates whether the value is a known member of the CreateReportBodyChannel enum.
+func (e CreateReportBodyChannel) Valid() bool {
+	switch e {
+	case CreateReportBodyChannelEmail:
+		return true
+	case CreateReportBodyChannelInapp:
+		return true
+	case CreateReportBodyChannelPush:
+		return true
+	case CreateReportBodyChannelSms:
+		return true
+	case CreateReportBodyChannelTelegram:
+		return true
+	case CreateReportBodyChannelWhatsapp:
+		return true
+	case CreateReportBodyChannelWhatsappUnofficial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateReportBodyLanguage.
+const (
+	CreateReportBodyLanguageEn CreateReportBodyLanguage = "en"
+	CreateReportBodyLanguageFr CreateReportBodyLanguage = "fr"
+)
+
+// Valid indicates whether the value is a known member of the CreateReportBodyLanguage enum.
+func (e CreateReportBodyLanguage) Valid() bool {
+	switch e {
+	case CreateReportBodyLanguageEn:
+		return true
+	case CreateReportBodyLanguageFr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateReportBodyStatus.
+const (
+	CreateReportBodyStatusCancelled CreateReportBodyStatus = "cancelled"
+	CreateReportBodyStatusDelivered CreateReportBodyStatus = "delivered"
+	CreateReportBodyStatusExpired   CreateReportBodyStatus = "expired"
+	CreateReportBodyStatusFailed    CreateReportBodyStatus = "failed"
+	CreateReportBodyStatusQueued    CreateReportBodyStatus = "queued"
+	CreateReportBodyStatusSending   CreateReportBodyStatus = "sending"
+	CreateReportBodyStatusSent      CreateReportBodyStatus = "sent"
+)
+
+// Valid indicates whether the value is a known member of the CreateReportBodyStatus enum.
+func (e CreateReportBodyStatus) Valid() bool {
+	switch e {
+	case CreateReportBodyStatusCancelled:
+		return true
+	case CreateReportBodyStatusDelivered:
+		return true
+	case CreateReportBodyStatusExpired:
+		return true
+	case CreateReportBodyStatusFailed:
+		return true
+	case CreateReportBodyStatusQueued:
+		return true
+	case CreateReportBodyStatusSending:
+		return true
+	case CreateReportBodyStatusSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FallbackDefaultBodyOnAmbiguous.
 const (
 	FallbackDefaultBodyOnAmbiguousFallback FallbackDefaultBodyOnAmbiguous = "fallback"
@@ -1185,10 +1290,11 @@ func (e PutAPNsCredentialBodyEnvironment) Valid() bool {
 
 // Defines values for QuoteBodyChannel.
 const (
-	QuoteBodyChannelEmail    QuoteBodyChannel = "email"
-	QuoteBodyChannelSms      QuoteBodyChannel = "sms"
-	QuoteBodyChannelTelegram QuoteBodyChannel = "telegram"
-	QuoteBodyChannelWhatsapp QuoteBodyChannel = "whatsapp"
+	QuoteBodyChannelEmail              QuoteBodyChannel = "email"
+	QuoteBodyChannelSms                QuoteBodyChannel = "sms"
+	QuoteBodyChannelTelegram           QuoteBodyChannel = "telegram"
+	QuoteBodyChannelWhatsapp           QuoteBodyChannel = "whatsapp"
+	QuoteBodyChannelWhatsappUnofficial QuoteBodyChannel = "whatsapp_unofficial"
 )
 
 // Valid indicates whether the value is a known member of the QuoteBodyChannel enum.
@@ -1201,6 +1307,8 @@ func (e QuoteBodyChannel) Valid() bool {
 	case QuoteBodyChannelTelegram:
 		return true
 	case QuoteBodyChannelWhatsapp:
+		return true
+	case QuoteBodyChannelWhatsappUnofficial:
 		return true
 	default:
 		return false
@@ -1255,6 +1363,66 @@ func (e RegisterPushDeviceBodyProvider) Valid() bool {
 	case RegisterPushDeviceBodyProviderApns:
 		return true
 	case RegisterPushDeviceBodyProviderFcm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportFileViewFormat.
+const (
+	ReportFileViewFormatPdf  ReportFileViewFormat = "pdf"
+	ReportFileViewFormatXlsx ReportFileViewFormat = "xlsx"
+)
+
+// Valid indicates whether the value is a known member of the ReportFileViewFormat enum.
+func (e ReportFileViewFormat) Valid() bool {
+	switch e {
+	case ReportFileViewFormatPdf:
+		return true
+	case ReportFileViewFormatXlsx:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportViewLanguage.
+const (
+	ReportViewLanguageEn ReportViewLanguage = "en"
+	ReportViewLanguageFr ReportViewLanguage = "fr"
+)
+
+// Valid indicates whether the value is a known member of the ReportViewLanguage enum.
+func (e ReportViewLanguage) Valid() bool {
+	switch e {
+	case ReportViewLanguageEn:
+		return true
+	case ReportViewLanguageFr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportViewState.
+const (
+	ReportViewStateFailed  ReportViewState = "failed"
+	ReportViewStateQueued  ReportViewState = "queued"
+	ReportViewStateReady   ReportViewState = "ready"
+	ReportViewStateRunning ReportViewState = "running"
+)
+
+// Valid indicates whether the value is a known member of the ReportViewState enum.
+func (e ReportViewState) Valid() bool {
+	switch e {
+	case ReportViewStateFailed:
+		return true
+	case ReportViewStateQueued:
+		return true
+	case ReportViewStateReady:
+		return true
+	case ReportViewStateRunning:
 		return true
 	default:
 		return false
@@ -1443,16 +1611,16 @@ func (e StartVerificationBodyChannels) Valid() bool {
 
 // Defines values for StartVerificationBodyLocale.
 const (
-	En StartVerificationBodyLocale = "en"
-	Fr StartVerificationBodyLocale = "fr"
+	StartVerificationBodyLocaleEn StartVerificationBodyLocale = "en"
+	StartVerificationBodyLocaleFr StartVerificationBodyLocale = "fr"
 )
 
 // Valid indicates whether the value is a known member of the StartVerificationBodyLocale enum.
 func (e StartVerificationBodyLocale) Valid() bool {
 	switch e {
-	case En:
+	case StartVerificationBodyLocaleEn:
 		return true
-	case Fr:
+	case StartVerificationBodyLocaleFr:
 		return true
 	default:
 		return false
@@ -1480,6 +1648,81 @@ func (e StartVerificationResponseBodyStatus) Valid() bool {
 	case StartVerificationResponseBodyStatusMaxAttempts:
 		return true
 	case StartVerificationResponseBodyStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionRefusalViewReason.
+const (
+	InvalidAddress SuppressionRefusalViewReason = "invalid_address"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionRefusalViewReason enum.
+func (e SuppressionRefusalViewReason) Valid() bool {
+	switch e {
+	case InvalidAddress:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionViewChannel.
+const (
+	SuppressionViewChannelEmail    SuppressionViewChannel = "email"
+	SuppressionViewChannelSms      SuppressionViewChannel = "sms"
+	SuppressionViewChannelWhatsapp SuppressionViewChannel = "whatsapp"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionViewChannel enum.
+func (e SuppressionViewChannel) Valid() bool {
+	switch e {
+	case SuppressionViewChannelEmail:
+		return true
+	case SuppressionViewChannelSms:
+		return true
+	case SuppressionViewChannelWhatsapp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionViewSource.
+const (
+	SuppressionViewSourceApi    SuppressionViewSource = "api"
+	SuppressionViewSourcePortal SuppressionViewSource = "portal"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionViewSource enum.
+func (e SuppressionViewSource) Valid() bool {
+	switch e {
+	case SuppressionViewSourceApi:
+		return true
+	case SuppressionViewSourcePortal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionsBodyChannel.
+const (
+	SuppressionsBodyChannelEmail    SuppressionsBodyChannel = "email"
+	SuppressionsBodyChannelSms      SuppressionsBodyChannel = "sms"
+	SuppressionsBodyChannelWhatsapp SuppressionsBodyChannel = "whatsapp"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionsBodyChannel enum.
+func (e SuppressionsBodyChannel) Valid() bool {
+	switch e {
+	case SuppressionsBodyChannelEmail:
+		return true
+	case SuppressionsBodyChannelSms:
+		return true
+	case SuppressionsBodyChannelWhatsapp:
 		return true
 	default:
 		return false
@@ -2158,6 +2401,21 @@ const (
 func (e ResumeBroadcastParamsSendgongVersion) Valid() bool {
 	switch e {
 	case ResumeBroadcastParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetBroadcastStatsParamsSendgongVersion.
+const (
+	GetBroadcastStatsParamsSendgongVersionN20261211 GetBroadcastStatsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetBroadcastStatsParamsSendgongVersion enum.
+func (e GetBroadcastStatsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetBroadcastStatsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -3540,10 +3798,11 @@ func (e FinancialEventReplayParamsSendgongVersion) Valid() bool {
 
 // Defines values for PaymentCatalogParamsChannel.
 const (
-	PaymentCatalogParamsChannelEmail    PaymentCatalogParamsChannel = "email"
-	PaymentCatalogParamsChannelSms      PaymentCatalogParamsChannel = "sms"
-	PaymentCatalogParamsChannelTelegram PaymentCatalogParamsChannel = "telegram"
-	PaymentCatalogParamsChannelWhatsapp PaymentCatalogParamsChannel = "whatsapp"
+	PaymentCatalogParamsChannelEmail              PaymentCatalogParamsChannel = "email"
+	PaymentCatalogParamsChannelSms                PaymentCatalogParamsChannel = "sms"
+	PaymentCatalogParamsChannelTelegram           PaymentCatalogParamsChannel = "telegram"
+	PaymentCatalogParamsChannelWhatsapp           PaymentCatalogParamsChannel = "whatsapp"
+	PaymentCatalogParamsChannelWhatsappUnofficial PaymentCatalogParamsChannel = "whatsapp_unofficial"
 )
 
 // Valid indicates whether the value is a known member of the PaymentCatalogParamsChannel enum.
@@ -3556,6 +3815,8 @@ func (e PaymentCatalogParamsChannel) Valid() bool {
 	case PaymentCatalogParamsChannelTelegram:
 		return true
 	case PaymentCatalogParamsChannelWhatsapp:
+		return true
+	case PaymentCatalogParamsChannelWhatsappUnofficial:
 		return true
 	default:
 		return false
@@ -3949,6 +4210,102 @@ func (e PutRecipientParamsSendgongVersion) Valid() bool {
 	}
 }
 
+// Defines values for ListReportsParamsSendgongVersion.
+const (
+	ListReportsParamsSendgongVersionN20261211 ListReportsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListReportsParamsSendgongVersion enum.
+func (e ListReportsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListReportsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateReportParamsSendgongVersion.
+const (
+	CreateReportParamsSendgongVersionN20261211 CreateReportParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CreateReportParamsSendgongVersion enum.
+func (e CreateReportParamsSendgongVersion) Valid() bool {
+	switch e {
+	case CreateReportParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetReportParamsSendgongVersion.
+const (
+	GetReportParamsSendgongVersionN20261211 GetReportParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetReportParamsSendgongVersion enum.
+func (e GetReportParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetReportParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetReportFileParamsDisposition.
+const (
+	Attachment GetReportFileParamsDisposition = "attachment"
+	Inline     GetReportFileParamsDisposition = "inline"
+)
+
+// Valid indicates whether the value is a known member of the GetReportFileParamsDisposition enum.
+func (e GetReportFileParamsDisposition) Valid() bool {
+	switch e {
+	case Attachment:
+		return true
+	case Inline:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetReportFileParamsSendgongVersion.
+const (
+	GetReportFileParamsSendgongVersionN20261211 GetReportFileParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetReportFileParamsSendgongVersion enum.
+func (e GetReportFileParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetReportFileParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetReportFileParamsFormat.
+const (
+	GetReportFileParamsFormatPdf  GetReportFileParamsFormat = "pdf"
+	GetReportFileParamsFormatXlsx GetReportFileParamsFormat = "xlsx"
+)
+
+// Valid indicates whether the value is a known member of the GetReportFileParamsFormat enum.
+func (e GetReportFileParamsFormat) Valid() bool {
+	switch e {
+	case GetReportFileParamsFormatPdf:
+		return true
+	case GetReportFileParamsFormatXlsx:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListRequestLogsParamsStatus.
 const (
 	Errors       ListRequestLogsParamsStatus = "errors"
@@ -4006,6 +4363,51 @@ const (
 func (e SendPersonalisedSmsParamsSendgongVersion) Valid() bool {
 	switch e {
 	case SendPersonalisedSmsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListSuppressionsParamsSendgongVersion.
+const (
+	ListSuppressionsParamsSendgongVersionN20261211 ListSuppressionsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListSuppressionsParamsSendgongVersion enum.
+func (e ListSuppressionsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListSuppressionsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddSuppressionsParamsSendgongVersion.
+const (
+	AddSuppressionsParamsSendgongVersionN20261211 AddSuppressionsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the AddSuppressionsParamsSendgongVersion enum.
+func (e AddSuppressionsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case AddSuppressionsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveSuppressionsParamsSendgongVersion.
+const (
+	RemoveSuppressionsParamsSendgongVersionN20261211 RemoveSuppressionsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the RemoveSuppressionsParamsSendgongVersion enum.
+func (e RemoveSuppressionsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case RemoveSuppressionsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -4321,6 +4723,21 @@ const (
 func (e GetUsageOutcomesParamsSendgongVersion) Valid() bool {
 	switch e {
 	case GetUsageOutcomesParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListVerificationsParamsSendgongVersion.
+const (
+	ListVerificationsParamsSendgongVersionN20261211 ListVerificationsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListVerificationsParamsSendgongVersion enum.
+func (e ListVerificationsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListVerificationsParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -5078,6 +5495,18 @@ type BroadcastIssuesView struct {
 	Items  *[]BroadcastIssueView `json:"items"`
 }
 
+// BroadcastLinkStatsView defines model for BroadcastLinkStatsView.
+type BroadcastLinkStatsView struct {
+	// Clicked Of those, messages whose link was opened at least once
+	Clicked int64 `json:"clicked"`
+
+	// Clicks Every click on those links
+	Clicks int64 `json:"clicks"`
+
+	// Tracked Messages that carried a tracked link
+	Tracked int64 `json:"tracked"`
+}
+
 // BroadcastListView Example: {"items":[{"accepted":2,"category":"utility","channels":["sms"],"clientRef":"sunday-reminder-12","createdAt":"2026-12-13T09:00:00Z","finishedAt":"2026-12-13T09:00:09Z","id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e51","planned":2,"processed":2,"refused":0,"schedule":"now","skipped":0,"source":"list","startedAt":"2026-12-13T09:00:00Z","status":"done","updatedAt":"2026-12-13T09:00:09Z"}]}
 type BroadcastListView struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -5279,6 +5708,30 @@ type BroadcastSpecBody struct {
 
 // BroadcastSpecBodyCategory As for one send; a broadcast never carries authentication codes
 type BroadcastSpecBodyCategory string
+
+// BroadcastStatsView Example: {"cancelled":0,"delivered":1131,"expired":14,"failed":41,"links":{"clicked":318,"clicks":407,"tracked":1200},"messages":1200,"optedOut":6,"queued":0,"read":802,"sending":14}
+type BroadcastStatsView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/BroadcastStatsView.json
+	Schema    *string                `json:"$schema,omitempty"`
+	Cancelled int64                  `json:"cancelled"`
+	Delivered int64                  `json:"delivered"`
+	Expired   int64                  `json:"expired"`
+	Failed    int64                  `json:"failed"`
+	Links     BroadcastLinkStatsView `json:"links"`
+
+	// Messages Messages the broadcast sent (its accepted count once it is done)
+	Messages int64 `json:"messages"`
+
+	// OptedOut Messages whose opt-out link was followed
+	OptedOut int64 `json:"optedOut"`
+	Queued   int64 `json:"queued"`
+
+	// Read Delivered messages the recipient read, where the channel reports it
+	Read    int64 `json:"read"`
+	Sending int64 `json:"sending"`
+}
 
 // BroadcastView Example: {"accepted":1,"category":"utility","channels":["sms"],"clientRef":"sunday-reminder-12","createdAt":"2026-12-13T09:00:00Z","id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e51","planned":2,"processed":1,"refused":0,"schedule":"local","skipped":0,"source":"list","startedAt":"2026-12-13T09:00:00Z","status":"running","updatedAt":"2026-12-13T09:00:05Z"}
 type BroadcastView struct {
@@ -5921,6 +6374,52 @@ type CreateRecipientListBody struct {
 	// Rows Up to 2,000 rows a request; add more with POST /v1/recipient-lists/{id}/rows
 	Rows *[]RecipientRowBody `json:"rows"`
 }
+
+// CreateReportBody Example: {"channel":"sms","from":"2026-11-01T00:00:00Z","language":"en","timeZone":"Africa/Accra","to":"2026-12-01T00:00:00Z"}
+type CreateReportBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/CreateReportBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// BroadcastId Only one broadcast's messages
+	BroadcastId *string `json:"broadcastId,omitempty"`
+
+	// Category Only messages of this category
+	Category *CreateReportBodyCategory `json:"category,omitempty"`
+
+	// Channel Only messages on this channel: the one they ended on, or while on their way the first they try
+	Channel *CreateReportBodyChannel `json:"channel,omitempty"`
+
+	// From The first moment the report covers (RFC 3339); messages accepted from then
+	From time.Time `json:"from"`
+
+	// Language Language of the files; en when omitted
+	Language *CreateReportBodyLanguage `json:"language,omitempty"`
+
+	// Status Only messages in this status
+	Status *CreateReportBodyStatus `json:"status,omitempty"`
+
+	// TimeZone IANA zone the report's days and times are shown in; UTC when omitted
+	//
+	// Example: Africa/Accra
+	TimeZone *string `json:"timeZone,omitempty"`
+
+	// To The moment after the last it covers; at most 93 days after from, and from must not be in the future
+	To time.Time `json:"to"`
+}
+
+// CreateReportBodyCategory Only messages of this category
+type CreateReportBodyCategory string
+
+// CreateReportBodyChannel Only messages on this channel: the one they ended on, or while on their way the first they try
+type CreateReportBodyChannel string
+
+// CreateReportBodyLanguage Language of the files; en when omitted
+type CreateReportBodyLanguage string
+
+// CreateReportBodyStatus Only messages in this status
+type CreateReportBodyStatus string
 
 // CreatedWebhookEndpointResponseBody defines model for CreatedWebhookEndpointResponseBody.
 type CreatedWebhookEndpointResponseBody struct {
@@ -6638,6 +7137,22 @@ type ListResponseMessageViewBody struct {
 	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
+// ListResponseSuppressionViewBody Example: {"items":[{"address":"+233241234567","channel":"sms","createdAt":"2026-12-15T09:00:00Z","masked":false,"source":"portal"},{"address":"ama@example.com","channel":"email","createdAt":"2026-12-14T16:20:00Z","masked":false,"source":"api"}],"nextCursor":"1797325200000000000.4f6c2a1e-8b3d-4e5f-9a7c-2d1e0b9f8a63"}
+type ListResponseSuppressionViewBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ListResponseSuppressionViewBody.json
+	Schema *string            `json:"$schema,omitempty"`
+	Items  *[]SuppressionView `json:"items"`
+
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
 // ListResponseTemplateViewBody Example: {"items":[{"body":"Hi {{first_name|there}}, order {{order_id}} has shipped.","channel":"sms","language":"en","name":"order_shipped","paramCount":2,"status":"local","syncedAt":"2026-12-10T08:00:00Z","updatedAt":"2026-12-10T08:00:00Z","variables":["first_name","order_id"]},{"body":"Hi {{name}}, your order {{order_id}} has shipped.","category":"UTILITY","channel":"whatsapp","components":[{"example":{"body_text_named_params":[{"example":"Ama","param_name":"name"},{"example":"1042","param_name":"order_id"}]},"text":"Hi {{name}}, your order {{order_id}} has shipped.","type":"BODY"}],"language":"en","name":"order_shipped","paramCount":2,"providerRef":"1000000000000042","qualityScore":"GREEN","status":"approved","syncedAt":"2026-12-14T08:30:00Z","updatedAt":"2026-12-14T08:30:00Z","variables":["name","order_id"]}]}
 type ListResponseTemplateViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -6677,6 +7192,22 @@ type ListResponseTestCreditGrantBody struct {
 	// Example: https://api.sendgong.com/schemas/ListResponseTestCreditGrantBody.json
 	Schema *string            `json:"$schema,omitempty"`
 	Items  *[]TestCreditGrant `json:"items"`
+
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+// ListResponseVerificationViewBody Example: {"items":[{"attempts":1,"attemptsLeft":4,"channels":["whatsapp","sms"],"country":"GH","createdAt":"2026-12-14T09:00:00Z","expiresAt":"2026-12-14T09:10:00Z","id":"0193b2c0-5d1e-7c3a-8f41-2b6d9e0a7c15","locale":"en","messageId":"0193b2c0-5d1f-7e02-9a6b-4c8d1f3e5a27","settledAt":"2026-12-14T09:01:12Z","status":"approved","to":"+233•••••••01"}],"nextCursor":"1797238800000000000.0193b2c0-5d1e-7c3a-8f41-2b6d9e0a7c15"}
+type ListResponseVerificationViewBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ListResponseVerificationViewBody.json
+	Schema *string             `json:"$schema,omitempty"`
+	Items  *[]VerificationView `json:"items"`
 
 	// NextBefore Deprecated: use nextCursor (the same value)
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -7300,7 +7831,8 @@ type PriceListResponse struct {
 	Schema *string `json:"$schema,omitempty"`
 
 	// Items Every price in force, by channel, category, then prefix with the catch-all last. A destination or category with no price cannot be sent to on that channel.
-	Items *[]PriceResponse `json:"items"`
+	Items         *[]PriceResponse   `json:"items"`
+	SmsAccountFee *SMSAccountFeeView `json:"smsAccountFee,omitempty"`
 }
 
 // PriceResponse defines model for PriceResponse.
@@ -7657,6 +8189,166 @@ type ReplyTo struct {
 	ProviderMessageId string  `json:"providerMessageId"`
 }
 
+// ReportCountsView defines model for ReportCountsView.
+type ReportCountsView struct {
+	Cancelled int64 `json:"cancelled"`
+
+	// CostMinor What they cost, in minor units of the summary's currency
+	CostMinor int64 `json:"costMinor"`
+	Delivered int64 `json:"delivered"`
+
+	// DeliveryRate Delivered or sent, out of delivered, sent, failed and expired; absent when none of those
+	DeliveryRate *float64 `json:"deliveryRate,omitempty"`
+	Expired      int64    `json:"expired"`
+	Failed       int64    `json:"failed"`
+
+	// Pending Still queued or sending when the report was made
+	Pending int64 `json:"pending"`
+
+	// Sent Ended accepted with no receipt to come (email)
+	Sent int64 `json:"sent"`
+
+	// Total Messages counted
+	Total int64 `json:"total"`
+}
+
+// ReportFileView defines model for ReportFileView.
+type ReportFileView struct {
+	Bytes  int64                `json:"bytes"`
+	Format ReportFileViewFormat `json:"format"`
+
+	// Url GET it with the same credentials to download the file
+	Url string `json:"url"`
+}
+
+// ReportFileViewFormat defines model for ReportFileView.Format.
+type ReportFileViewFormat string
+
+// ReportFiltersView defines model for ReportFiltersView.
+type ReportFiltersView struct {
+	BroadcastId *string `json:"broadcastId,omitempty"`
+	Category    *string `json:"category,omitempty"`
+	Channel     *string `json:"channel,omitempty"`
+	Status      *string `json:"status,omitempty"`
+}
+
+// ReportPage Example: {"items":[{"completedAt":"2026-12-01T08:00:06Z","createdAt":"2026-12-01T08:00:00Z","expiresAt":"2026-12-08T08:00:00Z","files":[{"bytes":412204,"format":"pdf","url":"/v1/reports/0193c4a1-2b30-7c3a-8f41-2b6d9e0a7c15/files/pdf"},{"bytes":98113,"format":"xlsx","url":"/v1/reports/0193c4a1-2b30-7c3a-8f41-2b6d9e0a7c15/files/xlsx"}],"filters":{"channel":"sms"},"from":"2026-11-01T00:00:00Z","id":"0193c4a1-2b30-7c3a-8f41-2b6d9e0a7c15","language":"en","messages":1240,"state":"ready","summary":{"afterFallback":10,"attempts":1262,"byCategory":[{"cancelled":2,"costMinor":4960,"delivered":1180,"deliveryRate":0.9609,"expired":6,"failed":42,"name":"utility","pending":10,"sent":0,"total":1240}],"byChannel":[{"cancelled":2,"costMinor":4960,"delivered":1180,"deliveryRate":0.9609,"expired":6,"failed":42,"name":"sms","pending":10,"sent":0,"total":1240}],"byDay":[{"cancelled":0,"costMinor":160,"delivered":38,"deliveryRate":0.95,"expired":0,"failed":2,"name":"2026-11-01","pending":0,"sent":0,"total":40}],"currency":"GHS","failures":[{"count":30,"reason":"provider_rejected"},{"count":12,"reason":"address_invalid"},{"count":6,"reason":"expired"}],"firstTry":1170,"medianSecondsToDelivery":6.5,"p90SecondsToDelivery":41,"totals":{"cancelled":2,"costMinor":4960,"delivered":1180,"deliveryRate":0.9609,"expired":6,"failed":42,"pending":10,"sent":0,"total":1240}},"timeZone":"Africa/Accra","to":"2026-12-01T00:00:00Z","withContent":false}],"nextCursor":"eyJjcmVhdGVkQXQiOiIyMDI2LTEyLTAxVDA4OjAwOjAwWiIsImlkIjoiMDE5M2M0YTEtMmIzMC03YzNhLThmNDEtMmI2ZDllMGE3YzE1In0"}
+type ReportPage struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ReportPage.json
+	Schema     *string       `json:"$schema,omitempty"`
+	Items      *[]ReportView `json:"items"`
+	NextCursor *string       `json:"nextCursor,omitempty"`
+}
+
+// ReportReasonView defines model for ReportReasonView.
+type ReportReasonView struct {
+	Count int64 `json:"count"`
+
+	// Reason A failure reason code, or expired
+	Reason string `json:"reason"`
+}
+
+// ReportRowView defines model for ReportRowView.
+type ReportRowView struct {
+	Cancelled int64 `json:"cancelled"`
+
+	// CostMinor What they cost, in minor units of the summary's currency
+	CostMinor int64 `json:"costMinor"`
+	Delivered int64 `json:"delivered"`
+
+	// DeliveryRate Delivered or sent, out of delivered, sent, failed and expired; absent when none of those
+	DeliveryRate *float64 `json:"deliveryRate,omitempty"`
+	Expired      int64    `json:"expired"`
+	Failed       int64    `json:"failed"`
+
+	// Name The day (YYYY-MM-DD, in the report's zone), channel or category
+	Name string `json:"name"`
+
+	// Pending Still queued or sending when the report was made
+	Pending int64 `json:"pending"`
+
+	// Sent Ended accepted with no receipt to come (email)
+	Sent int64 `json:"sent"`
+
+	// Total Messages counted
+	Total int64 `json:"total"`
+}
+
+// ReportSummaryView defines model for ReportSummaryView.
+type ReportSummaryView struct {
+	// AfterFallback Messages delivered after a later channel took over
+	AfterFallback int64 `json:"afterFallback"`
+
+	// Attempts Channel attempts made
+	Attempts int64 `json:"attempts"`
+
+	// ByCategory Most messages first
+	ByCategory *[]ReportRowView `json:"byCategory"`
+
+	// ByChannel Most messages first
+	ByChannel *[]ReportRowView `json:"byChannel"`
+
+	// ByDay Every day of the period, oldest first
+	ByDay    *[]ReportRowView `json:"byDay"`
+	Currency string           `json:"currency"`
+
+	// Failures Why messages failed or expired, most first; at most 20
+	Failures *[]ReportReasonView `json:"failures"`
+
+	// FirstTry Messages delivered by the first channel they tried
+	FirstTry int64 `json:"firstTry"`
+
+	// MedianSecondsToDelivery Median time from accept to the delivery receipt
+	MedianSecondsToDelivery float64 `json:"medianSecondsToDelivery"`
+
+	// P90SecondsToDelivery Time within which 90% of the delivered were delivered
+	P90SecondsToDelivery float64          `json:"p90SecondsToDelivery"`
+	Totals               ReportCountsView `json:"totals"`
+}
+
+// ReportView Example: {"completedAt":"2026-12-01T08:00:06Z","createdAt":"2026-12-01T08:00:00Z","expiresAt":"2026-12-08T08:00:00Z","files":[{"bytes":412204,"format":"pdf","url":"/v1/reports/0193c4a1-2b30-7c3a-8f41-2b6d9e0a7c15/files/pdf"},{"bytes":98113,"format":"xlsx","url":"/v1/reports/0193c4a1-2b30-7c3a-8f41-2b6d9e0a7c15/files/xlsx"}],"filters":{"channel":"sms"},"from":"2026-11-01T00:00:00Z","id":"0193c4a1-2b30-7c3a-8f41-2b6d9e0a7c15","language":"en","messages":1240,"state":"ready","summary":{"afterFallback":10,"attempts":1262,"byCategory":[{"cancelled":2,"costMinor":4960,"delivered":1180,"deliveryRate":0.9609,"expired":6,"failed":42,"name":"utility","pending":10,"sent":0,"total":1240}],"byChannel":[{"cancelled":2,"costMinor":4960,"delivered":1180,"deliveryRate":0.9609,"expired":6,"failed":42,"name":"sms","pending":10,"sent":0,"total":1240}],"byDay":[{"cancelled":0,"costMinor":160,"delivered":38,"deliveryRate":0.95,"expired":0,"failed":2,"name":"2026-11-01","pending":0,"sent":0,"total":40}],"currency":"GHS","failures":[{"count":30,"reason":"provider_rejected"},{"count":12,"reason":"address_invalid"},{"count":6,"reason":"expired"}],"firstTry":1170,"medianSecondsToDelivery":6.5,"p90SecondsToDelivery":41,"totals":{"cancelled":2,"costMinor":4960,"delivered":1180,"deliveryRate":0.9609,"expired":6,"failed":42,"pending":10,"sent":0,"total":1240}},"timeZone":"Africa/Accra","to":"2026-12-01T00:00:00Z","withContent":false}
+type ReportView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ReportView.json
+	Schema      *string    `json:"$schema,omitempty"`
+	CompletedAt *time.Time `json:"completedAt,omitempty"`
+	CreatedAt   time.Time  `json:"createdAt"`
+
+	// ErrorCode Why it failed: report_too_large, report_render_failed or reports_unavailable
+	ErrorCode *string `json:"errorCode,omitempty"`
+
+	// ExpiresAt When the report and its files are deleted, 7 days after it was asked for
+	ExpiresAt time.Time `json:"expiresAt"`
+
+	// Files The PDF (the summary and the first 2,000 messages) and the workbook (every message and attempt), once ready
+	Files    *[]ReportFileView  `json:"files"`
+	Filters  ReportFiltersView  `json:"filters"`
+	From     time.Time          `json:"from"`
+	Id       string             `json:"id"`
+	Language ReportViewLanguage `json:"language"`
+
+	// Messages Messages the files list, once ready
+	Messages int64 `json:"messages"`
+
+	// State queued, then running; the summary appears while running, the files once ready
+	State    ReportViewState    `json:"state"`
+	Summary  *ReportSummaryView `json:"summary,omitempty"`
+	TimeZone string             `json:"timeZone"`
+	To       time.Time          `json:"to"`
+
+	// WithContent The files carry message text and full addresses; reading them needs messages:content (for members)
+	WithContent bool `json:"withContent"`
+}
+
+// ReportViewLanguage defines model for ReportView.Language.
+type ReportViewLanguage string
+
+// ReportViewState queued, then running; the summary appears while running, the files once ready
+type ReportViewState string
+
 // RequestLogView defines model for RequestLogView.
 type RequestLogView struct {
 	At time.Time `json:"at"`
@@ -7695,6 +8387,15 @@ type RequestLogsResponseBody struct {
 
 	// NextCursor Pass as ?cursor= for the next, older page; absent on the last page and on a forward read
 	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+// SMSAccountFeeView defines model for SMSAccountFeeView.
+type SMSAccountFeeView struct {
+	// Currency ISO 4217 currency of unitPriceMinor
+	Currency string `json:"currency"`
+
+	// UnitPriceMinor Per SMS part, in minor units (pesewas for GHS). 0 is free.
+	UnitPriceMinor int64 `json:"unitPriceMinor"`
 }
 
 // SMSContent defines model for SMSContent.
@@ -8236,6 +8937,68 @@ type SummaryView struct {
 	Failed    int64 `json:"failed"`
 	Pending   int64 `json:"pending"`
 	Total     int64 `json:"total"`
+}
+
+// SuppressionRefusalView defines model for SuppressionRefusalView.
+type SuppressionRefusalView struct {
+	// Index The address's place in the request, from 0
+	Index  int64                        `json:"index"`
+	Reason SuppressionRefusalViewReason `json:"reason"`
+}
+
+// SuppressionRefusalViewReason defines model for SuppressionRefusalView.Reason.
+type SuppressionRefusalViewReason string
+
+// SuppressionView defines model for SuppressionView.
+type SuppressionView struct {
+	// Address Canonical: E.164 or a lower-cased email. Masked unless you may read message content
+	Address   string                 `json:"address"`
+	Channel   SuppressionViewChannel `json:"channel"`
+	CreatedAt time.Time              `json:"createdAt"`
+	Masked    bool                   `json:"masked"`
+
+	// Source Where it was added
+	Source SuppressionViewSource `json:"source"`
+}
+
+// SuppressionViewChannel defines model for SuppressionView.Channel.
+type SuppressionViewChannel string
+
+// SuppressionViewSource Where it was added
+type SuppressionViewSource string
+
+// SuppressionsBody Example: {"addresses":["+233241234567","0201234567","not-a-number"],"channel":"sms"}
+type SuppressionsBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/SuppressionsBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Addresses Phone numbers (E.164, or local in the account's region) or emails; duplicates count once
+	Addresses *[]string `json:"addresses"`
+
+	// Channel The channel the addresses are blocked on
+	Channel SuppressionsBodyChannel `json:"channel"`
+}
+
+// SuppressionsBodyChannel The channel the addresses are blocked on
+type SuppressionsBodyChannel string
+
+// SuppressionsResultBody Example: {"changed":2,"refused":[{"index":2,"reason":"invalid_address"}],"unchanged":0}
+type SuppressionsResultBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/SuppressionsResultBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Changed Added (or removed) by this request
+	Changed int64 `json:"changed"`
+
+	// Refused Addresses that were not taken, by index; the address is never echoed
+	Refused *[]SuppressionRefusalView `json:"refused"`
+
+	// Unchanged Valid addresses already on the list (or not on it)
+	Unchanged int64 `json:"unchanged"`
 }
 
 // SyncWhatsappTemplatesResponse Example: {"synced":8}
@@ -9173,6 +9936,15 @@ type ResumeBroadcastParams struct {
 
 // ResumeBroadcastParamsSendgongVersion defines parameters for ResumeBroadcast.
 type ResumeBroadcastParamsSendgongVersion string
+
+// GetBroadcastStatsParams defines parameters for GetBroadcastStats.
+type GetBroadcastStatsParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetBroadcastStatsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetBroadcastStatsParamsSendgongVersion defines parameters for GetBroadcastStats.
+type GetBroadcastStatsParamsSendgongVersion string
 
 // ListChannelSettingsParams defines parameters for ListChannelSettings.
 type ListChannelSettingsParams struct {
@@ -10288,6 +11060,60 @@ type PutRecipientParams struct {
 // PutRecipientParamsSendgongVersion defines parameters for PutRecipient.
 type PutRecipientParamsSendgongVersion string
 
+// ListReportsParams defines parameters for ListReports.
+type ListReportsParams struct {
+	// Cursor nextCursor from the previous page
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Reports per page
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListReportsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListReportsParamsSendgongVersion defines parameters for ListReports.
+type ListReportsParamsSendgongVersion string
+
+// CreateReportParams defines parameters for CreateReport.
+type CreateReportParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *CreateReportParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CreateReportParamsSendgongVersion defines parameters for CreateReport.
+type CreateReportParamsSendgongVersion string
+
+// GetReportParams defines parameters for GetReport.
+type GetReportParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetReportParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetReportParamsSendgongVersion defines parameters for GetReport.
+type GetReportParamsSendgongVersion string
+
+// GetReportFileParams defines parameters for GetReportFile.
+type GetReportFileParams struct {
+	// Disposition inline to show a PDF in the browser
+	Disposition *GetReportFileParamsDisposition `form:"disposition,omitempty" json:"disposition,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetReportFileParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetReportFileParamsDisposition defines parameters for GetReportFile.
+type GetReportFileParamsDisposition string
+
+// GetReportFileParamsSendgongVersion defines parameters for GetReportFile.
+type GetReportFileParamsSendgongVersion string
+
+// GetReportFileParamsFormat defines parameters for GetReportFile.
+type GetReportFileParamsFormat string
+
 // ListRequestLogsParams defines parameters for ListRequestLogs.
 type ListRequestLogsParams struct {
 	// Cursor Page back: the previous page's nextCursor; omit for the newest page
@@ -10342,6 +11168,45 @@ type SendPersonalisedSmsParams struct {
 
 // SendPersonalisedSmsParamsSendgongVersion defines parameters for SendPersonalisedSms.
 type SendPersonalisedSmsParamsSendgongVersion string
+
+// ListSuppressionsParams defines parameters for ListSuppressions.
+type ListSuppressionsParams struct {
+	// Cursor The previous page's nextCursor; omit for the first page. Opaque: pass it back as it came.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Items per page
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListSuppressionsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListSuppressionsParamsSendgongVersion defines parameters for ListSuppressions.
+type ListSuppressionsParamsSendgongVersion string
+
+// AddSuppressionsParams defines parameters for AddSuppressions.
+type AddSuppressionsParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *AddSuppressionsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// AddSuppressionsParamsSendgongVersion defines parameters for AddSuppressions.
+type AddSuppressionsParamsSendgongVersion string
+
+// RemoveSuppressionsParams defines parameters for RemoveSuppressions.
+type RemoveSuppressionsParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *RemoveSuppressionsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// RemoveSuppressionsParamsSendgongVersion defines parameters for RemoveSuppressions.
+type RemoveSuppressionsParamsSendgongVersion string
 
 // CreateTelegramLinkTokenParams defines parameters for CreateTelegramLinkToken.
 type CreateTelegramLinkTokenParams struct {
@@ -10562,6 +11427,21 @@ type GetUsageOutcomesParams struct {
 
 // GetUsageOutcomesParamsSendgongVersion defines parameters for GetUsageOutcomes.
 type GetUsageOutcomesParamsSendgongVersion string
+
+// ListVerificationsParams defines parameters for ListVerifications.
+type ListVerificationsParams struct {
+	// Cursor The previous page's nextCursor; omit for the first page. Opaque: pass it back as it came.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Items per page
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListVerificationsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListVerificationsParamsSendgongVersion defines parameters for ListVerifications.
+type ListVerificationsParamsSendgongVersion string
 
 // StartVerificationParams defines parameters for StartVerification.
 type StartVerificationParams struct {
@@ -11030,11 +11910,20 @@ type AppendRecipientListJSONRequestBody = AppendRecipientListBody
 // PutRecipientJSONRequestBody defines body for PutRecipient for application/json ContentType.
 type PutRecipientJSONRequestBody = PutRecipientInputBody
 
+// CreateReportJSONRequestBody defines body for CreateReport for application/json ContentType.
+type CreateReportJSONRequestBody = CreateReportBody
+
 // SendSmsJSONRequestBody defines body for SendSms for application/json ContentType.
 type SendSmsJSONRequestBody = SendSmsBody
 
 // SendPersonalisedSmsJSONRequestBody defines body for SendPersonalisedSms for application/json ContentType.
 type SendPersonalisedSmsJSONRequestBody = SendPersonalisedSmsBody
+
+// AddSuppressionsJSONRequestBody defines body for AddSuppressions for application/json ContentType.
+type AddSuppressionsJSONRequestBody = SuppressionsBody
+
+// RemoveSuppressionsJSONRequestBody defines body for RemoveSuppressions for application/json ContentType.
+type RemoveSuppressionsJSONRequestBody = SuppressionsBody
 
 // CreateTelegramLinkTokenJSONRequestBody defines body for CreateTelegramLinkToken for application/json ContentType.
 type CreateTelegramLinkTokenJSONRequestBody = TelegramLinkTokenBody
