@@ -85,6 +85,45 @@ func (e AdminChannelViewState) Valid() bool {
 	}
 }
 
+// Defines values for AttemptViewFailureDetail.
+const (
+	InsufficientRoute     AttemptViewFailureDetail = "insufficient_route"
+	InvalidNumber         AttemptViewFailureDetail = "invalid_number"
+	NetworkBlocked        AttemptViewFailureDetail = "network_blocked"
+	NetworkExpired        AttemptViewFailureDetail = "network_expired"
+	NetworkRejected       AttemptViewFailureDetail = "network_rejected"
+	RecipientDnd          AttemptViewFailureDetail = "recipient_dnd"
+	RecipientUnreachable  AttemptViewFailureDetail = "recipient_unreachable"
+	SenderIdNotRegistered AttemptViewFailureDetail = "sender_id_not_registered"
+	Unknown               AttemptViewFailureDetail = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the AttemptViewFailureDetail enum.
+func (e AttemptViewFailureDetail) Valid() bool {
+	switch e {
+	case InsufficientRoute:
+		return true
+	case InvalidNumber:
+		return true
+	case NetworkBlocked:
+		return true
+	case NetworkExpired:
+		return true
+	case NetworkRejected:
+		return true
+	case RecipientDnd:
+		return true
+	case RecipientUnreachable:
+		return true
+	case SenderIdNotRegistered:
+		return true
+	case Unknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AudienceBodyMatch.
 const (
 	AudienceBodyMatchAll AudienceBodyMatch = "all"
@@ -823,6 +862,114 @@ func (e CreateReportBodyStatus) Valid() bool {
 	}
 }
 
+// Defines values for DNSRecordViewPurpose.
+const (
+	Dkim      DNSRecordViewPurpose = "dkim"
+	Dmarc     DNSRecordViewPurpose = "dmarc"
+	MailFrom  DNSRecordViewPurpose = "mail_from"
+	Ownership DNSRecordViewPurpose = "ownership"
+)
+
+// Valid indicates whether the value is a known member of the DNSRecordViewPurpose enum.
+func (e DNSRecordViewPurpose) Valid() bool {
+	switch e {
+	case Dkim:
+		return true
+	case Dmarc:
+		return true
+	case MailFrom:
+		return true
+	case Ownership:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DNSRecordViewType.
+const (
+	CNAME DNSRecordViewType = "CNAME"
+	MX    DNSRecordViewType = "MX"
+	TXT   DNSRecordViewType = "TXT"
+)
+
+// Valid indicates whether the value is a known member of the DNSRecordViewType enum.
+func (e DNSRecordViewType) Valid() bool {
+	switch e {
+	case CNAME:
+		return true
+	case MX:
+		return true
+	case TXT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailSendingViewHealth.
+const (
+	Ok    EmailSendingViewHealth = "ok"
+	Pause EmailSendingViewHealth = "pause"
+	Warn  EmailSendingViewHealth = "warn"
+)
+
+// Valid indicates whether the value is a known member of the EmailSendingViewHealth enum.
+func (e EmailSendingViewHealth) Valid() bool {
+	switch e {
+	case Ok:
+		return true
+	case Pause:
+		return true
+	case Warn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailSendingViewHealthReason.
+const (
+	EmailSendingViewHealthReasonBounceRate     EmailSendingViewHealthReason = "bounce_rate"
+	EmailSendingViewHealthReasonComplaintRate  EmailSendingViewHealthReason = "complaint_rate"
+	EmailSendingViewHealthReasonSendBounceRate EmailSendingViewHealthReason = "send_bounce_rate"
+)
+
+// Valid indicates whether the value is a known member of the EmailSendingViewHealthReason enum.
+func (e EmailSendingViewHealthReason) Valid() bool {
+	switch e {
+	case EmailSendingViewHealthReasonBounceRate:
+		return true
+	case EmailSendingViewHealthReasonComplaintRate:
+		return true
+	case EmailSendingViewHealthReasonSendBounceRate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailSendingViewPausedReason.
+const (
+	EmailSendingViewPausedReasonBounceRate     EmailSendingViewPausedReason = "bounce_rate"
+	EmailSendingViewPausedReasonComplaintRate  EmailSendingViewPausedReason = "complaint_rate"
+	EmailSendingViewPausedReasonSendBounceRate EmailSendingViewPausedReason = "send_bounce_rate"
+)
+
+// Valid indicates whether the value is a known member of the EmailSendingViewPausedReason enum.
+func (e EmailSendingViewPausedReason) Valid() bool {
+	switch e {
+	case EmailSendingViewPausedReasonBounceRate:
+		return true
+	case EmailSendingViewPausedReasonComplaintRate:
+		return true
+	case EmailSendingViewPausedReasonSendBounceRate:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FallbackDefaultBodyOnAmbiguous.
 const (
 	FallbackDefaultBodyOnAmbiguousFallback FallbackDefaultBodyOnAmbiguous = "fallback"
@@ -1330,6 +1477,27 @@ func (e QuoteBodyCurrency) Valid() bool {
 	}
 }
 
+// Defines values for RecipientExportMessageViewCategory.
+const (
+	RecipientExportMessageViewCategoryAuthentication RecipientExportMessageViewCategory = "authentication"
+	RecipientExportMessageViewCategoryMarketing      RecipientExportMessageViewCategory = "marketing"
+	RecipientExportMessageViewCategoryUtility        RecipientExportMessageViewCategory = "utility"
+)
+
+// Valid indicates whether the value is a known member of the RecipientExportMessageViewCategory enum.
+func (e RecipientExportMessageViewCategory) Valid() bool {
+	switch e {
+	case RecipientExportMessageViewCategoryAuthentication:
+		return true
+	case RecipientExportMessageViewCategoryMarketing:
+		return true
+	case RecipientExportMessageViewCategoryUtility:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RegisterPushDeviceBodyPlatform.
 const (
 	RegisterPushDeviceBodyPlatformAndroid RegisterPushDeviceBodyPlatform = "android"
@@ -1423,6 +1591,30 @@ func (e ReportViewState) Valid() bool {
 	case ReportViewStateReady:
 		return true
 	case ReportViewStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SMSNetworkViewNetwork.
+const (
+	SMSNetworkViewNetworkAt      SMSNetworkViewNetwork = "at"
+	SMSNetworkViewNetworkMtn     SMSNetworkViewNetwork = "mtn"
+	SMSNetworkViewNetworkOther   SMSNetworkViewNetwork = "other"
+	SMSNetworkViewNetworkTelecel SMSNetworkViewNetwork = "telecel"
+)
+
+// Valid indicates whether the value is a known member of the SMSNetworkViewNetwork enum.
+func (e SMSNetworkViewNetwork) Valid() bool {
+	switch e {
+	case SMSNetworkViewNetworkAt:
+		return true
+	case SMSNetworkViewNetworkMtn:
+		return true
+	case SMSNetworkViewNetworkOther:
+		return true
+	case SMSNetworkViewNetworkTelecel:
 		return true
 	default:
 		return false
@@ -1564,6 +1756,54 @@ func (e SendQuoteBodyChannel) Valid() bool {
 	case SendQuoteBodyChannelWhatsapp:
 		return true
 	case SendQuoteBodyChannelWhatsappUnofficial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SendingDomainViewDmarc.
+const (
+	Absent     SendingDomainViewDmarc = "absent"
+	None       SendingDomainViewDmarc = "none"
+	Quarantine SendingDomainViewDmarc = "quarantine"
+	Reject     SendingDomainViewDmarc = "reject"
+)
+
+// Valid indicates whether the value is a known member of the SendingDomainViewDmarc enum.
+func (e SendingDomainViewDmarc) Valid() bool {
+	switch e {
+	case Absent:
+		return true
+	case None:
+		return true
+	case Quarantine:
+		return true
+	case Reject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SendingDomainViewStatus.
+const (
+	SendingDomainViewStatusFailed     SendingDomainViewStatus = "failed"
+	SendingDomainViewStatusPendingDns SendingDomainViewStatus = "pending_dns"
+	SendingDomainViewStatusSuspended  SendingDomainViewStatus = "suspended"
+	SendingDomainViewStatusVerified   SendingDomainViewStatus = "verified"
+)
+
+// Valid indicates whether the value is a known member of the SendingDomainViewStatus enum.
+func (e SendingDomainViewStatus) Valid() bool {
+	switch e {
+	case SendingDomainViewStatusFailed:
+		return true
+	case SendingDomainViewStatusPendingDns:
+		return true
+	case SendingDomainViewStatusSuspended:
+		return true
+	case SendingDomainViewStatusVerified:
 		return true
 	default:
 		return false
@@ -2194,6 +2434,36 @@ const (
 func (e ChannelLotsParamsSendgongVersion) Valid() bool {
 	switch e {
 	case ChannelLotsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLowBalanceAlertParamsSendgongVersion.
+const (
+	GetLowBalanceAlertParamsSendgongVersionN20261211 GetLowBalanceAlertParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetLowBalanceAlertParamsSendgongVersion enum.
+func (e GetLowBalanceAlertParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetLowBalanceAlertParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetLowBalanceAlertParamsSendgongVersion.
+const (
+	SetLowBalanceAlertParamsSendgongVersionN20261211 SetLowBalanceAlertParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the SetLowBalanceAlertParamsSendgongVersion enum.
+func (e SetLowBalanceAlertParamsSendgongVersion) Valid() bool {
+	switch e {
+	case SetLowBalanceAlertParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -3040,6 +3310,81 @@ func (e ReopenConversationParamsSendgongVersion) Valid() bool {
 	}
 }
 
+// Defines values for ListDomainsParamsSendgongVersion.
+const (
+	ListDomainsParamsSendgongVersionN20261211 ListDomainsParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListDomainsParamsSendgongVersion enum.
+func (e ListDomainsParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ListDomainsParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddDomainParamsSendgongVersion.
+const (
+	AddDomainParamsSendgongVersionN20261211 AddDomainParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the AddDomainParamsSendgongVersion enum.
+func (e AddDomainParamsSendgongVersion) Valid() bool {
+	switch e {
+	case AddDomainParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveDomainParamsSendgongVersion.
+const (
+	RemoveDomainParamsSendgongVersionN20261211 RemoveDomainParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the RemoveDomainParamsSendgongVersion enum.
+func (e RemoveDomainParamsSendgongVersion) Valid() bool {
+	switch e {
+	case RemoveDomainParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDomainParamsSendgongVersion.
+const (
+	GetDomainParamsSendgongVersionN20261211 GetDomainParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetDomainParamsSendgongVersion enum.
+func (e GetDomainParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetDomainParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerifyDomainParamsSendgongVersion.
+const (
+	VerifyDomainParamsSendgongVersionN20261211 VerifyDomainParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the VerifyDomainParamsSendgongVersion enum.
+func (e VerifyDomainParamsSendgongVersion) Valid() bool {
+	switch e {
+	case VerifyDomainParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SendEmailParamsSendgongVersion.
 const (
 	SendEmailParamsSendgongVersionN20261211 SendEmailParamsSendgongVersion = "2026-12-11"
@@ -3049,6 +3394,21 @@ const (
 func (e SendEmailParamsSendgongVersion) Valid() bool {
 	switch e {
 	case SendEmailParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetEmailSendingParamsSendgongVersion.
+const (
+	GetEmailSendingParamsSendgongVersionN20261211 GetEmailSendingParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetEmailSendingParamsSendgongVersion enum.
+func (e GetEmailSendingParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetEmailSendingParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -4210,6 +4570,21 @@ func (e PutRecipientParamsSendgongVersion) Valid() bool {
 	}
 }
 
+// Defines values for ExportRecipientParamsSendgongVersion.
+const (
+	ExportRecipientParamsSendgongVersionN20261211 ExportRecipientParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ExportRecipientParamsSendgongVersion enum.
+func (e ExportRecipientParamsSendgongVersion) Valid() bool {
+	switch e {
+	case ExportRecipientParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListReportsParamsSendgongVersion.
 const (
 	ListReportsParamsSendgongVersionN20261211 ListReportsParamsSendgongVersion = "2026-12-11"
@@ -4708,6 +5083,21 @@ const (
 func (e GetUsageParamsSendgongVersion) Valid() bool {
 	switch e {
 	case GetUsageParamsSendgongVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetUsageSmsNetworksParamsSendgongVersion.
+const (
+	GetUsageSmsNetworksParamsSendgongVersionN20261211 GetUsageSmsNetworksParamsSendgongVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetUsageSmsNetworksParamsSendgongVersion enum.
+func (e GetUsageSmsNetworksParamsSendgongVersion) Valid() bool {
+	switch e {
+	case GetUsageSmsNetworksParamsSendgongVersionN20261211:
 		return true
 	default:
 		return false
@@ -5279,6 +5669,19 @@ type AccountResponseBody struct {
 	TenantId  string                    `json:"tenantId"`
 }
 
+// AddSendingDomainBody Example: {"name":"example.com"}
+type AddSendingDomainBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/AddSendingDomainBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Name The domain to send from, such as example.com or mail.example.com. Any address at it or under it may then be an email's from.
+	//
+	// Example: example.com
+	Name string `json:"name"`
+}
+
 // AdminChannelView defines model for AdminChannelView.
 type AdminChannelView struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -5293,10 +5696,13 @@ type AdminChannelView struct {
 	// Enabled Messages may use it: configured, your own sender connected where live sending needs one, and not switched off
 	Enabled bool `json:"enabled"`
 
+	// FromDomains Email: your verified sending domains. Any address at one of them, or at a subdomain, may be content.email.from, whether or not it is on your allow-list
+	FromDomains *[]string `json:"fromDomains"`
+
 	// Sandbox Simulated: your account is a sandbox
 	Sandbox bool `json:"sandbox"`
 
-	// SenderIds Your allow-listed originators: SMS sender ids and email from addresses (one list, shown on both channels)
+	// SenderIds Who you may send as. SMS and email: your allow-listed originators (sender ids and from addresses, one list shown on both). WhatsApp Unofficial: your linked phones, in your order, for content.whatsappUnofficial.from
 	SenderIds *[]string `json:"senderIds"`
 
 	// Setting The tenant's own switch: default (none; the platform's configuration decides), enabled or disabled
@@ -5341,9 +5747,15 @@ type AppendRecipientListBody struct {
 
 // AttemptView defines model for AttemptView.
 type AttemptView struct {
-	Channel           string     `json:"channel"`
-	Cost              Cost       `json:"cost"`
-	DeliveredAt       *time.Time `json:"deliveredAt,omitempty"`
+	Channel     string     `json:"channel"`
+	Cost        Cost       `json:"cost"`
+	DeliveredAt *time.Time `json:"deliveredAt,omitempty"`
+
+	// FailureDetail Why it failed, finer than failureReason and safe to show a customer: read from the provider's code. Absent while nothing failed or when failureReason says all there is
+	FailureDetail *AttemptViewFailureDetail `json:"failureDetail,omitempty"`
+
+	// FailureHint What to do about failureDetail, in English, one or two sentences. The wording may change; branch on failureDetail
+	FailureHint       *string    `json:"failureHint,omitempty"`
 	FailureReason     *string    `json:"failureReason,omitempty"`
 	Id                string     `json:"id"`
 	Late              *bool      `json:"late,omitempty"`
@@ -5356,7 +5768,10 @@ type AttemptView struct {
 	WillFallback      *bool      `json:"willFallback,omitempty"`
 }
 
-// AudienceBody Example: {"conditions":[{"op":"has_tag","value":"vip"},{"channel":"sms","op":"reachable"}]}
+// AttemptViewFailureDetail Why it failed, finer than failureReason and safe to show a customer: read from the provider's code. Absent while nothing failed or when failureReason says all there is
+type AttemptViewFailureDetail string
+
+// AudienceBody Example: {"conditions":[{"channel":"sms","op":"reachable"}],"contacts":["cust_2210","cust_3307"],"excludeContacts":["cust_1042"],"include":[{"group":"vip"}]}
 type AudienceBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
@@ -5366,8 +5781,14 @@ type AudienceBody struct {
 	// Conditions Further conditions, combined by match
 	Conditions *[]ConditionBody `json:"conditions"`
 
+	// Contacts Only these people, by ref, together with include: a contact in include or named here is in, once. A ref no contact has matches nothing; a malformed one is 422 recipient_ref_invalid
+	Contacts *[]string `json:"contacts"`
+
 	// Exclude Leaves out contacts in any of these groups or smart groups, even when included
 	Exclude *[]AudienceRefBody `json:"exclude"`
+
+	// ExcludeContacts Leaves out these people, by ref, together with exclude, even when included or named in contacts
+	ExcludeContacts *[]string `json:"excludeContacts"`
 
 	// Include Only contacts in at least one of these groups or smart groups; each contact counts once however many it is in
 	Include *[]AudienceRefBody `json:"include"`
@@ -5662,7 +6083,7 @@ type BroadcastScheduleBodyMode string
 
 // BroadcastSourceBody defines model for BroadcastSourceBody.
 type BroadcastSourceBody struct {
-	// Audience Example: {"conditions":[{"op":"has_tag","value":"vip"},{"channel":"sms","op":"reachable"}]}
+	// Audience Example: {"conditions":[{"channel":"sms","op":"reachable"}],"contacts":["cust_2210","cust_3307"],"excludeContacts":["cust_1042"],"include":[{"group":"vip"}]}
 	Audience *AudienceBody `json:"audience,omitempty"`
 
 	// List An uploaded list (POST /v1/recipient-lists)
@@ -6439,6 +6860,37 @@ type CreatedWebhookEndpointResponseBody struct {
 	Url    string `json:"url"`
 }
 
+// DNSRecordView defines model for DNSRecordView.
+type DNSRecordView struct {
+	// Name The full host name of the record
+	//
+	// Example: _sendgong.example.com
+	Name string `json:"name"`
+
+	// Priority MX priority; absent for other types
+	Priority *int64 `json:"priority,omitempty"`
+
+	// Purpose What the record proves or sets up
+	Purpose DNSRecordViewPurpose `json:"purpose"`
+
+	// Required false: recommended (DMARC is required only for bulk sending)
+	Required bool `json:"required"`
+
+	// Type The DNS record type to create
+	Type DNSRecordViewType `json:"type"`
+
+	// Value The record's value, exactly as shown
+	//
+	// Example: sendgong-verification=c3ludGhldGljLW93bmVyc2hpcC10b2tlbi0wMDAx
+	Value string `json:"value"`
+}
+
+// DNSRecordViewPurpose What the record proves or sets up
+type DNSRecordViewPurpose string
+
+// DNSRecordViewType The DNS record type to create
+type DNSRecordViewType string
+
 // DeliveryView defines model for DeliveryView.
 type DeliveryView struct {
 	// Attempts Tries in the current retry window
@@ -6477,6 +6929,9 @@ type Eligibility struct {
 
 // EmailContent defines model for EmailContent.
 type EmailContent struct {
+	// Attachments Up to 5 files uploaded with POST /v1/media (mediaId), 10 MB in all; each needs a file name, given here or at upload. Documents, pictures and plain audio or video; never HTML, scripts or executables
+	Attachments *[]MediaPart `json:"attachments"`
+
 	// From Sender address; must be on the tenant allowlist, as for /v1/email
 	From string `json:"from"`
 
@@ -6490,6 +6945,62 @@ type EmailContent struct {
 	// Text Plain-text body; required unless template is set. Text and html together at most 512 KiB
 	Text *string `json:"text,omitempty"`
 }
+
+// EmailSendingView Example: {"bounced7d":9,"bulkEmail":false,"complaints7d":0,"dailyCap":1000,"delivered7d":1812,"domainLimit":20,"freeEmails":{"allowance":100,"eligible":true,"used":37},"health":"ok","paused":false,"sent7d":1840,"sentToday":312,"warmupStep":1}
+type EmailSendingView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/EmailSendingView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Bounced7d Permanent bounces in the last 7 days
+	Bounced7d int64 `json:"bounced7d"`
+
+	// BulkEmail Broadcasts and batches over 100 recipients may be sent from the workspace's own domains
+	BulkEmail bool `json:"bulkEmail"`
+
+	// Complaints7d Spam complaints in the last 7 days
+	Complaints7d int64 `json:"complaints7d"`
+
+	// DailyCap Emails a day from the workspace's own domains while warming up; absent once uncapped
+	DailyCap    *int64 `json:"dailyCap,omitempty"`
+	Delivered7d int64  `json:"delivered7d"`
+
+	// DomainLimit How many domains the workspace may hold
+	DomainLimit int64          `json:"domainLimit"`
+	FreeEmails  FreeEmailsView `json:"freeEmails"`
+
+	// Health The last 7 days' verdict: warn means close to a pause
+	Health EmailSendingViewHealth `json:"health"`
+
+	// HealthReason The signal behind warn or pause
+	HealthReason *EmailSendingViewHealthReason `json:"healthReason,omitempty"`
+
+	// Paused true: email from the workspace's own domains is refused until Sendgong reinstates it
+	Paused   bool       `json:"paused"`
+	PausedAt *time.Time `json:"pausedAt,omitempty"`
+
+	// PausedReason Why it was paused
+	PausedReason *EmailSendingViewPausedReason `json:"pausedReason,omitempty"`
+
+	// Sent7d Emails sent in the last 7 days
+	Sent7d int64 `json:"sent7d"`
+
+	// SentToday Emails sent today (UTC) from the workspace's own domains
+	SentToday int64 `json:"sentToday"`
+
+	// WarmupStep How far sending has ramped; 4 has no daily cap
+	WarmupStep int64 `json:"warmupStep"`
+}
+
+// EmailSendingViewHealth The last 7 days' verdict: warn means close to a pause
+type EmailSendingViewHealth string
+
+// EmailSendingViewHealthReason The signal behind warn or pause
+type EmailSendingViewHealthReason string
+
+// EmailSendingViewPausedReason Why it was paused
+type EmailSendingViewPausedReason string
 
 // EmailTemplate defines model for EmailTemplate.
 type EmailTemplate struct {
@@ -6688,6 +7199,20 @@ type FinancialReplayResponse struct {
 	EventId    string  `json:"eventId"`
 }
 
+// FreeEmailsView defines model for FreeEmailsView.
+type FreeEmailsView struct {
+	// Allowance Free emails a calendar month (UTC)
+	//
+	// Example: 100
+	Allowance int64 `json:"allowance"`
+
+	// Eligible false until the workspace pays for its first top-up; then the allowance applies every month
+	Eligible bool `json:"eligible"`
+
+	// Used Used this month
+	Used int64 `json:"used"`
+}
+
 // GrantReceiptResponse defines model for GrantReceiptResponse.
 type GrantReceiptResponse struct {
 	ActualFeeMinorDecimal *string   `json:"actualFeeMinorDecimal"`
@@ -6708,7 +7233,7 @@ type GroupMembersBody struct {
 	// Example: https://api.sendgong.com/schemas/GroupMembersBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// Audience Example: {"conditions":[{"op":"has_tag","value":"vip"},{"channel":"sms","op":"reachable"}]}
+	// Audience Example: {"conditions":[{"channel":"sms","op":"reachable"}],"contacts":["cust_2210","cust_3307"],"excludeContacts":["cust_1042"],"include":[{"group":"vip"}]}
 	Audience *AudienceBody `json:"audience,omitempty"`
 
 	// Refs The contacts, by ref (1 to 1,000). Give refs or audience, not both
@@ -7137,6 +7662,22 @@ type ListResponseMessageViewBody struct {
 	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
+// ListResponseSendingDomainViewBody Example: {"items":[{"checkedAt":"2026-12-16T09:06:00Z","createdAt":"2026-12-16T09:00:00Z","dmarc":"reject","id":"0193c5d2-4e10-7c3a-8f41-2b6d9e0a7c15","name":"example.com","nextCheckAt":"2026-12-17T09:06:00Z","records":[{"name":"_sendgong.example.com","purpose":"ownership","required":true,"type":"TXT","value":"sendgong-verification=c3ludGhldGljLW93bmVyc2hpcC10b2tlbi0wMDAx"}],"status":"verified","verifiedAt":"2026-12-16T09:06:00Z"}],"nextCursor":"0193c5d2-4e10-7c3a-8f41-2b6d9e0a7c15"}
+type ListResponseSendingDomainViewBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/ListResponseSendingDomainViewBody.json
+	Schema *string              `json:"$schema,omitempty"`
+	Items  *[]SendingDomainView `json:"items"`
+
+	// NextBefore Deprecated: use nextCursor (the same value)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	NextBefore *string `json:"nextBefore,omitempty"`
+
+	// NextCursor Pass as ?cursor= for the next page; absent on the last page
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
 // ListResponseSuppressionViewBody Example: {"items":[{"address":"+233241234567","channel":"sms","createdAt":"2026-12-15T09:00:00Z","masked":false,"source":"portal"},{"address":"ama@example.com","channel":"email","createdAt":"2026-12-14T16:20:00Z","masked":false,"source":"api"}],"nextCursor":"1797325200000000000.4f6c2a1e-8b3d-4e5f-9a7c-2d1e0b9f8a63"}
 type ListResponseSuppressionViewBody struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -7260,18 +7801,39 @@ type LotResponse struct {
 	SourceKey              string      `json:"sourceKey"`
 }
 
+// LowBalanceAlertView Example: {"currency":"GHS","default":true,"thresholdMinor":2000}
+type LowBalanceAlertView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/LowBalanceAlertView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Currency ISO 4217 currency of thresholdMinor and of every channel balance.
+	//
+	// Example: GHS
+	Currency string `json:"currency"`
+
+	// Default true while the workspace has never chosen a level and has Sendgong's default (GHS 20.00).
+	Default bool `json:"default"`
+
+	// ThresholdMinor The warning level in minor units of currency (pesewas for GHS); 0 means the warning is off. When a send's charge takes a channel's posted balance below it, the owners are emailed and account.balance_low is sent, once each time the balance falls through it.
+	//
+	// Example: 2000
+	ThresholdMinor int64 `json:"thresholdMinor"`
+}
+
 // MediaPart defines model for MediaPart.
 type MediaPart struct {
-	// Filename Shown for documents; required for a document sent by URL without a usable name. A plain file name of at most 240 characters: no slashes, no leading dot
+	// Filename The name the recipient sees for a document or an email attachment; defaults to the upload's. A plain file name of at most 240 characters: no slashes, no leading dot
 	Filename *string `json:"filename,omitempty"`
 
-	// MediaId From POST /v1/media; usable for 7 days
+	// MediaId From POST /v1/media; usable for 7 days from its upload, and kept for as long as a send accepted with it needs it
 	MediaId *string `json:"mediaId,omitempty"`
 
-	// Url Public https URL of at most 2048 characters; fetched by Sendgong, never by the recipient. Give mediaId or url, not both
+	// Url whatsappUnofficial only: a public https URL of at most 2048 characters, fetched by Sendgong, never by the recipient. Give mediaId or url, not both
 	Url *string `json:"url,omitempty"`
 
-	// Voice Send audio as a voice note
+	// Voice Send audio as a voice note (WhatsApp Unofficial, Telegram)
 	Voice *bool `json:"voice,omitempty"`
 }
 
@@ -7524,7 +8086,10 @@ type OutboundMessageView struct {
 	FinalAttemptId  *string    `json:"finalAttemptId,omitempty"`
 	FinalChannel    *string    `json:"finalChannel,omitempty"`
 	FinalizedAt     *time.Time `json:"finalizedAt,omitempty"`
-	Id              string     `json:"id"`
+
+	// HeldForReview Queued and held for review by Sendgong: a new workspace's message that pairs a login, card or payment request with a link waits until a reviewer releases it (it is sent) or rejects it (it is cancelled). On GET /v1/outbound-messages/{id} only; absent otherwise
+	HeldForReview *bool  `json:"heldForReview,omitempty"`
+	Id            string `json:"id"`
 
 	// Links Tracked and opt-out links, on GET /v1/outbound-messages/{id} only, for a reader who may see content
 	Links *[]OutboundLinkView `json:"links"`
@@ -8098,6 +8663,121 @@ type RecipientAddressView struct {
 	Status  string    `json:"status"`
 }
 
+// RecipientExportDeviceView defines model for RecipientExportDeviceView.
+type RecipientExportDeviceView struct {
+	LastSeenAt   time.Time `json:"lastSeenAt"`
+	Platform     string    `json:"platform"`
+	Provider     string    `json:"provider"`
+	RegisteredAt time.Time `json:"registeredAt"`
+
+	// TokenHint The token's last characters; never the token
+	TokenHint string `json:"tokenHint"`
+}
+
+// RecipientExportGroupView defines model for RecipientExportGroupView.
+type RecipientExportGroupView struct {
+	// Key The group's key (the tag its members carry)
+	Key  string `json:"key"`
+	Name string `json:"name"`
+}
+
+// RecipientExportInboundView defines model for RecipientExportInboundView.
+type RecipientExportInboundView struct {
+	Channel    string    `json:"channel"`
+	From       string    `json:"from"`
+	Id         string    `json:"id"`
+	ReceivedAt time.Time `json:"receivedAt"`
+	Text       *string   `json:"text,omitempty"`
+	Type       string    `json:"type"`
+}
+
+// RecipientExportMessageView defines model for RecipientExportMessageView.
+type RecipientExportMessageView struct {
+	Category RecipientExportMessageViewCategory `json:"category"`
+
+	// Channel The channel it was delivered on, else the first it was to try
+	Channel   *string `json:"channel,omitempty"`
+	ClientRef string  `json:"clientRef"`
+
+	// Content The content as sent, while retention keeps it; never for a sensitive (authentication) message
+	Content       any        `json:"content,omitempty"`
+	CreatedAt     time.Time  `json:"createdAt"`
+	FailureReason *string    `json:"failureReason,omitempty"`
+	FinalizedAt   *time.Time `json:"finalizedAt,omitempty"`
+	Id            string     `json:"id"`
+
+	// Sender The sender id, From address or number it was sent as, while the content is retained
+	Sender *string `json:"sender,omitempty"`
+
+	// Status As GET /v1/outbound-messages/{id} reports it
+	Status string `json:"status"`
+}
+
+// RecipientExportMessageViewCategory defines model for RecipientExportMessageView.Category.
+type RecipientExportMessageViewCategory string
+
+// RecipientExportPasscodeView defines model for RecipientExportPasscodeView.
+type RecipientExportPasscodeView struct {
+	CreatedAt  time.Time  `json:"createdAt"`
+	Id         string     `json:"id"`
+	State      string     `json:"state"`
+	VerifiedAt *time.Time `json:"verifiedAt,omitempty"`
+}
+
+// RecipientExportSuppressionView defines model for RecipientExportSuppressionView.
+type RecipientExportSuppressionView struct {
+	Address   string    `json:"address"`
+	Channel   string    `json:"channel"`
+	CreatedAt time.Time `json:"createdAt"`
+	Source    string    `json:"source"`
+}
+
+// RecipientExportVerificationView defines model for RecipientExportVerificationView.
+type RecipientExportVerificationView struct {
+	Channels  *[]string  `json:"channels"`
+	CreatedAt time.Time  `json:"createdAt"`
+	Id        string     `json:"id"`
+	SettledAt *time.Time `json:"settledAt,omitempty"`
+	Status    string     `json:"status"`
+
+	// To The destination, masked as the verification stores it
+	To string `json:"to"`
+}
+
+// RecipientExportView Example: {"contact":{"addresses":[{"channel":"sms","status":"active","value":"+233200000001"},{"channel":"email","status":"active","value":"ama@example.test"}],"attributes":{"tier":"gold"},"createdAt":"2026-03-01T08:00:00Z","locale":"en-GH","masked":false,"name":"Ama Mensah","optOuts":[{"at":"2026-11-02T09:15:00Z","channel":"email","source":"link"}],"ref":"cust_1042","tags":["vip"],"updatedAt":"2026-11-02T09:15:00Z"},"generatedAt":"2026-12-16T10:00:00Z","groups":[{"key":"vip","name":"VIP customers"}],"inbound":[{"channel":"whatsapp","from":"233200000001","id":"0193b9a2-8d1e-7a20-8b6f-3c61d0e4f5a6","receivedAt":"2026-12-01T12:05:00Z","text":"Thank you!","type":"text"}],"messages":[{"category":"utility","channel":"sms","clientRef":"order-8812-shipped","content":{"sms":{"senderId":"KenteShop","text":"Your order 8812 has shipped."}},"createdAt":"2026-12-01T12:00:00Z","finalizedAt":"2026-12-01T12:00:04Z","id":"0193b9a2-7c4e-7d10-9a6f-2b51c0d3e4f5","sender":"KenteShop","status":"delivered"}],"passcodes":[],"pushDevices":[],"suppressions":[],"truncated":[],"verifications":[{"channels":["sms"],"createdAt":"2026-11-20T07:30:00Z","id":"0193b9a2-9e2f-7b30-9c7f-4d72e1f5a6b7","settledAt":"2026-11-20T07:31:10Z","status":"approved","to":"+233•••••••01"}]}
+type RecipientExportView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/RecipientExportView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Contact Example: {"addresses":[{"channel":"sms","status":"active","value":"+233•••••••01"},{"channel":"whatsapp","status":"active","value":"+233•••••••01"},{"channel":"email","status":"active","value":"a•••@example.test"}],"attributes":{"joined":"2025-03-01","tier":"gold"},"createdAt":"2026-10-01T08:00:00Z","locale":"en-GH","masked":true,"name":"Ama Mensah","optOuts":[{"at":"2026-11-02T10:15:00Z","channel":"email","source":"api"}],"ref":"cust_1042","tags":["accra","vip"],"updatedAt":"2026-12-14T09:00:00Z"}
+	Contact     ContactView                 `json:"contact"`
+	GeneratedAt time.Time                   `json:"generatedAt"`
+	Groups      *[]RecipientExportGroupView `json:"groups"`
+
+	// Inbound Messages the person sent in (WhatsApp, Telegram), newest first, at most 1,000
+	Inbound *[]RecipientExportInboundView `json:"inbound"`
+
+	// Messages Messages sent to the person, newest first, at most 1,000
+	Messages *[]RecipientExportMessageView `json:"messages"`
+
+	// Passcodes Passcodes sent to the person's phone; never a code
+	Passcodes *[]RecipientExportPasscodeView `json:"passcodes"`
+
+	// PushDevices Devices registered for push; never a token
+	PushDevices *[]RecipientExportDeviceView `json:"pushDevices"`
+
+	// Suppressions Suppressions of the person's addresses (bounces, complaints, your own)
+	Suppressions *[]RecipientExportSuppressionView `json:"suppressions"`
+
+	// Truncated The lists cut at 1,000 entries (messages, inbound, verifications, passcodes)
+	Truncated *[]string `json:"truncated"`
+
+	// Verifications Verifications sent to the person; never a code
+	Verifications *[]RecipientExportVerificationView `json:"verifications"`
+}
+
 // RecipientListView Example: {"columns":["first_name","branch"],"expiresAt":"2026-12-14T09:00:00Z","id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e41","region":"GH","total":2}
 type RecipientListView struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -8406,6 +9086,43 @@ type SMSContent struct {
 
 	// Text Required unless template is set; at most 1600 characters
 	Text *string `json:"text,omitempty"`
+}
+
+// SMSNetworkView defines model for SMSNetworkView.
+type SMSNetworkView struct {
+	// Delivered Of those, confirmed delivered to the handset
+	Delivered int64 `json:"delivered"`
+
+	// DeliveryRate delivered / sent, from 0 to 1, rounded to 4 places; absent when nothing was sent. Sends still waiting for a report count against it until they settle
+	DeliveryRate *float64 `json:"deliveryRate,omitempty"`
+
+	// Failed Of those, failed, timed out or expired
+	Failed int64 `json:"failed"`
+
+	// Network The destination's mobile network, read from the number's prefix: mtn (024, 025, 053, 054, 055, 059), telecel (020, 050), at (026, 027, 056, 057); other is every other number, including foreign ones and erased recipients
+	Network SMSNetworkViewNetwork `json:"network"`
+
+	// Sent SMS handed to a gateway for this network (each fallback attempt counts once)
+	Sent int64 `json:"sent"`
+}
+
+// SMSNetworkViewNetwork The destination's mobile network, read from the number's prefix: mtn (024, 025, 053, 054, 055, 059), telecel (020, 050), at (026, 027, 056, 057); other is every other number, including foreign ones and erased recipients
+type SMSNetworkViewNetwork string
+
+// SMSNetworksView Example: {"asOf":"2026-12-13T09:40:00Z","from":"2026-11-14","items":[{"delivered":1146,"deliveryRate":0.955,"failed":30,"network":"mtn","sent":1200},{"delivered":377,"deliveryRate":0.9195,"failed":21,"network":"telecel","sent":410},{"delivered":90,"deliveryRate":0.9375,"failed":4,"network":"at","sent":96},{"delivered":0,"failed":0,"network":"other","sent":0}],"to":"2026-12-13"}
+type SMSNetworksView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/SMSNetworksView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AsOf When the figures were last rebuilt (every 10 minutes); absent before the first rebuild
+	AsOf *time.Time `json:"asOf,omitempty"`
+	From string     `json:"from"`
+
+	// Items Always the four networks, in the order mtn, telecel, at, other
+	Items *[]SMSNetworkView `json:"items"`
+	To    string            `json:"to"`
 }
 
 // SecretResponseBody Example: {"secret":"9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a9f3a"}
@@ -8764,6 +9481,46 @@ type SendWhatsAppBody struct {
 	To *[]string `json:"to"`
 }
 
+// SendingDomainView Example: {"checkedAt":"2026-12-16T09:02:00Z","createdAt":"2026-12-16T09:00:00Z","dmarc":"absent","id":"0193c5d2-4e10-7c3a-8f41-2b6d9e0a7c15","name":"example.com","nextCheckAt":"2026-12-16T09:04:00Z","records":[{"name":"_sendgong.example.com","purpose":"ownership","required":true,"type":"TXT","value":"sendgong-verification=c3ludGhldGljLW93bmVyc2hpcC10b2tlbi0wMDAx"},{"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa._domainkey.example.com","purpose":"dkim","required":true,"type":"CNAME","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.dkim.amazonses.com"},{"name":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb._domainkey.example.com","purpose":"dkim","required":true,"type":"CNAME","value":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dkim.amazonses.com"},{"name":"cccccccccccccccccccccccccccccccc._domainkey.example.com","purpose":"dkim","required":true,"type":"CNAME","value":"cccccccccccccccccccccccccccccccc.dkim.amazonses.com"},{"name":"bounce.example.com","priority":10,"purpose":"mail_from","required":true,"type":"MX","value":"feedback-smtp.eu-west-1.amazonses.com"},{"name":"bounce.example.com","purpose":"mail_from","required":true,"type":"TXT","value":"v=spf1 include:amazonses.com ~all"},{"name":"_dmarc.example.com","purpose":"dmarc","required":false,"type":"TXT","value":"v=DMARC1; p=none;"}],"status":"pending_dns"}
+type SendingDomainView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/SendingDomainView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// CheckedAt When the records were last checked
+	CheckedAt *time.Time `json:"checkedAt,omitempty"`
+	CreatedAt time.Time  `json:"createdAt"`
+
+	// Dmarc The domain's published DMARC policy when last checked
+	Dmarc SendingDomainViewDmarc `json:"dmarc"`
+
+	// FailedReason Why the domain failed or was suspended: not_verified_in_time, dkim_failed, records_missing, or an operator's reason
+	FailedReason *string `json:"failedReason,omitempty"`
+	Id           string  `json:"id"`
+
+	// Name The domain, in ASCII (an internationalised name in punycode)
+	//
+	// Example: example.com
+	Name string `json:"name"`
+
+	// NextCheckAt When the next check runs; absent when none is scheduled
+	NextCheckAt *time.Time `json:"nextCheckAt,omitempty"`
+
+	// Records The records to publish; the DKIM ones appear a few seconds after the domain is added
+	Records *[]DNSRecordView `json:"records"`
+
+	// Status pending_dns: publish the records and wait (checks run for 72 hours); verified: any address at the domain or a subdomain may send; failed: see failedReason, then recheck; suspended: stopped by Sendgong, see failedReason
+	Status     SendingDomainViewStatus `json:"status"`
+	VerifiedAt *time.Time              `json:"verifiedAt,omitempty"`
+}
+
+// SendingDomainViewDmarc The domain's published DMARC policy when last checked
+type SendingDomainViewDmarc string
+
+// SendingDomainViewStatus pending_dns: publish the records and wait (checks run for 72 hours); verified: any address at the domain or a subdomain may send; failed: see failedReason, then recheck; suspended: stopped by Sendgong, see failedReason
+type SendingDomainViewStatus string
+
 // SetWhatsappUnofficialSettingsRequest Example: {"repliedOnly":true}
 type SetWhatsappUnofficialSettingsRequest struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -8773,6 +9530,19 @@ type SetWhatsappUnofficialSettingsRequest struct {
 
 	// RepliedOnly Only message people who wrote to the number first
 	RepliedOnly bool `json:"repliedOnly"`
+}
+
+// SetLowBalanceAlertBody Example: {"thresholdMinor":5000}
+type SetLowBalanceAlertBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.sendgong.com/schemas/SetLowBalanceAlertBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// ThresholdMinor The new warning level in minor units of currency (pesewas for GHS); 0 switches the warning off.
+	//
+	// Example: 5000
+	ThresholdMinor int64 `json:"thresholdMinor"`
 }
 
 // SignupLaunchResponseBody Example: {"appId":"1081607391177847","available":true,"configId":"1744251763468676","graphVersion":"v23.0"}
@@ -9021,11 +9791,13 @@ type TelegramBotSummaryStatus string
 
 // TelegramContent defines model for TelegramContent.
 type TelegramContent struct {
+	Media *MediaPart `json:"media,omitempty"`
+
 	// ParseMode How Telegram parses text: none (the default), MarkdownV2 or HTML
 	ParseMode *string       `json:"parseMode,omitempty"`
 	Template  *TextTemplate `json:"template,omitempty"`
 
-	// Text Required unless template is set; at most 4096 characters
+	// Text Required unless template or media is set; at most 4096 characters, or 1024 as the media's caption
 	Text *string `json:"text,omitempty"`
 }
 
@@ -9163,10 +9935,13 @@ type TenantChannelView struct {
 	// Enabled Messages may use it: configured, your own sender connected where live sending needs one, and not switched off
 	Enabled bool `json:"enabled"`
 
+	// FromDomains Email: your verified sending domains. Any address at one of them, or at a subdomain, may be content.email.from, whether or not it is on your allow-list
+	FromDomains *[]string `json:"fromDomains"`
+
 	// Sandbox Simulated: your account is a sandbox
 	Sandbox bool `json:"sandbox"`
 
-	// SenderIds Your allow-listed originators: SMS sender ids and email from addresses (one list, shown on both channels)
+	// SenderIds Who you may send as. SMS and email: your allow-listed originators (sender ids and from addresses, one list shown on both). WhatsApp Unofficial: your linked phones, in your order, for content.whatsappUnofficial.from
 	SenderIds *[]string `json:"senderIds"`
 
 	// State Why the channel is or is not used: in_use; off (you switched it off); needs_sender (live sending needs your own WhatsApp number, Telegram bot or linked phone, and none is connected); not_configured (the platform cannot deliver on it)
@@ -9604,9 +10379,10 @@ type WebhookResponseBody struct {
 
 // WhatsAppContent defines model for WhatsAppContent.
 type WhatsAppContent struct {
-	Template *Template `json:"template,omitempty"`
+	Media    *MediaPart `json:"media,omitempty"`
+	Template *Template  `json:"template,omitempty"`
 
-	// Text Free text of at most 4096 characters; sent only inside the 24-hour service window
+	// Text Free text of at most 4096 characters, or 1024 as the media's caption; sent only inside the 24-hour service window
 	Text *string `json:"text,omitempty"`
 }
 
@@ -9787,6 +10563,24 @@ type ChannelLotsParamsChannel string
 
 // ChannelLotsParamsSendgongVersion defines parameters for ChannelLots.
 type ChannelLotsParamsSendgongVersion string
+
+// GetLowBalanceAlertParams defines parameters for GetLowBalanceAlert.
+type GetLowBalanceAlertParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetLowBalanceAlertParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetLowBalanceAlertParamsSendgongVersion defines parameters for GetLowBalanceAlert.
+type GetLowBalanceAlertParamsSendgongVersion string
+
+// SetLowBalanceAlertParams defines parameters for SetLowBalanceAlert.
+type SetLowBalanceAlertParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *SetLowBalanceAlertParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// SetLowBalanceAlertParamsSendgongVersion defines parameters for SetLowBalanceAlert.
+type SetLowBalanceAlertParamsSendgongVersion string
 
 // AccountPricesParams defines parameters for AccountPrices.
 type AccountPricesParams struct {
@@ -10350,6 +11144,63 @@ type ReopenConversationParams struct {
 // ReopenConversationParamsSendgongVersion defines parameters for ReopenConversation.
 type ReopenConversationParamsSendgongVersion string
 
+// ListDomainsParams defines parameters for ListDomains.
+type ListDomainsParams struct {
+	// Cursor The previous page's nextCursor; omit for the first page. Opaque: pass it back as it came.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Items per page
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ListDomainsParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ListDomainsParamsSendgongVersion defines parameters for ListDomains.
+type ListDomainsParamsSendgongVersion string
+
+// AddDomainParams defines parameters for AddDomain.
+type AddDomainParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *AddDomainParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// AddDomainParamsSendgongVersion defines parameters for AddDomain.
+type AddDomainParamsSendgongVersion string
+
+// RemoveDomainParams defines parameters for RemoveDomain.
+type RemoveDomainParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *RemoveDomainParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// RemoveDomainParamsSendgongVersion defines parameters for RemoveDomain.
+type RemoveDomainParamsSendgongVersion string
+
+// GetDomainParams defines parameters for GetDomain.
+type GetDomainParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetDomainParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetDomainParamsSendgongVersion defines parameters for GetDomain.
+type GetDomainParamsSendgongVersion string
+
+// VerifyDomainParams defines parameters for VerifyDomain.
+type VerifyDomainParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *VerifyDomainParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+
+	// IdempotencyKey Makes a retry safe: the first request under a key runs and its answer is kept for 24 hours; the same request with the key again gets that answer (with `Idempotent-Replayed: true`) and does nothing twice. The key with a different request is 409 `idempotency_key_conflict`; while the first is still running, 409 `idempotency_request_in_progress`. 1 to 255 printable ASCII characters: a UUID is a good key.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// VerifyDomainParamsSendgongVersion defines parameters for VerifyDomain.
+type VerifyDomainParamsSendgongVersion string
+
 // SendEmailParams defines parameters for SendEmail.
 type SendEmailParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
@@ -10360,6 +11211,15 @@ type SendEmailParams struct {
 
 // SendEmailParamsSendgongVersion defines parameters for SendEmail.
 type SendEmailParamsSendgongVersion string
+
+// GetEmailSendingParams defines parameters for GetEmailSending.
+type GetEmailSendingParams struct {
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetEmailSendingParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetEmailSendingParamsSendgongVersion defines parameters for GetEmailSending.
+type GetEmailSendingParamsSendgongVersion string
 
 // ListFallbackDefaultsParams defines parameters for ListFallbackDefaults.
 type ListFallbackDefaultsParams struct {
@@ -11060,6 +11920,18 @@ type PutRecipientParams struct {
 // PutRecipientParamsSendgongVersion defines parameters for PutRecipient.
 type PutRecipientParamsSendgongVersion string
 
+// ExportRecipientParams defines parameters for ExportRecipient.
+type ExportRecipientParams struct {
+	// Download Answer as a file to save (Content-Disposition: attachment)
+	Download *bool `form:"download,omitempty" json:"download,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *ExportRecipientParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// ExportRecipientParamsSendgongVersion defines parameters for ExportRecipient.
+type ExportRecipientParamsSendgongVersion string
+
 // ListReportsParams defines parameters for ListReports.
 type ListReportsParams struct {
 	// Cursor nextCursor from the previous page
@@ -11412,6 +12284,21 @@ type GetUsageParams struct {
 
 // GetUsageParamsSendgongVersion defines parameters for GetUsage.
 type GetUsageParamsSendgongVersion string
+
+// GetUsageSmsNetworksParams defines parameters for GetUsageSmsNetworks.
+type GetUsageSmsNetworksParams struct {
+	// From YYYY-MM-DD, inclusive
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// To YYYY-MM-DD, inclusive
+	To *string `form:"to,omitempty" json:"to,omitempty"`
+
+	// SendgongVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	SendgongVersion *GetUsageSmsNetworksParamsSendgongVersion `json:"Sendgong-Version,omitempty"`
+}
+
+// GetUsageSmsNetworksParamsSendgongVersion defines parameters for GetUsageSmsNetworks.
+type GetUsageSmsNetworksParamsSendgongVersion string
 
 // GetUsageOutcomesParams defines parameters for GetUsageOutcomes.
 type GetUsageOutcomesParams struct {
@@ -11790,6 +12677,9 @@ type OnboardWhatsappParams struct {
 // OnboardWhatsappParamsSendgongVersion defines parameters for OnboardWhatsapp.
 type OnboardWhatsappParamsSendgongVersion string
 
+// SetLowBalanceAlertJSONRequestBody defines body for SetLowBalanceAlert for application/json ContentType.
+type SetLowBalanceAlertJSONRequestBody = SetLowBalanceAlertBody
+
 // StartBroadcastJSONRequestBody defines body for StartBroadcast for application/json ContentType.
 type StartBroadcastJSONRequestBody = StartBroadcastBody
 
@@ -11837,6 +12727,9 @@ type AssignConversationJSONRequestBody = ConversationAssignBody
 
 // ReplyToConversationJSONRequestBody defines body for ReplyToConversation for application/json ContentType.
 type ReplyToConversationJSONRequestBody = ConversationReplyBody
+
+// AddDomainJSONRequestBody defines body for AddDomain for application/json ContentType.
+type AddDomainJSONRequestBody = AddSendingDomainBody
 
 // SendEmailJSONRequestBody defines body for SendEmail for application/json ContentType.
 type SendEmailJSONRequestBody = SendEmailBody

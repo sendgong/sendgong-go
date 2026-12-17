@@ -20,7 +20,7 @@ import (
 const DefaultBaseURL = "https://api.sendgong.com"
 
 // Version is this SDK's version, sent in X-Sendgong-Client.
-const Version = "0.7.0"
+const Version = "0.8.0"
 
 const maxResponseBytes = 8 << 20
 
@@ -162,6 +162,7 @@ type Client struct {
 	PushCredentials  *PushCredentials
 	InApp            *InApp
 	ContactGroups    *ContactGroups
+	Domains          *Domains
 	Suppressions     *Suppressions
 	Reports          *Reports
 }
@@ -210,6 +211,7 @@ func newClient(bearer string, opts []Option) (*Client, error) {
 	c.PayLinks = &PayLinks{c}
 	c.PushDevices, c.PushCredentials, c.InApp = &PushDevices{c}, &PushCredentials{c}, &InApp{c}
 	c.ContactGroups = &ContactGroups{c}
+	c.Domains = &Domains{c}
 	c.Suppressions = &Suppressions{c}
 	c.Reports = &Reports{c}
 	return c, nil
